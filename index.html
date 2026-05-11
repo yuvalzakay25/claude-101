@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta
+      name="description"
+      content="Claude 101 — קורס מקיף ללימוד Claude, AI, הנדסת פרומפטים, פרודוקטיביות, תכנות, וחשיבה מתקדמת על בינה מלאכותית. 8 פרקים · 24 שיעורים."
+    />
+    <meta name="theme-color" content="#0a0a0f" />
+
+    <title>Claude 101 — קורס מקיף ל-AI, פרומפטים ופרודוקטיביות</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+
+  <body data-theme="dark">
+
+    <!-- ─────────────────────────────────────────────────────────────
+         ATMOSPHERE · animated gradient + grid background
+         ───────────────────────────────────────────────────────────── -->
+    <div class="atmosphere" aria-hidden="true">
+      <div class="atmosphere__fog"></div>
+      <div class="atmosphere__grid"></div>
+      <div class="atmosphere__orb atmosphere__orb--ember"></div>
+      <div class="atmosphere__orb atmosphere__orb--violet"></div>
+      <div class="atmosphere__noise"></div>
+    </div>
+
+    <!-- ─────────────────────────────────────────────────────────────
+         NAVIGATION
+         ───────────────────────────────────────────────────────────── -->
+    <header class="nav" id="nav">
+      <div class="nav__inner">
+        <a href="#top" class="nav__brand" aria-label="Claude 101 — דף הבית">
+          <span class="nav__brand-glyph" aria-hidden="true">
+            <span class="nav__brand-glyph-dot"></span>
+            <span class="nav__brand-glyph-dot"></span>
+            <span class="nav__brand-glyph-dot"></span>
+          </span>
+          <span class="nav__brand-text">
+            <span class="nav__brand-name">Claude 101</span>
+            <span class="nav__brand-sub">AI Learning Course</span>
+          </span>
+        </a>
+
+        <nav class="nav__links" aria-label="ניווט ראשי">
+          <a href="#chapters" class="nav__link">פרקים</a>
+          <a href="#path" class="nav__link">מסלול</a>
+          <a href="#about" class="nav__link">על הקורס</a>
+          <a href="./00%20-%20Course%20Syllabus/" class="nav__link nav__link--cta">
+            <span>סילבוס מלא</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M14 5l7 7-7 7M21 12H3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </nav>
+
+        <button class="nav__menu-btn" type="button" aria-label="פתח תפריט" aria-expanded="false" aria-controls="mobile-menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+
+      <div class="nav__mobile" id="mobile-menu" hidden>
+        <a href="#chapters" class="nav__mobile-link">פרקים</a>
+        <a href="#path" class="nav__mobile-link">מסלול</a>
+        <a href="#about" class="nav__mobile-link">על הקורס</a>
+        <a href="./00%20-%20Course%20Syllabus/" class="nav__mobile-link nav__mobile-link--cta">סילבוס מלא ←</a>
+      </div>
+    </header>
+
+    <main id="top">
+
+      <!-- ─────────────────────────────────────────────────────────────
+           HERO
+           ───────────────────────────────────────────────────────────── -->
+      <section class="hero">
+        <div class="hero__inner">
+          <div class="hero__badge" data-reveal>
+            <span class="hero__badge-pulse" aria-hidden="true"></span>
+            <span>קורס Claude · עדכון 2026</span>
+          </div>
+
+          <h1 class="hero__title" data-reveal>
+            <span class="hero__title-pre">ברוכים הבאים ל</span>
+            <span class="hero__title-main">
+              <span class="hero__title-word">Claude</span>
+              <span class="hero__title-num">101</span>
+            </span>
+          </h1>
+
+          <p class="hero__subtitle" data-reveal>
+            מסע מקיף ללימוד <strong>Claude</strong> מהיסוד ועד מתקדם —
+            הנדסת פרומפטים, זרימות עבודה חכמות עם AI, פרודוקטיביות יומיומית,
+            תכנות עם עוזר בינה מלאכותית, ועקרונות חשיבה מתקדמים על העתיד של AI.
+          </p>
+
+          <div class="hero__cta" data-reveal>
+            <a href="#chapters" class="btn btn--primary">
+              <span>התחל ללמוד</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M14 5l7 7-7 7M21 12H3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <a href="./00%20-%20Course%20Syllabus/" class="btn btn--ghost">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M6 3 H14 L18 7 V21 H6 Z M14 3 V7 H18" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+                <line x1="9" y1="12" x2="15" y2="12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                <line x1="9" y1="16" x2="14" y2="16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+              <span>קרא סילבוס</span>
+            </a>
+          </div>
+
+          <ul class="hero__stats" data-reveal>
+            <li class="hero__stat">
+              <span class="hero__stat-num">8</span>
+              <span class="hero__stat-label">פרקים</span>
+            </li>
+            <li class="hero__stat">
+              <span class="hero__stat-num">24</span>
+              <span class="hero__stat-label">שיעורים</span>
+            </li>
+            <li class="hero__stat">
+              <span class="hero__stat-num">∞</span>
+              <span class="hero__stat-label">תרגול</span>
+            </li>
+            <li class="hero__stat">
+              <span class="hero__stat-num">100%</span>
+              <span class="hero__stat-label">בעברית</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="hero__visual" aria-hidden="true">
+          <div class="hero__visual-ring hero__visual-ring--1"></div>
+          <div class="hero__visual-ring hero__visual-ring--2"></div>
+          <div class="hero__visual-ring hero__visual-ring--3"></div>
+          <div class="hero__visual-core">
+            <svg viewBox="0 0 100 100" width="100%" height="100%">
+              <defs>
+                <radialGradient id="coreGrad" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#ffa66b" stop-opacity="1"/>
+                  <stop offset="50%" stop-color="#ff7a3d" stop-opacity="0.6"/>
+                  <stop offset="100%" stop-color="#c14db8" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <circle cx="50" cy="50" r="48" fill="url(#coreGrad)"/>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─────────────────────────────────────────────────────────────
+           PATH STRIP · what you'll learn
+           ───────────────────────────────────────────────────────────── -->
+      <section class="path" id="path">
+        <div class="path__inner">
+          <header class="section-head" data-reveal>
+            <span class="section-head__eyebrow">המסלול</span>
+            <h2 class="section-head__title">מה תלמדו לאורך הקורס</h2>
+            <p class="section-head__desc">
+              ארבעה צירים מקבילים נבנים שיעור אחר שיעור — מהבנת המודל ועד לעבודה מקצועית איתו.
+            </p>
+          </header>
+
+          <ul class="path__tracks">
+            <li class="path__track" data-reveal>
+              <span class="path__track-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+                  <path d="M9 4a3 3 0 0 0-3 3v0a2.5 2.5 0 0 0-2 4 3 3 0 0 0 0 5 2.5 2.5 0 0 0 2 4 3 3 0 0 0 3 3v-15Z M15 4a3 3 0 0 1 3 3v0a2.5 2.5 0 0 1 2 4 3 3 0 0 1 0 5 2.5 2.5 0 0 1-2 4 3 3 0 0 1-3 3v-15Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <h3 class="path__track-title">הבנת Claude</h3>
+              <p class="path__track-desc">מה זה מודל שפה, איך הוא חושב, ומה ההבדל מחיפוש רגיל.</p>
+            </li>
+
+            <li class="path__track" data-reveal>
+              <span class="path__track-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+                  <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/>
+                  <circle cx="12" cy="12" r="5.5" stroke="currentColor" stroke-width="1.6"/>
+                  <circle cx="12" cy="12" r="2" fill="currentColor"/>
+                </svg>
+              </span>
+              <h3 class="path__track-title">הנדסת פרומפטים</h3>
+              <p class="path__track-desc">איך לכתוב פרומפט שמייצר תשובות מדויקות ומועילות באמת.</p>
+            </li>
+
+            <li class="path__track" data-reveal>
+              <span class="path__track-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+                  <path d="M14 2 L4 14 L10.5 14 L9 22 L20 9.5 L13 9.5 Z" fill="currentColor"/>
+                </svg>
+              </span>
+              <h3 class="path__track-title">פרודוקטיביות</h3>
+              <p class="path__track-desc">להשתמש ב-Claude בלמידה, כתיבה, עבודה, וחיים אישיים.</p>
+            </li>
+
+            <li class="path__track" data-reveal>
+              <span class="path__track-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+                  <path d="M16 4l4 4-8 8-4-4 8-8Z M8 12l-4 8 8-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <h3 class="path__track-title">תכנות וחשיבה מתקדמת</h3>
+              <p class="path__track-desc">עזרה בקוד, עבודה עם קבצים, אבטחה, ועתיד ה-AI.</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ─────────────────────────────────────────────────────────────
+           CHAPTERS GRID
+           ───────────────────────────────────────────────────────────── -->
+      <section class="chapters" id="chapters">
+        <div class="chapters__inner">
+          <header class="section-head" data-reveal>
+            <span class="section-head__eyebrow">תוכן הקורס</span>
+            <h2 class="section-head__title">פרקי הקורס</h2>
+            <p class="section-head__desc">
+              8 פרקים · 24 שיעורים — לחצו על שיעור כדי לפתוח אותו במצגת אינטראקטיבית מלאה.
+            </p>
+          </header>
+
+          <div class="chapter-grid">
+
+            <!-- Chapter 1 -->
+            <article class="chapter-card" data-chapter="1" data-reveal>
+              <header class="chapter-card__head">
+                <div class="chapter-card__num">01</div>
+                <div class="chapter-card__heading">
+                  <h3 class="chapter-card__title">מה זה Claude?</h3>
+                  <p class="chapter-card__sub">היכרות עם מודלי שפה ועם Claude עצמו</p>
+                </div>
+              </header>
+              <p class="chapter-card__desc">
+                מה זה AI Assistant, איך מודלי שפה גדולים עובדים, ומה ההבדל בין Claude למנוע חיפוש.
+              </p>
+              <ul class="lesson-list">
+                <li><a class="lesson-btn" href="./Chapter%201%20-%20What%20is%20Claude/1.1%20-%20What%20is%20Claude/">
+                  <span class="lesson-btn__num">1.1</span>
+                  <span class="lesson-btn__title">מה זה Claude</span>
+                  <span class="lesson-btn__arrow" aria-hidden="true">←</span>
+                </a></li>
+                <li><a class="lesson-btn" href="./Chapter%201%20-%20What%20is%20Claude/1.2%20-%20Claude%20vs%20Google/">
+                  <span class="lesson-btn__num">1.2</span>
+                  <span class="lesson-btn__title">Claude מול Google</span>
+                  <span class="lesson-btn__arrow" aria-hidden="true">←</span>
+                </a></li>
+                <li><a class="lesson-btn" href="./Chapter%201%20-%20What%20is%20Claude/1.3%20-%20How%20Claude%20Works/">
+                  <span class="lesson-btn__num">1.3</span>
+                  <span class="lesson-btn__title">איך Claude עובד</span>
+                  <span class="lesson-btn__arrow" aria-hidden="true">←</span>
+                </a></li>
+              </ul>
+            </article>
+
+            <!-- Chapter 2 -->
+            <article class="chapter-card" data-chapter="2" data-reveal>
+              <header class="chapter-card__head">
+                <div class="chapter-card__num">02</div>
+                <div class="chapter-card__heading">
+                  <h3 class="chapter-card__title">צעדים ראשונים עם Claude</h3>
+                  <p class="chapter-card__sub">להכיר את הממשק ולדבר נכון</p>
+                </div>
+              </header>
+              <p class="chapter-card__desc">
+                מבנה הממשק, איך לנהל שיחה עם Claude, וסוגי הפרומפטים הבסיסיים להתחלה.
+              </p>
+              <ul class="lesson-list">
+                <li><a class="lesson-btn" href="./Chapter%202%20-%20Getting%20Started%20with%20Claude/2.1%20-%20Claude%20Interface%20Structure/">
+                  <span class="lesson-btn__num">2.1</span>
+                  <span class="lesson-btn__title">מבנה הממשק של Claude</span>
+                  <span class="lesson-btn__arrow" aria-hidden="true">←</span>
+                </a></li>
+                <li><a class="lesson-btn" href="./Chapter%202%20-%20Getting%20Started%20with%20Claude/2.2%20-%20Talking%20to%20Claude/">
+                  <span class="lesson-btn__num">2.2</span>
+                  <span class="lesson-btn__title">לדבר עם Claude</span>
+                  <span class="lesson-btn__arrow" aria-hidden="true">←</span>
+                </a></li>
+                <li><a class="lesson-btn" href="./Chapter%202%20-%20Getting%20Started%20with%20Claude/2.3%20-%20Basic%20Prompt%20Types/">
+                  <span class="lesson-btn__num">2.3</span>
+                  <span class="lesson-btn__title">סוגי פרומפטים בסיסיים</span>
+                  <span class="lesson-btn__arrow" aria-hidden="true">←</span>
+                </a></li>
+              </ul>
+            </article>
+
+            <!-- Chapter 3 -->
+            <article class="chapter-card" data-chapter="3" data-reveal>
+              <header class="chapter-card__head">
+                <div class="chapter-card__num">03</div>
+                <div class="chapter-card__heading">
+                  <h3 class="chapter-card__title">עבודה חכמה עם Claude</h3>
+                  <p class="chapter-card__sub">פרומפט-אנג'ינירינג מהשטח</p>
+                </div>
+              </header>
+              <p class="chapter-card__desc">
+                איך לבנות פרומפטים אפקטיביים, לשפר תשובות, ולעבוד נכון עם הקשר ומידע רב.
+              </p>
+              <ul class="lesson-list">
+                <li><a class="lesson-btn" href="./Chapter%203%20-%20Smart%20Work%20with%20Claude/3.1%20-%20Prompt%20Engineering%20for%20Beginners/">
+                  <span class="lesson-btn__num">3.1</span>
+                  <span class="lesson-btn__title">הנדסת פרומפטים למתחילים</span>
+                  <span class="lesson-btn__arrow" aria-hidden="true">←</span>
+                </a></li>
+                <li><a class="lesson-btn" href="./Chapter%203%20-%20Smart%20Work%20with%20Claude/3.2%20-%20How%20to%20Improve%20Answers%20in%20Claude/">
+                  <span class="lesson-btn__num">3.2</span>
+                  <span class="lesson-btn__title">איך לשפר תשובות ב-Claude</span>
+                  <span class="lesson-btn__arrow" aria-hidden="true">←</span>
+                </a></li>
+                <li><a class="lesson-btn" href="./Chapter%203%20-%20Smart%20Work%20with%20Claude/3.3%20-%20Working%20with%20Context%20in%20Claude/">
+                  <span class="lesson-btn__num">3.3</span>
+                  <span class="lesson-btn__title">עבודה עם קונטקסט ב-Claude</span>
+                  <span class="lesson-btn__arrow" aria-hidden="true">←</span>
+                </a></li>
+              </ul>
+            </article>
+
+            <!-- Chapter 4 -->
+            <article class="chapter-card" data-chapter="4" data-reveal>
+              <header class="chapter-card__head">
+                <div class="chapter-card__num">04</div>
+                <div class="chapter-card__heading">
+                  <h3 class="chapter-card__title">שימושים מעשיים</h3>
+                  <p class="chapter-card__sub">Claude בלמידה, כתיבה, עבודה וחיים</p>
+                </div>
+              </header>
+              <p class="chapter-card__desc">
+                ארבעה עולמות שימוש מרכזיים — תכלית מעשית לכל תחום בחיים שלכם.
+              </p>
+              <ul class="lesson-list">
+                <li><a class="lesson-btn" href="./Chapter%204%20-%20Practical%20Uses%20of%20Claude/4.1%20-%20Claude%20for%20Learning/">
+                  <span class="lesson-btn__num">4.1</span>
+                  <span class="lesson-btn__title">Claude ללמידה</span>
+                  <span class="lesson-btn__arrow" aria-hidden="true">←</span>
+                </a></li>
+                <li><a class="lesson-btn" href="./Chapter%204%20-%20Practical%20Uses%20of%20Claude/4.2%20-%20Claude%20for%20Writing/">
+                  <span class="lesson-btn__num">4.2</span>
+                  <span class="lesson-btn__title">Claude לכתיבה</span>
+                  <span class="lesson-btn__arrow" aria-hidden="true">←</span>
+                </a></li>
+                <li><a class="lesson-btn" href="./Chapter%204%20-%20Practical%20Uses%20of%20Claude/4.3%20-%20Claude%20for%20Work%20and%20Business/">
+                  <span class="lesson-btn__num">4.3</span>
+                  <span class="lesson-btn__title">Claude לעבודה ועסקים</span>
+                  <span class="lesson-btn__arrow" aria-hidden="true">←</span>
+                </a></li>
+                <li><a class="lesson-btn" href="./Chapter%204%20-%20Practical%20Uses%20of%20Claude/4.4%20-%20Claude%20for%20Personal%20Life/">
+                  <span class="lesson-btn__num">4.4</span>
+                  <span class="lesson-btn__title">Claude לחיים האישיים</span>
+                  <span class="lesson-btn__arrow" aria-hidden="true">←</span>
+                </a></li>
+              </ul>
+            </article>
+
+            <!-- Chapter 5 -->
+            <article class="chapter-card" data-chapter="5" data-reveal>
+              <header class="chapter-card__head">
+                <div class="chapter-card__num">05</div>
+                <div class="chapter-card__heading">
+                  <h3 class="chapter-card__title">Claude לתכנות</h3>
+                  <p class="chapter-card__sub">לכתוב, להבין, ולדבג קוד</p>
+                </div>
+              </header>
+              <p class="chapter-card__desc">
+                איך להשתמש ב-Claude כעוזר תכנות — מבסיס ועד עבודה רצינית, כולל המגבלות.
+              </p>
+              <ul class="lesson-list">
+                <li><a class="lesson-btn" href="./Chapter%205%20-%20Claude%20for%20Programming/5.1%20-%20Claude%20for%20Programming%20Beginner%20Level/">
+                  <span class="lesson-btn__num">5.1</span>
+                  <span class="lesson-btn__title">תכנות עם Claude — רמת מתחילים</span>
+                  <span class="lesson-btn__arrow" aria-hidden="true">←</span>
+                </a></li>
+                <li><a class="lesson-btn" href="./Chapter%205%20-%20Claude%20for%20Programming/5.2%20-%20How%20to%20Ask%20for%20Code%20Help%20from%20Claude/">
+                  <span class="lesson-btn__num">5.2</span>
+                  <span class="lesson-btn__title">איך לבקש עזרה בקוד מ-Claude</span>
+                  <span class="lesson-btn__arrow" aria-hidden="true">←</span>
+                </a></li>
+                <li><a class="lesson-btn" href="./Chapter%205%20-%20Claude%20for%20Programming/5.3%20-%20Limitations%20of%20Claude%20in%20Programming/">
+                  <span class="lesson-btn__num">5.3</span>
+                  <span class="lesson-btn__title">מגבלות Claude בתכנות</span>
+                  <span class="lesson-btn__arrow" aria-hidden="true">←</span>
+                </a></li>
+              </ul>
+            </article>
+
+            <!-- Chapter 6 -->
+            <article class="chapter-card" data-chapter="6" data-reveal>
+              <header class="chapter-card__head">
+                <div class="chapter-card__num">06</div>
+                <div class="chapter-card__heading">
+                  <h3 class="chapter-card__title">עבודה עם קבצים ותוכן</h3>
+                  <p class="chapter-card__sub">להעלות קובץ ולקבל תוצרים אמיתיים</p>
+                </div>
+              </header>
+              <p class="chapter-card__desc">
+                איזה קבצים אפשר להעלות ל-Claude, ומה הוא באמת מסוגל לעשות איתם.
+              </p>
+              <ul class="lesson-list">
+                <li><a class="lesson-btn" href="./Chapter%206%20-%20Working%20with%20Files%20and%20Content%20in%20Claude/6.1%20-%20Uploading%20Files%20to%20Claude/">
+                  <span class="lesson-btn__num">6.1</span>
+                  <span class="lesson-btn__title">העלאת קבצים ל-Claude</span>
+                  <span class="lesson-btn__arrow" aria-hidden="true">←</span>
+                </a></li>
+                <li><a class="lesson-btn" href="./Chapter%206%20-%20Working%20with%20Files%20and%20Content%20in%20Claude/6.2%20-%20What%20Claude%20Can%20Do%20With%20Files/">
+                  <span class="lesson-btn__num">6.2</span>
+                  <span class="lesson-btn__title">מה Claude יכול לעשות עם קבצים</span>
+                  <span class="lesson-btn__arrow" aria-hidden="true">←</span>
+                </a></li>
+              </ul>
+            </article>
+
+            <!-- Chapter 7 -->
+            <article class="chapter-card" data-chapter="7" data-reveal>
+              <header class="chapter-card__head">
+                <div class="chapter-card__num">07</div>
+                <div class="chapter-card__heading">
+                  <h3 class="chapter-card__title">מגבלות, אמינות ובטיחות</h3>
+                  <p class="chapter-card__sub">לעבוד עם AI בעיניים פקוחות</p>
+                </div>
+              </header>
+              <p class="chapter-card__desc">
+                למה AI טועה, איך לעבוד נכון מולו, ומה לגבי פרטיות, בטיחות, וכללי שימוש.
+              </p>
+              <ul class="lesson-list">
+                <li><a class="lesson-btn" href="./Chapter%207%20-%20Limitations%20Reliability%20and%20Safety/7.1%20-%20Why%20AI%20Makes%20Mistakes/">
+                  <span class="lesson-btn__num">7.1</span>
+                  <span class="lesson-btn__title">למה AI טועה</span>
+                  <span class="lesson-btn__arrow" aria-hidden="true">←</span>
+                </a></li>
+                <li><a class="lesson-btn" href="./Chapter%207%20-%20Limitations%20Reliability%20and%20Safety/7.2%20-%20How%20to%20Work%20Right%20with%20Claude/">
+                  <span class="lesson-btn__num">7.2</span>
+                  <span class="lesson-btn__title">איך לעבוד נכון עם Claude</span>
+                  <span class="lesson-btn__arrow" aria-hidden="true">←</span>
+                </a></li>
+                <li><a class="lesson-btn" href="./Chapter%207%20-%20Limitations%20Reliability%20and%20Safety/7.3%20-%20Claude%20Privacy%20and%20Safety/">
+                  <span class="lesson-btn__num">7.3</span>
+                  <span class="lesson-btn__title">פרטיות ובטיחות ב-Claude</span>
+                  <span class="lesson-btn__arrow" aria-hidden="true">←</span>
+                </a></li>
+              </ul>
+            </article>
+
+            <!-- Chapter 8 -->
+            <article class="chapter-card" data-chapter="8" data-reveal>
+              <header class="chapter-card__head">
+                <div class="chapter-card__num">08</div>
+                <div class="chapter-card__heading">
+                  <h3 class="chapter-card__title">חשיבה מתקדמת על AI</h3>
+                  <p class="chapter-card__sub">הכיוון שאליו העולם הולך</p>
+                </div>
+              </header>
+              <p class="chapter-card__desc">
+                איך AI משנה את העולם, היחס בינו לבני אדם, והעתיד של עוזרי בינה מלאכותית.
+              </p>
+              <ul class="lesson-list">
+                <li><a class="lesson-btn" href="./Chapter%208%20-%20Advanced%20Thinking%20on%20AI/8.1%20-%20How%20AI%20is%20Changing%20the%20World/">
+                  <span class="lesson-btn__num">8.1</span>
+                  <span class="lesson-btn__title">איך AI משנה את העולם</span>
+                  <span class="lesson-btn__arrow" aria-hidden="true">←</span>
+                </a></li>
+                <li><a class="lesson-btn" href="./Chapter%208%20-%20Advanced%20Thinking%20on%20AI/8.2%20-%20AI%20Assistant%20vs%20Humans/">
+                  <span class="lesson-btn__num">8.2</span>
+                  <span class="lesson-btn__title">AI Assistant מול בני אדם</span>
+                  <span class="lesson-btn__arrow" aria-hidden="true">←</span>
+                </a></li>
+                <li><a class="lesson-btn" href="./Chapter%208%20-%20Advanced%20Thinking%20on%20AI/8.3%20-%20The%20Future%20of%20AI%20Assistants/">
+                  <span class="lesson-btn__num">8.3</span>
+                  <span class="lesson-btn__title">העתיד של עוזרי AI</span>
+                  <span class="lesson-btn__arrow" aria-hidden="true">←</span>
+                </a></li>
+              </ul>
+            </article>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- ─────────────────────────────────────────────────────────────
+           ABOUT / CTA STRIP
+           ───────────────────────────────────────────────────────────── -->
+      <section class="about" id="about">
+        <div class="about__inner">
+          <div class="about__copy" data-reveal>
+            <span class="section-head__eyebrow">על הקורס</span>
+            <h2 class="about__title">קורס אחד · שמונה צעדים · אינסוף שימושים.</h2>
+            <p class="about__desc">
+              Claude 101 הוא קורס פרקטי, ויזואלי, ועדכני שיוביל אתכם משאלת
+              "מה זה Claude" ועד לעבודה מקצועית, יצירתית, ואחראית איתו —
+              בלמידה, בעבודה, בכתיבה, בתכנות, ובחשיבה על העתיד של AI.
+              כל שיעור הוא מצגת אינטראקטיבית עצמאית.
+            </p>
+            <div class="about__cta">
+              <a href="./Chapter%201%20-%20What%20is%20Claude/1.1%20-%20What%20is%20Claude/" class="btn btn--primary">
+                <span>התחל מהשיעור הראשון</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M14 5l7 7-7 7M21 12H3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <ul class="about__features" data-reveal>
+            <li class="about__feature">
+              <span class="about__feature-dot"></span>
+              <div>
+                <h4>מצגות אינטראקטיביות</h4>
+                <p>כל שיעור עומד בפני עצמו, עם דיאגרמות, אנימציות וויזואל מקצועי.</p>
+              </div>
+            </li>
+            <li class="about__feature">
+              <span class="about__feature-dot"></span>
+              <div>
+                <h4>סדר ברור ולוגי</h4>
+                <p>הפרקים בנויים זה על זה — מהמושג הבסיסי ועד החשיבה המתקדמת.</p>
+              </div>
+            </li>
+            <li class="about__feature">
+              <span class="about__feature-dot"></span>
+              <div>
+                <h4>בעברית · עברית טבעית</h4>
+                <p>תוכן שנכתב מאפס בעברית מקצועית, RTL, עם דוגמאות רלוונטיות.</p>
+              </div>
+            </li>
+            <li class="about__feature">
+              <span class="about__feature-dot"></span>
+              <div>
+                <h4>מבוסס שימוש אמיתי</h4>
+                <p>כלים שתוכלו לקחת מחר בבוקר לעבודה, ללימודים, או לפרויקט שלכם.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ─────────────────────────────────────────────────────────────
+         FOOTER
+         ───────────────────────────────────────────────────────────── -->
+    <footer class="footer">
+      <div class="footer__inner">
+        <div class="footer__brand">
+          <span class="footer__brand-name">Claude 101</span>
+          <span class="footer__brand-tag">קורס מקיף ללימוד Claude ו-AI</span>
+        </div>
+
+        <nav class="footer__nav" aria-label="ניווט תחתון">
+          <div class="footer__col">
+            <h5 class="footer__col-title">ניווט</h5>
+            <a href="#top">דף הבית</a>
+            <a href="#chapters">פרקים</a>
+            <a href="./00%20-%20Course%20Syllabus/">סילבוס</a>
+          </div>
+
+          <div class="footer__col">
+            <h5 class="footer__col-title">פרקים מובילים</h5>
+            <a href="./Chapter%201%20-%20What%20is%20Claude/1.1%20-%20What%20is%20Claude/">1 · מה זה Claude</a>
+            <a href="./Chapter%203%20-%20Smart%20Work%20with%20Claude/3.1%20-%20Prompt%20Engineering%20for%20Beginners/">3 · הנדסת פרומפטים</a>
+            <a href="./Chapter%205%20-%20Claude%20for%20Programming/5.1%20-%20Claude%20for%20Programming%20Beginner%20Level/">5 · תכנות</a>
+            <a href="./Chapter%208%20-%20Advanced%20Thinking%20on%20AI/8.3%20-%20The%20Future%20of%20AI%20Assistants/">8 · עתיד ה-AI</a>
+          </div>
+
+          <div class="footer__col">
+            <h5 class="footer__col-title">מידע</h5>
+            <a href="#about">על הקורס</a>
+            <a href="#path">המסלול</a>
+          </div>
+        </nav>
+      </div>
+
+      <div class="footer__base">
+        <span>© <span id="year">2026</span> Claude 101 · כל הזכויות שמורות</span>
+        <span class="footer__base-sep" aria-hidden="true">·</span>
+        <span>נבנה באהבה ללומדים בעברית</span>
+      </div>
+    </footer>
+
+    <script src="./script.js" defer></script>
+  </body>
+</html>
