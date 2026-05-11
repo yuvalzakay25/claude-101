@@ -11,7 +11,14 @@
       "Bash(curl -s \"http://localhost:8767/Chapter%201%20-%20What%20is%20Claude/1.1%20-%20What%20is%20Claude/\")",
       "Bash(taskkill //IM node.exe //F)",
       "Bash(node -e \"require\\('fs'\\).readFileSync\\('course-nav.js','utf8'\\); console.log\\('parse ok'\\)\")",
-      "Bash(node --check \"C:\\\\Users\\\\COMPUTER\\\\Desktop\\\\עסק אתרים יובל\\\\מצגות\\\\Presentations\\\\Claude 101\\\\course-nav.js\")"
+      "Bash(node --check \"C:\\\\Users\\\\COMPUTER\\\\Desktop\\\\עסק אתרים יובל\\\\מצגות\\\\Presentations\\\\Claude 101\\\\course-nav.js\")",
+      "Bash(Get-ChildItem -Path \"C:\\\\Users\\\\COMPUTER\\\\Desktop\\\\עסק אתרים יובל\\\\מצגות\\\\Presentations\\\\Claude 101\" -Directory)",
+      "Bash(Select-Object Name)",
+      "Bash(xargs md5sum)",
+      "PowerShell(Get-Content *)",
+      "PowerShell($canon = Get-Content \"C:\\\\Users\\\\COMPUTER\\\\Desktop\\\\עסק אתרים יובל\\\\מצגות\\\\Presentations\\\\Claude 101\\\\Chapter 1 - What is Claude\\\\1.1 - What is Claude\\\\styles.css\"; $syll = Get-Content \"C:\\\\Users\\\\COMPUTER\\\\Desktop\\\\עסק אתרים יובל\\\\מצגות\\\\Presentations\\\\Claude 101\\\\00 - Course Syllabus\\\\styles.css\"; \"=== Syllabus appendix \\(lines 4869-end\\) ===\"; $syll[4868..\\($syll.Count-1\\)] -join \"`n\")",
+      "PowerShell(Copy-Item *)",
+      "PowerShell(Get-ChildItem *)"
     ]
   }
 }
