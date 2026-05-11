@@ -39,6 +39,8 @@ body.course-nav-mounted { padding-top: var(--cnav-h); }
   background: var(--cnav-bg);
   -webkit-backdrop-filter: blur(22px) saturate(140%);
   backdrop-filter: blur(22px) saturate(140%);
+  will-change: transform, backdrop-filter;
+  transform: translateZ(0);
   border-bottom: 1px solid var(--cnav-border);
   font-family: "Heebo", "Inter", system-ui, sans-serif;
   color: var(--cnav-text);

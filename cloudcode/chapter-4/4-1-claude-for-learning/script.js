@@ -1,7 +1,7 @@
 /* ════════════════════════════════════════════════════════════════════════
-   SCRIPT.JS  ·  Cinematic AI Learning OS — Lesson 4.1 · Claude ללמידה
+   SCRIPT.JS  ·  Cinematic AI Learning OS — Lesson 2.3 · Basic Prompt Types
    Lenis + GSAP/ScrollTrigger + IO scene reveal + HUD scroll-spy +
-   particle field + scroll-return + RAF conductor.
+   environment toggle + spatial cursor RAF + particle field + scroll-return.
    ════════════════════════════════════════════════════════════════════════ */
 
 (function () {
@@ -49,9 +49,10 @@
   }
 
   /* ──────────────────────────────────────────────────────────────────
-     CURSOR (light tracking — published as CSS vars; element hidden)
+     SPATIAL CURSOR
      ────────────────────────────────────────────────────────────────── */
   const cursor = {
+    el: document.querySelector('.spatial-cursor'),
     x: window.innerWidth / 2,
     y: window.innerHeight / 2,
     lx: window.innerWidth / 2,
@@ -59,11 +60,49 @@
     enabled: !reducedMotion && !coarsePointer
   };
 
+  if (!cursor.enabled && cursor.el) cursor.el.style.display = 'none';
+
   if (cursor.enabled) {
     window.addEventListener('mousemove', (e) => {
       cursor.x = e.clientX;
       cursor.y = e.clientY;
     }, { passive: true });
+
+    window.addEventListener('mouseleave', () => {
+      if (cursor.el) cursor.el.style.opacity = '0';
+    });
+    window.addEventListener('mouseenter', () => {
+      if (cursor.el) cursor.el.style.opacity = '1';
+    });
+  }
+
+  /* ──────────────────────────────────────────────────────────────────
+     CURSOR PROXIMITY — published as --proximity per surface
+     ────────────────────────────────────────────────────────────────── */
+  const proximityTargets = [];
+  function refreshProximityTargets() {
+    proximityTargets.length = 0;
+    document.querySelectorAll('.surface').forEach(el => {
+      proximityTargets.push(el);
+    });
+  }
+  refreshProximityTargets();
+
+  function updateProximity() {
+    if (!cursor.enabled) return;
+    const r = 240;
+    proximityTargets.forEach(el => {
+      const rect = el.getBoundingClientRect();
+      if (rect.bottom < -r || rect.top > window.innerHeight + r) {
+        el.style.setProperty('--proximity', '0');
+        return;
+      }
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const dist = Math.hypot(cursor.x - cx, cursor.y - cy);
+      const proximity = Math.max(0, 1 - dist / r);
+      el.style.setProperty('--proximity', proximity.toFixed(3));
+    });
   }
 
   /* ──────────────────────────────────────────────────────────────────
@@ -145,23 +184,48 @@
   }
 
   /* ──────────────────────────────────────────────────────────────────
-     RAF CONDUCTOR — cursor lerp + CSS vars + particles
+     RAF CONDUCTOR — cursor lerp + cursor element transform + proximity + particles
      ────────────────────────────────────────────────────────────────── */
   function conductor() {
+    if (document.hidden) {
+      requestAnimationFrame(conductor);
+      return;
+    }
+    
+    let isCursorMoving = false;
     if (cursor.enabled) {
-      cursor.lx += (cursor.x - cursor.lx) * 0.18;
-      cursor.ly += (cursor.y - cursor.ly) * 0.18;
-      root.style.setProperty('--cursor-x', (cursor.lx / window.innerWidth).toFixed(4));
-      root.style.setProperty('--cursor-y', (cursor.ly / window.innerHeight).toFixed(4));
+      const dx = cursor.x - cursor.lx;
+      const dy = cursor.y - cursor.ly;
+      cursor.lx += dx * 0.18;
+      cursor.ly += dy * 0.18;
+      
+      if (Math.abs(dx) > 0.1 || Math.abs(dy) > 0.1) {
+        isCursorMoving = true;
+        if (cursor.el) {
+          cursor.el.style.transform = `translate3d(${cursor.lx}px, ${cursor.ly}px, 0)`;
+        }
+        root.style.setProperty('--cursor-x', (cursor.lx / window.innerWidth).toFixed(4));
+        root.style.setProperty('--cursor-y', (cursor.ly / window.innerHeight).toFixed(4));
+      }
     }
 
+    // Only update proximity if cursor is moving to avoid getBoundingClientRect thrashing
+    if (isCursorMoving) {
+      updateProximity();
+    }
     tickParticles();
 
     requestAnimationFrame(conductor);
   }
 
   /* ──────────────────────────────────────────────────────────────────
-     SCENE REVEAL via IntersectionObserver
+     SCENE REVEAL via IntersectionObserver — puzzle assembly + re-trigger
+     - Reveal observer: sets data-revealed=true once the section enters
+       the viewport (with a 12% threshold). Pieces fly in from their
+       per-nth-child vectors and settle.
+     - Reset observer: removes data-revealed once the section is fully
+       outside a 1.5× viewport buffer, so the puzzle re-assembles on
+       every re-entry instead of revealing only once.
      ────────────────────────────────────────────────────────────────── */
   const scenes = Array.from(document.querySelectorAll('.scene'));
 
@@ -175,6 +239,7 @@
 
   const sceneResetObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
+      // Fully outside the expanded buffer → reset for next entry
       if (!entry.isIntersecting && !entry.target.classList.contains('scene--hero')) {
         entry.target.removeAttribute('data-revealed');
       }
@@ -191,7 +256,7 @@
   if (hero) hero.setAttribute('data-revealed', 'true');
 
   /* ──────────────────────────────────────────────────────────────────
-     HUD SCROLL-SPY — current/past/future state per act
+     HUD SCROLL-SPY — current/past/future
      ────────────────────────────────────────────────────────────────── */
   const hudActs = Array.from(document.querySelectorAll('.hud-act'));
   const sceneByAct = new Map();
@@ -203,15 +268,27 @@
   let lastCurrentAct = -1;
   const hudRail = document.querySelector('.hud-rail');
 
-  function updateHudState() {
-    let currentAct = 0;
-    const probe = window.innerHeight * 0.4;
-    scenes.forEach(s => {
+  let cachedSceneTops = [];
+  function cacheSceneLayouts() {
+    cachedSceneTops = scenes.map(s => {
       const rect = s.getBoundingClientRect();
-      if (rect.top < probe && rect.bottom > probe) {
-        currentAct = Number(s.getAttribute('data-scene-act') || 0);
+      return { el: s, top: rect.top + window.scrollY, bottom: rect.bottom + window.scrollY, act: Number(s.getAttribute('data-scene-act') || 0) };
+    });
+  }
+  window.addEventListener('resize', () => { setTimeout(cacheSceneLayouts, 200); });
+  window.addEventListener('load', cacheSceneLayouts);
+  
+  function updateHudState() {
+    if (cachedSceneTops.length === 0) cacheSceneLayouts();
+    let currentAct = 0;
+    const probe = window.scrollY + window.innerHeight * 0.4;
+    
+    cachedSceneTops.forEach(s => {
+      if (s.top < probe && s.bottom > probe) {
+        currentAct = s.act;
       }
     });
+    
     hudActs.forEach(btn => {
       const act = Number(btn.getAttribute('data-scene-act'));
       if (act < currentAct) {
@@ -226,8 +303,7 @@
       }
     });
 
-    // auto-scroll the rail on small screens to keep current act visible
-    if (currentAct !== lastCurrentAct && hudRail && window.innerWidth <= 840) {
+    if (currentAct !== lastCurrentAct && hudRail && window.innerWidth <= 720) {
       const activeBtn = hudActs.find(b => Number(b.getAttribute('data-scene-act')) === currentAct);
       if (activeBtn) {
         const btnRect  = activeBtn.getBoundingClientRect();
@@ -239,29 +315,12 @@
     lastCurrentAct = currentAct;
   }
 
+  // HUD nav clicks → smooth scroll to the corresponding scene
   hudActs.forEach(btn => {
     btn.addEventListener('click', () => {
       const act = Number(btn.getAttribute('data-scene-act'));
       const target = sceneByAct.get(act);
       if (!target) return;
-      if (lenis) {
-        lenis.scrollTo(target, { offset: -84, duration: 1.2 });
-      } else {
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    });
-  });
-
-  /* ──────────────────────────────────────────────────────────────────
-     PORTAL / IN-PAGE LINKS — route through lenis when available
-     ────────────────────────────────────────────────────────────────── */
-  document.querySelectorAll('a[href^="#"]').forEach(a => {
-    a.addEventListener('click', (e) => {
-      const href = a.getAttribute('href');
-      if (!href || href === '#') return;
-      const target = document.querySelector(href);
-      if (!target) return;
-      e.preventDefault();
       if (lenis) {
         lenis.scrollTo(target, { offset: -84, duration: 1.2 });
       } else {
@@ -316,13 +375,14 @@
   window.addEventListener('scroll', onScroll, { passive: true });
 
   /* ──────────────────────────────────────────────────────────────────
-     RESIZE — re-init particle canvas
+     RESIZE — re-init particle canvas + proximity targets
      ────────────────────────────────────────────────────────────────── */
   let resizeTimer = null;
   window.addEventListener('resize', () => {
     if (resizeTimer) clearTimeout(resizeTimer);
     resizeTimer = setTimeout(() => {
       initParticles();
+      refreshProximityTargets();
     }, 160);
   });
 

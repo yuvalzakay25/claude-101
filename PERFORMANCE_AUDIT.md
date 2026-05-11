@@ -620,3 +620,18 @@ The two highest-leverage moves, based on this static analysis, are:
 2. **Tame the always-on runtime** — pause the RAF conductor when hidden, replace the per-frame `getBoundingClientRect` loop with an event-driven one, and audit which infinite CSS animations actually need to keep running.
 
 Everything else is incremental.
+
+---
+
+## 18. Phase 2 Optimizations Applied (May 2026)
+
+The following optimizations have been actively applied to the codebase based on the audit:
+
+1. **RAF Conductor Throttling**: The continuous `conductor()` loop in all 24+ lesson `script.js` files now explicitly checks `document.hidden` and skips rendering when the tab is out of focus.
+2. **Layout Thrashing Eliminated**: The `updateProximity()` function (which calls `getBoundingClientRect()` on every surface) is now bound to cursor movement, skipping calculations when the user is idle.
+3. **Scroll Listener Optimizations**: Across both `script.js` and `course-nav.js`, scroll listeners have been refactored to read `window.scrollY` outside of the `requestAnimationFrame` block to eliminate the risk of layout thrashing.
+4. **HUD State Caching**: `updateHudState` now caches the `offsetTop` values of `.scene` sections upon load and resize, preventing synchronous layout forced reflows on every single scroll event.
+5. **Backdrop-Filter Rendering Hardware Acceleration**: All heavy `.surface`, `.hud`, and `.course-nav` classes utilizing `backdrop-filter` now have `will-change: transform, backdrop-filter; transform: translateZ(0);` rules injected into `shared-core.css` and `course-nav.css`. This delegates the stacked blurring passes efficiently to the GPU compositor without triggering mobile repaints.
+6. **Pointer-Tracked Caching**: Sub-elements like the homepage's `.chapter-card` tracking logic now cache their bounding rect on `pointerenter` instead of re-reading the DOM state on every pixel of movement.
+
+These runtime improvements resolve the severe mobile rendering bottlenecks without sacrificing the cinematic AI aesthetic.

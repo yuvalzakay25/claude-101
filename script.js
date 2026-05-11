@@ -21,10 +21,17 @@
   const menuBtn = $(".nav__menu-btn");
   const mobileMenu = $("#mobile-menu");
 
+  let scrollTicking = false;
   const updateNavScrolled = () => {
-    if (!nav) return;
-    if (window.scrollY > 12) nav.classList.add("is-scrolled");
-    else nav.classList.remove("is-scrolled");
+    const y = window.scrollY;
+    if (scrollTicking) return;
+    scrollTicking = true;
+    requestAnimationFrame(() => {
+      if (!nav) { scrollTicking = false; return; }
+      if (y > 12) nav.classList.add("is-scrolled");
+      else nav.classList.remove("is-scrolled");
+      scrollTicking = false;
+    });
   };
   updateNavScrolled();
   window.addEventListener("scroll", updateNavScrolled, { passive: true });
@@ -90,6 +97,7 @@
 
     const apply = () => {
       raf = 0;
+      if (document.hidden) return;
       const dx = (mouseX - 0.5) * 30;
       const dy = (mouseY - 0.5) * 30;
       orbEmber.style.translate  = `${dx}px ${dy}px`;
@@ -112,8 +120,15 @@
      ────────────────────────────────────────────────────────────────── */
   if (!prefersReducedMotion) {
     $$(".chapter-card").forEach((card) => {
+      let rect = null;
+      card.addEventListener("pointerenter", () => {
+        rect = card.getBoundingClientRect();
+      }, { passive: true });
+      card.addEventListener("pointerleave", () => {
+        rect = null;
+      }, { passive: true });
       card.addEventListener("pointermove", (e) => {
-        const rect = card.getBoundingClientRect();
+        if (!rect) rect = card.getBoundingClientRect();
         const x = ((e.clientX - rect.left) / rect.width) * 100;
         const y = ((e.clientY - rect.top) / rect.height) * 100;
         card.style.setProperty("--mx", x + "%");

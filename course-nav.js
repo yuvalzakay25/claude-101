@@ -263,10 +263,10 @@
     const SHOW_AT_TOP = 80;
 
     function onScroll() {
+      const y = window.scrollY;
       if (ticking) return;
       ticking = true;
       requestAnimationFrame(function () {
-        const y = window.scrollY;
         const dy = y - lastY;
         if (y < SHOW_AT_TOP) {
           navEl.classList.remove("course-nav--hidden");

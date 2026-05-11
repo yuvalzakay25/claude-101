@@ -306,6 +306,8 @@ button { font: inherit; color: inherit; background: none; border: none; padding:
     linear-gradient(180deg, rgba(5,5,7,0.85) 0%, rgba(5,5,7,0.4) 80%, transparent 100%);
   backdrop-filter: blur(var(--hud-blur)) saturate(var(--hud-saturate));
   -webkit-backdrop-filter: blur(var(--hud-blur)) saturate(var(--hud-saturate));
+  will-change: transform, backdrop-filter;
+  transform: translateZ(0);
   border-bottom: 1px solid var(--surface-glass-edge);
   transition: background 1400ms var(--ease-cinematic), border-color 1400ms var(--ease-cinematic);
 }
@@ -629,6 +631,8 @@ button { font: inherit; color: inherit; background: none; border: none; padding:
   color: var(--text-secondary);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
+  will-change: transform, backdrop-filter;
+  transform: translateZ(0);
 }
 
 .meta-chip--ember {
@@ -700,6 +704,8 @@ button { font: inherit; color: inherit; background: none; border: none; padding:
   background: var(--surface-glass-1);
   backdrop-filter: blur(22px) saturate(140%);
   -webkit-backdrop-filter: blur(22px) saturate(140%);
+  will-change: transform, backdrop-filter;
+  transform: translateZ(0);
   box-shadow:
     0 1px 0 0 var(--surface-glass-hl) inset,
     0 24px 60px -32px rgba(0,0,0,0.6);
@@ -2167,6 +2173,8 @@ button { font: inherit; color: inherit; background: none; border: none; padding:
   background: linear-gradient(135deg, rgba(255,122,61,0.12), rgba(28,28,38,0.7));
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
+  will-change: transform, backdrop-filter;
+  transform: translateZ(0);
   cursor: pointer;
   color: var(--text-primary);
   z-index: var(--z-floating);
@@ -2308,6 +2316,8 @@ button { font: inherit; color: inherit; background: none; border: none; padding:
   background: rgba(20, 14, 10, 0.18);
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
+  will-change: transform, backdrop-filter;
+  transform: translateZ(0);
   opacity: 0.18;
 }
 .float-word {

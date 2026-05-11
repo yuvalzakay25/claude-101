@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════════════════════════════════════
-   SCRIPT.JS  ·  Cinematic AI Learning OS — Lesson 3.3 · Working with Context
+   SCRIPT.JS  ·  Cinematic AI Learning OS — Lesson 2.3 · Basic Prompt Types
    Lenis + GSAP/ScrollTrigger + IO scene reveal + HUD scroll-spy +
    environment toggle + spatial cursor RAF + particle field + scroll-return.
    ════════════════════════════════════════════════════════════════════════ */
@@ -187,18 +187,32 @@
      RAF CONDUCTOR — cursor lerp + cursor element transform + proximity + particles
      ────────────────────────────────────────────────────────────────── */
   function conductor() {
+    if (document.hidden) {
+      requestAnimationFrame(conductor);
+      return;
+    }
+    
+    let isCursorMoving = false;
     if (cursor.enabled) {
-      cursor.lx += (cursor.x - cursor.lx) * 0.18;
-      cursor.ly += (cursor.y - cursor.ly) * 0.18;
-      if (cursor.el) {
-        cursor.el.style.transform =
-          `translate3d(${cursor.lx}px, ${cursor.ly}px, 0)`;
+      const dx = cursor.x - cursor.lx;
+      const dy = cursor.y - cursor.ly;
+      cursor.lx += dx * 0.18;
+      cursor.ly += dy * 0.18;
+      
+      if (Math.abs(dx) > 0.1 || Math.abs(dy) > 0.1) {
+        isCursorMoving = true;
+        if (cursor.el) {
+          cursor.el.style.transform = `translate3d(${cursor.lx}px, ${cursor.ly}px, 0)`;
+        }
+        root.style.setProperty('--cursor-x', (cursor.lx / window.innerWidth).toFixed(4));
+        root.style.setProperty('--cursor-y', (cursor.ly / window.innerHeight).toFixed(4));
       }
-      root.style.setProperty('--cursor-x', (cursor.lx / window.innerWidth).toFixed(4));
-      root.style.setProperty('--cursor-y', (cursor.ly / window.innerHeight).toFixed(4));
     }
 
-    updateProximity();
+    // Only update proximity if cursor is moving to avoid getBoundingClientRect thrashing
+    if (isCursorMoving) {
+      updateProximity();
+    }
     tickParticles();
 
     requestAnimationFrame(conductor);
@@ -206,6 +220,12 @@
 
   /* ──────────────────────────────────────────────────────────────────
      SCENE REVEAL via IntersectionObserver — puzzle assembly + re-trigger
+     - Reveal observer: sets data-revealed=true once the section enters
+       the viewport (with a 12% threshold). Pieces fly in from their
+       per-nth-child vectors and settle.
+     - Reset observer: removes data-revealed once the section is fully
+       outside a 1.5× viewport buffer, so the puzzle re-assembles on
+       every re-entry instead of revealing only once.
      ────────────────────────────────────────────────────────────────── */
   const scenes = Array.from(document.querySelectorAll('.scene'));
 
@@ -219,6 +239,7 @@
 
   const sceneResetObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
+      // Fully outside the expanded buffer → reset for next entry
       if (!entry.isIntersecting && !entry.target.classList.contains('scene--hero')) {
         entry.target.removeAttribute('data-revealed');
       }
@@ -247,15 +268,27 @@
   let lastCurrentAct = -1;
   const hudRail = document.querySelector('.hud-rail');
 
-  function updateHudState() {
-    let currentAct = 0;
-    const probe = window.innerHeight * 0.4;
-    scenes.forEach(s => {
+  let cachedSceneTops = [];
+  function cacheSceneLayouts() {
+    cachedSceneTops = scenes.map(s => {
       const rect = s.getBoundingClientRect();
-      if (rect.top < probe && rect.bottom > probe) {
-        currentAct = Number(s.getAttribute('data-scene-act') || 0);
+      return { el: s, top: rect.top + window.scrollY, bottom: rect.bottom + window.scrollY, act: Number(s.getAttribute('data-scene-act') || 0) };
+    });
+  }
+  window.addEventListener('resize', () => { setTimeout(cacheSceneLayouts, 200); });
+  window.addEventListener('load', cacheSceneLayouts);
+  
+  function updateHudState() {
+    if (cachedSceneTops.length === 0) cacheSceneLayouts();
+    let currentAct = 0;
+    const probe = window.scrollY + window.innerHeight * 0.4;
+    
+    cachedSceneTops.forEach(s => {
+      if (s.top < probe && s.bottom > probe) {
+        currentAct = s.act;
       }
     });
+    
     hudActs.forEach(btn => {
       const act = Number(btn.getAttribute('data-scene-act'));
       if (act < currentAct) {
@@ -282,6 +315,7 @@
     lastCurrentAct = currentAct;
   }
 
+  // HUD nav clicks → smooth scroll to the corresponding scene
   hudActs.forEach(btn => {
     btn.addEventListener('click', () => {
       const act = Number(btn.getAttribute('data-scene-act'));
