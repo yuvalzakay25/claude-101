@@ -1,0 +1,296 @@
+/* ════════════════════════════════════════════════════════════════════════
+   PRINT.CSS  ·  Lesson 4.2 · Claude לכתיבה
+   A4 portrait · dark cinematic background preserved · page-break safety.
+   Browser Ctrl+P → "Background graphics" must be ON.
+   ════════════════════════════════════════════════════════════════════════ */
+
+@page {
+  size: A4 portrait;
+  margin: 14mm 12mm;
+  background: #0a0a0f;
+}
+
+@media print {
+  html, body {
+    background: #0a0a0f !important;
+    color: #f5f1ec !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    color-adjust: exact !important;
+    font-size: 10.5pt !important;
+    line-height: 1.55 !important;
+  }
+
+  /* Hide live UI chrome */
+  .lesson-hud,
+  .scroll-return,
+  .spatial-cursor,
+  .scroll-hint,
+  .particle-field,
+  .light-beams,
+  .ambient-fog,
+  .deep-fog,
+  .neural-grid,
+  .meteor-shower-layer,
+  .floating-claude-layer,
+  .hero-orbital-ring,
+  .ownership-orbital,
+  .ownership-chamber__atmosphere,
+  .scene-bg-glow,
+  .hero-atmosphere,
+  .atmosphere-layer {
+    display: none !important;
+  }
+
+  body { cursor: auto !important; }
+
+  /* Container reset */
+  .presentation-container { padding-top: 0 !important; }
+
+  /* Each scene becomes a flowing print block */
+  .scene {
+    min-height: 0 !important;
+    padding: 8mm 0 !important;
+    max-width: 100% !important;
+    page-break-inside: auto;
+    break-inside: auto;
+    opacity: 1 !important;
+    transform: none !important;
+    gap: 5mm !important;
+  }
+
+  /* Force every major scene to start on its own page (after the hero) */
+  .scene + .scene {
+    page-break-before: always;
+    break-before: page;
+  }
+
+  /* Headings keep with their following content */
+  .scene-header,
+  .scene-title,
+  .surface-title,
+  .struggle-card__title,
+  .summary-pillar__title,
+  .insight-band__title,
+  .iron-law__statement {
+    page-break-after: avoid;
+    break-after: avoid;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  /* Hero — compact for print */
+  .scene--hero { padding-top: 0 !important; }
+  .hero-glow,
+  .neural-topology { display: none !important; }
+  .hero-title {
+    font-size: 24pt !important;
+    line-height: 1.15 !important;
+    color: #ffb38a !important;
+    -webkit-text-fill-color: #ffb38a !important;
+    background: none !important;
+  }
+  .hero-title .word {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+  .hero-title .word:nth-child(5) {
+    color: #ff7a3d !important;
+    -webkit-text-fill-color: #ff7a3d !important;
+    background: none !important;
+  }
+  .hero-subtitle { font-size: 11pt !important; color: #d4cfc6 !important; }
+  .hero-actions { display: none !important; }
+
+  /* Surface = printable card */
+  .surface {
+    background: #12121a !important;
+    border: 1px solid rgba(255,255,255,0.10) !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    page-break-inside: avoid;
+    break-inside: avoid;
+    margin-bottom: 6mm !important;
+    padding: 6mm 7mm !important;
+    border-radius: 4mm !important;
+  }
+
+  .surface::before { display: none !important; }
+
+  /* Surface variants — flatten gradients to flat colors */
+  .surface--analogy   { background: #14121a !important; border-color: rgba(138,110,224,0.25) !important; }
+  .surface--portal    { background: #16120e !important; border-color: rgba(255,200,140,0.25) !important; }
+  .surface--insight   { background: #1a130e !important; border-color: rgba(255,200,140,0.30) !important; }
+  .surface--diagnosis { background: #14121a !important; border-color: rgba(138,110,224,0.30) !important; }
+  .surface--warning   { background: #1a1014 !important; border-color: rgba(255,90,115,0.32) !important; }
+  .surface--final     { background: #1a130e !important; border-color: rgba(255,200,140,0.40) !important; }
+
+  /* Code / prompt blocks — never split */
+  pre,
+  code,
+  .prompt-snippet,
+  .prompt-block {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    background: #1c1c26 !important;
+    border: 1px solid rgba(255,255,255,0.10) !important;
+    color: #f5f1ec !important;
+    font-size: 9pt !important;
+  }
+
+  .prompt-block::before { display: none !important; }
+
+  /* Collapse split / pair layouts to a single column */
+  .dialogue-compare,
+  .metaphor-flip,
+  .future-flip,
+  .mistake-flip {
+    grid-template-columns: 1fr !important;
+    display: grid !important;
+    gap: 4mm !important;
+  }
+
+  .dialogue-divider,
+  .metaphor-arrow,
+  .future-arrow,
+  .mistake-flip__divider { display: none !important; }
+
+  /* Grid layouts — keep cells together */
+  .summary-pillar,
+  .struggle-card,
+  .adapt-pillar,
+  .quiz-card,
+  .prompt-card,
+  .discipline-card,
+  .brain-channel,
+  .learning-channel,
+  .pro-ask,
+  .brain-action,
+  .benefit-list li,
+  .behind-scenes li,
+  .ownership-contact {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    background: #16161e !important;
+  }
+
+  /* Grids — keep flexible */
+  .summary-pillars,
+  .struggle-grid,
+  .adapt-grid,
+  .quiz-deck,
+  .prompt-deck,
+  .discipline-grid,
+  .brain-channels-grid,
+  .learning-channels,
+  .pro-asks-grid,
+  .brain-actions-grid,
+  .benefit-list,
+  .behind-scenes,
+  .plan-inputs,
+  .gps-diagram,
+  .paradigm-shift {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  /* SVG diagrams — keep on one page */
+  .paradigm-shift,
+  .gps-diagram,
+  .plan-inputs {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    background: #0d0d14 !important;
+    padding: 4mm !important;
+  }
+
+  .paradigm-shift__svg,
+  .gps-diagram__svg,
+  .plan-inputs__svg {
+    max-height: 80mm !important;
+  }
+
+  /* Force gradients-as-text to render as flat color in print */
+  .scene-title em,
+  .signature-glyph__char,
+  .iron-law__left,
+  .iron-law__right,
+  .big-insight em {
+    background: none !important;
+    -webkit-background-clip: initial !important;
+    background-clip: initial !important;
+    color: #ff9466 !important;
+    -webkit-text-fill-color: #ff9466 !important;
+    filter: none !important;
+  }
+
+  .iron-law__left {
+    color: #b89bff !important;
+    -webkit-text-fill-color: #b89bff !important;
+  }
+
+  /* Big insight / final */
+  .big-insight {
+    color: #d4cfc6 !important;
+    font-size: 14pt !important;
+    line-height: 1.45 !important;
+  }
+  .big-insight strong { color: #f5f1ec !important; }
+  .big-insight--final { font-size: 16pt !important; }
+
+  /* Iron law — readable in print */
+  .iron-law {
+    background: #14110e !important;
+    border: 1px dashed rgba(255,200,140,0.40) !important;
+  }
+  .iron-law__statement { font-size: 26pt !important; }
+
+  /* Warning stripe */
+  .warning-stripe {
+    background: #1a1014 !important;
+    border: 1px solid rgba(255,90,115,0.35) !important;
+  }
+
+  /* Ownership chamber — clean */
+  .scene--ownership {
+    page-break-before: always;
+    text-align: center !important;
+  }
+
+  .surface--ownership {
+    background: #14110e !important;
+    border: 1px solid rgba(255,200,140,0.35) !important;
+    box-shadow: none !important;
+  }
+
+  .signature-glyph__char {
+    font-size: 36pt !important;
+    color: #ff9466 !important;
+    -webkit-text-fill-color: #ff9466 !important;
+    filter: none !important;
+  }
+
+  /* Links printable */
+  a {
+    color: #ffb38a !important;
+    text-decoration: none !important;
+  }
+
+  /* Remove animations entirely for print */
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  /* Float-glyph layers — kill */
+  .float-glyph,
+  .meteor { display: none !important; }
+
+  /* Feature eyebrow stripe */
+  .scene--feature::before {
+    color: #ff9466 !important;
+    opacity: 0.7 !important;
+  }
+}

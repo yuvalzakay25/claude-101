@@ -1,0 +1,1850 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta
+      name="description"
+      content="פרק 4.2 — Claude לכתיבה · Module 4 · Lesson 4.2 — איך Claude משנה את עולם הכתיבה: מיילים, פוסטים, סיכומים, תסריטים ו־Brainstorming יצירתי."
+    />
+
+    <title>פרק 4.2 — Claude לכתיבה · Lesson 4.2 · Claude 101</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./print.css" media="print" />
+  </head>
+
+  <body data-mood="ember" data-hud-revealed="false">
+    <!-- ═══════════════════════════════════════════════════════════════════
+         SVG ICON SPRITE
+         ═══════════════════════════════════════════════════════════════════ -->
+    <svg class="icon-sprite" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden;">
+      <defs>
+        <symbol id="icon-check" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+            d="M4 12.5 L9.5 18 L20 6"/>
+        </symbol>
+        <symbol id="icon-x" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            d="M6 6 L18 18 M18 6 L6 18"/>
+        </symbol>
+        <symbol id="icon-warning" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <line x1="12" y1="7" x2="12" y2="13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="12" cy="16.5" r="1" fill="currentColor"/>
+        </symbol>
+        <symbol id="icon-pen" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"
+            d="M4 20 L4 16 L16 4 L20 8 L8 20 Z M14 6 L18 10"/>
+        </symbol>
+        <symbol id="icon-spark" viewBox="0 0 24 24">
+          <path fill="currentColor" d="M12 2 L14 10 L22 12 L14 14 L12 22 L10 14 L2 12 L10 10 Z" />
+        </symbol>
+        <symbol id="icon-gear" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <path fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"
+            d="M12 3 V6 M12 18 V21 M3 12 H6 M18 12 H21 M5.6 5.6 L7.7 7.7 M16.3 16.3 L18.4 18.4 M5.6 18.4 L7.7 16.3 M16.3 7.7 L18.4 5.6"/>
+        </symbol>
+        <symbol id="icon-mail" viewBox="0 0 24 24">
+          <rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M3 7 L12 13 L21 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </symbol>
+        <symbol id="icon-bulb" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"
+            d="M9 17 H15 M10 20 H14 M12 3 C7.6 3 5 6 5 9.5 C5 12 6.5 13.5 8 14.5 C9 15.2 9 16 9 17 H15 C15 16 15 15.2 16 14.5 C17.5 13.5 19 12 19 9.5 C19 6 16.4 3 12 3 Z"/>
+        </symbol>
+        <symbol id="icon-clip" viewBox="0 0 24 24">
+          <rect x="6" y="3" width="12" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <line x1="9" y1="8" x2="15" y2="8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          <line x1="9" y1="12" x2="15" y2="12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          <line x1="9" y1="16" x2="13" y2="16" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        </symbol>
+      </defs>
+    </svg>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         ATMOSPHERE LAYER
+         ═══════════════════════════════════════════════════════════════════ -->
+    <div class="atmosphere-layer" aria-hidden="true">
+      <div class="deep-fog"></div>
+      <div class="ambient-fog"></div>
+      <svg class="neural-grid" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <pattern id="grid-cell-42" x="0" y="0" width="80" height="80" patternUnits="userSpaceOnUse">
+            <path d="M 80 0 L 0 0 0 80" fill="none" stroke="rgba(245,241,236,0.06)" stroke-width="0.5" />
+          </pattern>
+          <radialGradient id="grid-fade-42" cx="50%" cy="50%" r="55%">
+            <stop offset="0%" stop-color="rgba(245,241,236,0)" />
+            <stop offset="60%" stop-color="rgba(245,241,236,0.6)" />
+            <stop offset="100%" stop-color="rgba(245,241,236,0.95)" />
+          </radialGradient>
+          <mask id="grid-mask-42"><rect width="100%" height="100%" fill="url(#grid-fade-42)" /></mask>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#grid-cell-42)" mask="url(#grid-mask-42)" />
+      </svg>
+      <div class="light-beams">
+        <div class="beam beam--ember"></div>
+        <div class="beam beam--violet"></div>
+      </div>
+      <canvas class="particle-field"></canvas>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         FLOATING GLYPH LAYER — Writing DNA
+         ═══════════════════════════════════════════════════════════════════ -->
+    <div class="floating-claude-layer" aria-hidden="true">
+      <span class="float-glyph float-glyph--asterisk float-glyph--xl" style="top:9%;right:7%;animation-duration:24s;animation-delay:-2s;">
+        <svg viewBox="0 0 100 100" fill="none">
+          <path d="M50 4 L54 46 L96 50 L54 54 L50 96 L46 54 L4 50 L46 46 Z" fill="currentColor"/>
+          <path d="M50 14 L52 48 L86 50 L52 52 L50 86 L48 52 L14 50 L48 48 Z" fill="currentColor" opacity="0.55" transform="rotate(45 50 50)"/>
+        </svg>
+      </span>
+      <span class="float-glyph float-glyph--asterisk float-glyph--md" style="top:18%;left:6%;animation-duration:30s;animation-delay:-9s;">
+        <svg viewBox="0 0 100 100" fill="none">
+          <path d="M50 4 L54 46 L96 50 L54 54 L50 96 L46 54 L4 50 L46 46 Z" fill="currentColor"/>
+          <path d="M50 14 L52 48 L86 50 L52 52 L50 86 L48 52 L14 50 L48 48 Z" fill="currentColor" opacity="0.55" transform="rotate(45 50 50)"/>
+        </svg>
+      </span>
+      <span class="float-glyph float-glyph--asterisk float-glyph--sm" style="top:48%;right:13%;animation-duration:18s;animation-delay:-5s;">
+        <svg viewBox="0 0 100 100" fill="none"><path d="M50 4 L54 46 L96 50 L54 54 L50 96 L46 54 L4 50 L46 46 Z" fill="currentColor"/></svg>
+      </span>
+      <span class="float-glyph float-glyph--asterisk float-glyph--xs" style="top:74%;left:15%;animation-duration:24s;animation-delay:-12s;">
+        <svg viewBox="0 0 100 100" fill="none"><path d="M50 4 L54 46 L96 50 L54 54 L50 96 L46 54 L4 50 L46 46 Z" fill="currentColor"/></svg>
+      </span>
+      <span class="float-glyph float-glyph--spark" style="top:38%;left:42%;animation-duration:16s;animation-delay:-6s;">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 L14 10 L22 12 L14 14 L12 22 L10 14 L2 12 L10 10 Z" /></svg>
+      </span>
+      <span class="float-glyph float-glyph--spark float-glyph--xs" style="top:7%;left:32%;animation-duration:14s;animation-delay:-1s;">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 L14 10 L22 12 L14 14 L12 22 L10 14 L2 12 L10 10 Z" /></svg>
+      </span>
+      <span class="float-glyph float-glyph--word" style="top:54%;left:8%;animation-duration:32s;animation-delay:-8s;">
+        <span class="float-word">draft · refine · publish</span>
+      </span>
+      <span class="float-glyph float-glyph--word" style="top:24%;right:11%;animation-duration:36s;animation-delay:-14s;">
+        <span class="float-word float-word--mono">tone === everything</span>
+      </span>
+      <span class="float-glyph float-glyph--word" style="top:42%;right:7%;animation-duration:38s;animation-delay:-16s;">
+        <span class="float-word">hook · value · ending</span>
+      </span>
+      <span class="float-glyph float-glyph--word" style="top:68%;left:50%;animation-duration:36s;animation-delay:-7s;">
+        <span class="float-word">brainstorm · expand · reframe</span>
+      </span>
+      <span class="float-glyph float-glyph--word" style="top:6%;left:68%;animation-duration:34s;animation-delay:-19s;">
+        <span class="float-word float-word--mono">claude.write(idea)</span>
+      </span>
+      <span class="float-glyph float-glyph--word" style="top:84%;right:48%;animation-duration:32s;animation-delay:-11s;">
+        <span class="float-word float-word--mono">thought → structure</span>
+      </span>
+      <span class="float-glyph float-glyph--word" style="top:32%;left:36%;animation-duration:36s;animation-delay:-4s;">
+        <span class="float-word">stop · the · scroll</span>
+      </span>
+      <span class="float-glyph float-glyph--word" style="top:20%;left:52%;animation-duration:30s;animation-delay:-2s;">
+        <span class="float-word">email · post · script</span>
+      </span>
+      <span class="float-glyph float-glyph--prompt" style="top:76%;left:38%;animation-duration:20s;animation-delay:-13s;">
+        <span class="float-word float-word--mono">rewrite_with_warmth()</span>
+      </span>
+      <span class="float-glyph float-glyph--prompt float-glyph--xs" style="top:12%;left:42%;animation-duration:18s;animation-delay:-5s;">
+        <span class="float-word float-word--mono">v4.2</span>
+      </span>
+      <span class="float-glyph float-glyph--prompt float-glyph--xs" style="top:58%;right:14%;animation-duration:20s;animation-delay:-12s;">
+        <span class="float-word float-word--mono">// hook</span>
+      </span>
+      <span class="float-glyph float-glyph--prompt float-glyph--xs" style="top:34%;right:20%;animation-duration:22s;animation-delay:-17s;">
+        <span class="float-word float-word--mono">// tone</span>
+      </span>
+      <span class="float-glyph float-glyph--prompt float-glyph--xs" style="top:78%;left:6%;animation-duration:24s;animation-delay:-9s;">
+        <span class="float-word float-word--mono">&gt;_ writer</span>
+      </span>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         METEOR-SHOWER LAYER
+         ═══════════════════════════════════════════════════════════════════ -->
+    <div class="meteor-shower-layer" aria-hidden="true">
+      <span class="meteor meteor--1"></span>
+      <span class="meteor meteor--2"></span>
+      <span class="meteor meteor--3"></span>
+      <span class="meteor meteor--4"></span>
+      <span class="meteor meteor--5"></span>
+      <span class="meteor meteor--6"></span>
+      <span class="meteor meteor--7"></span>
+      <span class="meteor meteor--8"></span>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         ROCKET-FLIGHT LAYER
+         ═══════════════════════════════════════════════════════════════════ -->
+    <div class="rocket-flight-layer" aria-hidden="true">
+      <span class="rocket-glyph rocket-glyph--path-a">
+        <svg viewBox="0 0 80 30" fill="none">
+          <path class="rocket-glyph__flame" d="M0 15 L10 8 L18 12 L24 9 L28 15 L24 21 L18 18 L10 22 Z" />
+          <path class="rocket-glyph__flame rocket-glyph__flame--inner" d="M6 15 L14 11 L20 14 L22 15 L20 16 L14 19 Z" />
+          <path class="rocket-glyph__body" d="M22 9 L60 9 Q72 9 78 15 Q72 21 60 21 L22 21 Z" />
+          <path class="rocket-glyph__fin" d="M30 9 L36 2 L42 9 Z" />
+          <path class="rocket-glyph__fin" d="M30 21 L36 28 L42 21 Z" />
+          <rect class="rocket-glyph__seam" x="46" y="9" width="2" height="12" />
+          <circle class="rocket-glyph__port" cx="68" cy="15" r="3" />
+        </svg>
+      </span>
+      <span class="rocket-glyph rocket-glyph--path-b">
+        <svg viewBox="0 0 80 30" fill="none">
+          <path class="rocket-glyph__flame" d="M0 15 L10 8 L18 12 L24 9 L28 15 L24 21 L18 18 L10 22 Z" />
+          <path class="rocket-glyph__flame rocket-glyph__flame--inner" d="M6 15 L14 11 L20 14 L22 15 L20 16 L14 19 Z" />
+          <path class="rocket-glyph__body" d="M22 9 L60 9 Q72 9 78 15 Q72 21 60 21 L22 21 Z" />
+          <path class="rocket-glyph__fin" d="M30 9 L36 2 L42 9 Z" />
+          <path class="rocket-glyph__fin" d="M30 21 L36 28 L42 21 Z" />
+          <rect class="rocket-glyph__seam" x="46" y="9" width="2" height="12" />
+          <circle class="rocket-glyph__port" cx="68" cy="15" r="3" />
+        </svg>
+      </span>
+      <span class="rocket-glyph rocket-glyph--path-c">
+        <svg viewBox="0 0 80 30" fill="none">
+          <path class="rocket-glyph__flame" d="M0 15 L10 8 L18 12 L24 9 L28 15 L24 21 L18 18 L10 22 Z" />
+          <path class="rocket-glyph__flame rocket-glyph__flame--inner" d="M6 15 L14 11 L20 14 L22 15 L20 16 L14 19 Z" />
+          <path class="rocket-glyph__body" d="M22 9 L60 9 Q72 9 78 15 Q72 21 60 21 L22 21 Z" />
+          <path class="rocket-glyph__fin" d="M30 9 L36 2 L42 9 Z" />
+          <path class="rocket-glyph__fin" d="M30 21 L36 28 L42 21 Z" />
+          <rect class="rocket-glyph__seam" x="46" y="9" width="2" height="12" />
+          <circle class="rocket-glyph__port" cx="68" cy="15" r="3" />
+        </svg>
+      </span>
+      <span class="rocket-glyph rocket-glyph--path-d">
+        <svg viewBox="0 0 80 30" fill="none">
+          <path class="rocket-glyph__flame" d="M0 15 L10 8 L18 12 L24 9 L28 15 L24 21 L18 18 L10 22 Z" />
+          <path class="rocket-glyph__flame rocket-glyph__flame--inner" d="M6 15 L14 11 L20 14 L22 15 L20 16 L14 19 Z" />
+          <path class="rocket-glyph__body" d="M22 9 L60 9 Q72 9 78 15 Q72 21 60 21 L22 21 Z" />
+          <path class="rocket-glyph__fin" d="M30 9 L36 2 L42 9 Z" />
+          <path class="rocket-glyph__fin" d="M30 21 L36 28 L42 21 Z" />
+          <rect class="rocket-glyph__seam" x="46" y="9" width="2" height="12" />
+          <circle class="rocket-glyph__port" cx="68" cy="15" r="3" />
+        </svg>
+      </span>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         SPATIAL CURSOR
+         ═══════════════════════════════════════════════════════════════════ -->
+    <div class="spatial-cursor" aria-hidden="true">
+      <div class="cursor-halo"></div>
+      <div class="cursor-core"></div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         CINEMATIC TOP HUD
+         ═══════════════════════════════════════════════════════════════════ -->
+    <header class="lesson-hud" data-hud-state="expanded" role="banner">
+      <div class="hud-sigil" aria-label="זהות שיעור">
+        <span class="hud-sigil__spark" aria-hidden="true"></span>
+        <span class="hud-sigil__id">4.2</span>
+        <span class="hud-sigil__course">Claude 101</span>
+      </div>
+
+      <nav class="hud-rail" aria-label="ניווט בין סצנות השיעור">
+        <div class="hud-rail__track">
+          <button class="hud-act" type="button" data-scene-act="0" data-state="current" aria-label="פתיחה — Claude לכתיבה">
+            <span class="hud-act__beacon" aria-hidden="true"></span><span class="hud-act__label">פתיחה</span><span class="hud-act__underbeam" aria-hidden="true"></span>
+          </button>
+          <button class="hud-act" type="button" data-scene-act="1" data-state="future" aria-label="מה זאת בעצם כתיבה">
+            <span class="hud-act__beacon" aria-hidden="true"></span><span class="hud-act__label">כתיבה</span><span class="hud-act__underbeam" aria-hidden="true"></span>
+          </button>
+          <button class="hud-act" type="button" data-scene-act="2" data-state="future" aria-label="מה Claude יודע ואיפה הגבול">
+            <span class="hud-act__beacon" aria-hidden="true"></span><span class="hud-act__label">Claude</span><span class="hud-act__underbeam" aria-hidden="true"></span>
+          </button>
+          <button class="hud-act" type="button" data-scene-act="3" data-state="future" aria-label="כתיבת מיילים מקצועיים ואישיים">
+            <span class="hud-act__beacon" aria-hidden="true"></span><span class="hud-act__label">מיילים</span><span class="hud-act__underbeam" aria-hidden="true"></span>
+          </button>
+          <button class="hud-act" type="button" data-scene-act="4" data-state="future" aria-label="טון משנה הכל">
+            <span class="hud-act__beacon" aria-hidden="true"></span><span class="hud-act__label">טון</span><span class="hud-act__underbeam" aria-hidden="true"></span>
+          </button>
+          <button class="hud-act" type="button" data-scene-act="5" data-state="future" aria-label="פוסטים לרשתות חברתיות">
+            <span class="hud-act__beacon" aria-hidden="true"></span><span class="hud-act__label">פוסטים</span><span class="hud-act__underbeam" aria-hidden="true"></span>
+          </button>
+          <button class="hud-act" type="button" data-scene-act="6" data-state="future" aria-label="סיכום מאמרים וספרים">
+            <span class="hud-act__beacon" aria-hidden="true"></span><span class="hud-act__label">סיכום</span><span class="hud-act__underbeam" aria-hidden="true"></span>
+          </button>
+          <button class="hud-act" type="button" data-scene-act="7" data-state="future" aria-label="כתיבת תסריטים לסרטונים קצרים">
+            <span class="hud-act__beacon" aria-hidden="true"></span><span class="hud-act__label">תסריט</span><span class="hud-act__underbeam" aria-hidden="true"></span>
+          </button>
+          <button class="hud-act" type="button" data-scene-act="8" data-state="future" aria-label="Brainstorming ורעיונות יצירתיים">
+            <span class="hud-act__beacon" aria-hidden="true"></span><span class="hud-act__label">רעיונות</span><span class="hud-act__underbeam" aria-hidden="true"></span>
+          </button>
+          <button class="hud-act" type="button" data-scene-act="9" data-state="future" aria-label="התובנה הגדולה וסיכום">
+            <span class="hud-act__beacon" aria-hidden="true"></span><span class="hud-act__label">תובנה</span><span class="hud-act__underbeam" aria-hidden="true"></span>
+          </button>
+          <button class="hud-act" type="button" data-scene-act="10" data-state="future" aria-label="חתימת בעלות">
+            <span class="hud-act__beacon" aria-hidden="true"></span><span class="hud-act__label">חתימה</span><span class="hud-act__underbeam" aria-hidden="true"></span>
+          </button>
+        </div>
+      </nav>
+
+      <div class="hud-progress-stream" aria-hidden="true"></div>
+
+      <a class="hud-signature" href="#ownership-chamber" aria-label="חתימת בעלות">
+        <span class="hud-signature__mark" aria-hidden="true">©</span>
+      </a>
+    </header>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         PRESENTATION CONTAINER
+         ═══════════════════════════════════════════════════════════════════ -->
+    <main class="presentation-container">
+
+      <!-- ▓▓▓ ACT 0 · Hero Awakening ▓▓▓ -->
+      <section id="hero-scene" class="scene scene--hero" data-scene-mood="ember" data-scene-act="0">
+        <div class="hero-atmosphere" aria-hidden="true">
+          <div class="hero-glow hero-glow--ember"></div>
+          <div class="hero-glow hero-glow--violet"></div>
+          <div class="hero-orbital-ring"></div>
+          <svg class="neural-topology hero-neural" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <radialGradient id="heroNodeGlow42" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="var(--color-ember)" stop-opacity="0.85" />
+                <stop offset="60%" stop-color="var(--color-ember)" stop-opacity="0.18" />
+                <stop offset="100%" stop-color="var(--color-ember)" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <g class="edges">
+              <line class="edge" x1="160" y1="240" x2="380" y2="180" />
+              <line class="edge" x1="380" y1="180" x2="600" y2="320" />
+              <line class="edge" x1="600" y1="320" x2="820" y2="200" />
+              <line class="edge" x1="820" y1="200" x2="1060" y2="340" />
+              <line class="edge" x1="160" y1="240" x2="280" y2="460" />
+              <line class="edge" x1="280" y1="460" x2="600" y2="320" />
+              <line class="edge" x1="600" y1="320" x2="900" y2="500" />
+              <line class="edge" x1="1060" y1="340" x2="900" y2="500" />
+              <line class="edge" x1="280" y1="460" x2="540" y2="600" />
+              <line class="edge" x1="540" y1="600" x2="900" y2="500" />
+              <line class="edge" x1="120" y1="420" x2="280" y2="460" />
+              <line class="edge" x1="120" y1="420" x2="160" y2="240" />
+              <line class="edge" x1="380" y1="180" x2="280" y2="460" />
+              <line class="edge" x1="600" y1="320" x2="540" y2="600" />
+            </g>
+            <g class="nodes">
+              <circle class="node-halo" cx="160" cy="240" r="22" fill="url(#heroNodeGlow42)" />
+              <circle class="node" cx="160" cy="240" r="4" />
+              <circle class="node-halo" cx="380" cy="180" r="20" fill="url(#heroNodeGlow42)" />
+              <circle class="node" cx="380" cy="180" r="4" />
+              <circle class="node-halo" cx="280" cy="460" r="18" fill="url(#heroNodeGlow42)" />
+              <circle class="node" cx="280" cy="460" r="3.5" />
+              <circle class="node-halo" cx="600" cy="320" r="32" fill="url(#heroNodeGlow42)" />
+              <circle class="node node--center" cx="600" cy="320" r="6" />
+              <circle class="node-halo" cx="820" cy="200" r="20" fill="url(#heroNodeGlow42)" />
+              <circle class="node" cx="820" cy="200" r="4" />
+              <circle class="node-halo" cx="1060" cy="340" r="22" fill="url(#heroNodeGlow42)" />
+              <circle class="node" cx="1060" cy="340" r="4" />
+              <circle class="node-halo" cx="540" cy="600" r="18" fill="url(#heroNodeGlow42)" />
+              <circle class="node" cx="540" cy="600" r="3.5" />
+              <circle class="node-halo" cx="900" cy="500" r="20" fill="url(#heroNodeGlow42)" />
+              <circle class="node" cx="900" cy="500" r="4" />
+              <circle class="node-halo" cx="120" cy="420" r="16" fill="url(#heroNodeGlow42)" />
+              <circle class="node" cx="120" cy="420" r="3" />
+            </g>
+          </svg>
+        </div>
+
+        <div class="hero-meta">
+          <span class="meta-chip">Module 4 · Lesson 4.2</span>
+          <span class="meta-chip meta-chip--ember">Claude 101 · פרק 4.2 · Claude לכתיבה</span>
+        </div>
+
+        <h1 class="hero-title">
+          <span class="word">פרק</span>
+          <span class="word">4.2</span>
+          <span class="word">—</span>
+          <span class="word">Claude</span>
+          <span class="word">לכתיבה</span>
+        </h1>
+
+        <p class="hero-subtitle">
+          אם יש תחום שבו AI יצר <em>מהפכה אמיתית</em> — זה עולם הכתיבה.
+          <strong>ולא בגלל ש־AI "יודע לכתוב".</strong>
+          אלא בגלל שהוא משנה משהו <em>הרבה יותר עמוק:</em>
+          <strong>את הדרך שבה בני אדם חושבים, מארגנים ומבטאים רעיונות.</strong>
+        </p>
+
+        <div class="hero-actions">
+          <a class="portal portal--primary" href="#what-is-writing">
+            <span class="portal__label">להתחיל</span>
+            <span class="portal__edge" aria-hidden="true"></span>
+          </a>
+          <a class="portal portal--ghost" href="#summary-chamber">
+            <span class="portal__label">לסקור את התוכן</span>
+          </a>
+        </div>
+
+        <div class="scroll-hint" aria-hidden="true">
+          <span class="scroll-hint__label">גלול</span>
+          <div class="scroll-hint__line"></div>
+        </div>
+      </section>
+
+      <!-- ▓▓▓ ACT 1 · What is Writing? — Thought becoming structure ▓▓▓ -->
+      <section
+        id="what-is-writing"
+        class="scene scene--concept scene--feature"
+        data-scene-mood="ember"
+        data-scene-act="1"
+        style="--feature-eyebrow:'OPENING · מה זאת בעצם כתיבה';"
+      >
+        <div class="scene-bg-glow" aria-hidden="true"></div>
+
+        <header class="scene-header">
+          <span class="meta-chip">🧠 4.2 · הגדרה עמוקה</span>
+          <h2 class="scene-title">
+            🧠 קודם כל — <em>מה זאת בעצם כתיבה?</em>
+          </h2>
+          <p class="scene-lede">
+            <strong>רוב האנשים חושבים שכתיבה היא:</strong>
+            <em>מילים, משפטים, דקדוק.</em>
+            <strong>אבל מקצועית?</strong>
+            כתיבה היא <em>חשיבה שהפכה למבנה תקשורתי.</em>
+          </p>
+        </header>
+
+        <article class="surface surface--analogy">
+          <span class="meta-chip meta-chip--ember">📚 ההגדרה הפופולרית</span>
+          <h3 class="surface-title">מה רוב האנשים <em>חושבים שזה</em></h3>
+          <p class="surface-body">
+            כששואלים אדם רגיל מה זאת כתיבה, התשובה כמעט תמיד אותה:
+          </p>
+
+          <ul class="learning-channels" aria-label="ההגדרה הפופולרית של כתיבה">
+            <li class="learning-channel"><span class="learning-channel__num">01</span><span class="learning-channel__label">מילים</span></li>
+            <li class="learning-channel"><span class="learning-channel__num">02</span><span class="learning-channel__label">משפטים</span></li>
+            <li class="learning-channel"><span class="learning-channel__num">03</span><span class="learning-channel__label">דקדוק</span></li>
+          </ul>
+
+          <div class="reanchor-quote" dir="rtl" aria-label="הגדרה מקצועית">
+            <p style="margin:0 0 6px;"><strong>אבל מקצועית?</strong></p>
+            <p style="margin:0;">כתיבה היא <em>חשיבה שהפכה למבנה תקשורתי.</em></p>
+          </div>
+        </article>
+
+        <article class="surface surface--portal">
+          <span class="meta-chip meta-chip--ember">🎬 מה זה אומר?</span>
+          <h3 class="surface-title">בכל פעם שאתה כותב — <em>אתה בעצם</em></h3>
+          <p class="surface-body">
+            כאשר אתה כותב <strong>מייל, פוסט, תסריט, הודעה או מאמר</strong> — אתה בעצם:
+          </p>
+
+          <div class="adapt-grid">
+            <div class="adapt-pillar">
+              <span class="adapt-pillar__num">01</span>
+              <h4 class="adapt-pillar__title"><em>מארגן</em> מחשבות</h4>
+              <p class="adapt-pillar__body">לוקח את החומר הגולמי שזורם לך בראש ומסדר אותו לפי סדר.</p>
+            </div>
+            <div class="adapt-pillar">
+              <span class="adapt-pillar__num">02</span>
+              <h4 class="adapt-pillar__title"><em>בוחר</em> טון</h4>
+              <p class="adapt-pillar__body">קר · חם · מקצועי · אישי — כל בחירה משנה איך הקורא ירגיש.</p>
+            </div>
+            <div class="adapt-pillar">
+              <span class="adapt-pillar__num">03</span>
+              <h4 class="adapt-pillar__title"><em>בונה</em> זרימה</h4>
+              <p class="adapt-pillar__body">סדר נכון של רעיונות שמוביל את הקורא צעד־צעד.</p>
+            </div>
+            <div class="adapt-pillar">
+              <span class="adapt-pillar__num">04</span>
+              <h4 class="adapt-pillar__title"><em>מעביר</em> רגש או רעיון</h4>
+              <p class="adapt-pillar__body">לא רק מידע — תחושה. הקורא צריך להרגיש משהו, לא רק להבין.</p>
+            </div>
+            <div class="adapt-pillar adapt-pillar--wide">
+              <span class="adapt-pillar__num">05</span>
+              <h4 class="adapt-pillar__title"><em>משפיע</em> על הקורא</h4>
+              <p class="adapt-pillar__body">כתיבה טובה גורמת למשהו לקרות — להבנה, להחלטה, לפעולה, לאמון.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="surface surface--insight">
+          <span class="meta-chip meta-chip--ember">🏗️ הארכיטקטורה של כתיבה</span>
+          <h3 class="surface-title">מ־<em>מחשבות גולמיות</em> ל־<em>מבנה תקשורתי</em></h3>
+          <p class="surface-body">
+            הנה איך זה נראה בפועל — דיאגרמה של מה קורה כשאדם <strong>כותב משהו טוב.</strong>
+          </p>
+
+          <div class="writing-arch" role="img"
+            aria-label="דיאגרמת ארכיטקטורה של כתיבה: מחשבות גולמיות (רעיונות, רגשות, כוונה, ידע) נכנסות אל מנוע כתיבה (ארגון, טון, זרימה, השפעה) ויוצאות כמבנה תקשורתי קונקרטי כמו מייל, פוסט או מאמר.">
+            <svg class="writing-arch__svg" viewBox="0 0 1100 480" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <marker id="wa-arrow-42" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+                  <path d="M0,0 L10,5 L0,10 Z" fill="rgba(255,200,140,0.95)" />
+                </marker>
+                <radialGradient id="wa-engine-42" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="rgba(255,166,107,0.55)" />
+                  <stop offset="100%" stop-color="rgba(255,166,107,0)" />
+                </radialGradient>
+              </defs>
+
+              <!-- LEFT — chaotic raw thoughts -->
+              <text x="160" y="34" text-anchor="middle" class="diag-eyebrow diag-eyebrow--violet">RAW · מחשבות גולמיות</text>
+              <g>
+                <circle cx="80" cy="120" r="22" fill="rgba(138,110,224,0.18)" stroke="rgba(138,110,224,0.55)" stroke-width="1.2"/>
+                <text x="80" y="124" text-anchor="middle" class="diag-foot diag-foot--violet">רעיון</text>
+              </g>
+              <g>
+                <circle cx="200" cy="180" r="20" fill="rgba(138,110,224,0.18)" stroke="rgba(138,110,224,0.55)" stroke-width="1.2"/>
+                <text x="200" y="184" text-anchor="middle" class="diag-foot diag-foot--violet">רגש</text>
+              </g>
+              <g>
+                <circle cx="100" cy="240" r="18" fill="rgba(138,110,224,0.18)" stroke="rgba(138,110,224,0.55)" stroke-width="1.2"/>
+                <text x="100" y="244" text-anchor="middle" class="diag-foot diag-foot--violet">כוונה</text>
+              </g>
+              <g>
+                <circle cx="240" cy="280" r="18" fill="rgba(138,110,224,0.18)" stroke="rgba(138,110,224,0.55)" stroke-width="1.2"/>
+                <text x="240" y="284" text-anchor="middle" class="diag-foot diag-foot--violet">ידע</text>
+              </g>
+              <g>
+                <circle cx="160" cy="350" r="16" fill="rgba(138,110,224,0.18)" stroke="rgba(138,110,224,0.55)" stroke-width="1.2"/>
+                <text x="160" y="354" text-anchor="middle" class="diag-foot diag-foot--violet">חוויה</text>
+              </g>
+
+              <!-- arrows into engine -->
+              <line x1="105" y1="124" x2="450" y2="200" stroke="rgba(255,200,140,0.55)" stroke-width="1.2" stroke-dasharray="3 3"/>
+              <line x1="220" y1="180" x2="450" y2="220" stroke="rgba(255,200,140,0.55)" stroke-width="1.2" stroke-dasharray="3 3"/>
+              <line x1="120" y1="240" x2="450" y2="240" stroke="rgba(255,200,140,0.55)" stroke-width="1.2" stroke-dasharray="3 3"/>
+              <line x1="260" y1="280" x2="450" y2="260" stroke="rgba(255,200,140,0.55)" stroke-width="1.2" stroke-dasharray="3 3"/>
+              <line x1="180" y1="350" x2="450" y2="280" stroke="rgba(255,200,140,0.55)" stroke-width="1.2" stroke-dasharray="3 3"/>
+
+              <!-- ENGINE -->
+              <circle cx="550" cy="240" r="120" fill="url(#wa-engine-42)" />
+              <circle class="paradigm-claude-ring" cx="550" cy="240" r="92" />
+              <text x="550" y="180" text-anchor="middle" class="diag-eyebrow diag-eyebrow--ember">WRITING ENGINE</text>
+              <text x="550" y="216" text-anchor="middle" class="diag-foot diag-foot--ember">ארגון</text>
+              <text x="550" y="238" text-anchor="middle" class="diag-foot diag-foot--ember">טון</text>
+              <text x="550" y="260" text-anchor="middle" class="diag-foot diag-foot--ember">זרימה</text>
+              <text x="550" y="282" text-anchor="middle" class="diag-foot diag-foot--ember">השפעה</text>
+
+              <!-- arrows out -->
+              <line x1="650" y1="190" x2="800" y2="120" stroke="rgba(255,200,140,0.95)" stroke-width="1.6" marker-end="url(#wa-arrow-42)"/>
+              <line x1="660" y1="220" x2="800" y2="200" stroke="rgba(255,200,140,0.95)" stroke-width="1.6" marker-end="url(#wa-arrow-42)"/>
+              <line x1="660" y1="260" x2="800" y2="280" stroke="rgba(255,200,140,0.95)" stroke-width="1.6" marker-end="url(#wa-arrow-42)"/>
+              <line x1="650" y1="290" x2="800" y2="360" stroke="rgba(255,200,140,0.95)" stroke-width="1.6" marker-end="url(#wa-arrow-42)"/>
+
+              <!-- RIGHT — structured outputs -->
+              <text x="940" y="34" text-anchor="middle" class="diag-eyebrow diag-eyebrow--ember">OUTPUT · מבנה תקשורתי</text>
+              <rect class="anatomy-output-card" x="810" y="98" width="240" height="46" rx="10" />
+              <text x="930" y="126" text-anchor="middle" class="diag-foot diag-foot--ember">📧 מייל</text>
+              <rect class="anatomy-output-card" x="810" y="178" width="240" height="46" rx="10" />
+              <text x="930" y="206" text-anchor="middle" class="diag-foot diag-foot--ember">📱 פוסט</text>
+              <rect class="anatomy-output-card" x="810" y="258" width="240" height="46" rx="10" />
+              <text x="930" y="286" text-anchor="middle" class="diag-foot diag-foot--ember">🎥 תסריט</text>
+              <rect class="anatomy-output-card" x="810" y="338" width="240" height="46" rx="10" />
+              <text x="930" y="366" text-anchor="middle" class="diag-foot diag-foot--ember">📖 מאמר</text>
+
+              <text x="550" y="430" text-anchor="middle" class="diag-eyebrow diag-eyebrow--ember">FROM RAW THOUGHT · TO COMMUNICATIVE STRUCTURE</text>
+              <text x="550" y="456" text-anchor="middle" class="diag-foot diag-foot--muted">כתיבה היא חשיבה שהפכה למבנה — לא רק מילים</text>
+            </svg>
+          </div>
+
+          <p class="diag-frame__caption">
+            <strong>זה ההבדל בין "להגיד מילים" לבין "לכתוב באמת":</strong>
+            כתיבה אמיתית היא <em>תהליך</em> שבו מחשבה גולמית הופכת ל־
+            <em>מבנה שמישהו אחר יכול לקלוט.</em>
+          </p>
+        </article>
+      </section>
+
+      <!-- ▓▓▓ ACT 2 · What Claude is Good At + Limitations ▓▓▓ -->
+      <section
+        id="claude-strengths"
+        class="scene scene--concept"
+        data-scene-mood="violet"
+        data-scene-act="2"
+        style="--feature-eyebrow:'STRENGTHS · מה Claude יודע ואיפה הגבול';"
+      >
+        <div class="scene-bg-glow" aria-hidden="true"></div>
+
+        <header class="scene-header">
+          <span class="meta-chip">🤖 Concept 02 · יכולות + מגבלות</span>
+          <h2 class="scene-title">
+            🤖 ומה Claude יודע <em>לעשות טוב מאוד?</em>
+          </h2>
+          <p class="scene-lede">
+            לפני שמדברים על שימושים ספציפיים — חייבים לעצור רגע ולשאול: <em>במה Claude באמת חזק?</em>
+            ולא פחות חשוב — <strong>איפה הוא לא?</strong>
+          </p>
+        </header>
+
+        <article class="surface surface--portal">
+          <span class="meta-chip meta-chip--ember">✅ הכוחות של Claude בכתיבה</span>
+          <h3 class="surface-title">Claude <em>חזק מאוד</em> ב־</h3>
+          <p class="surface-body">
+            הכישורים האלה הם הליבה של מה שהופך אותו לכלי כתיבה אמיתי — לא רק "מחולל טקסט".
+          </p>
+
+          <ul class="brain-actions-grid" aria-label="שמונת הכוחות של Claude בכתיבה">
+            <li class="brain-action"><svg width="18" height="18" aria-hidden="true"><use href="#icon-check"/></svg><span>ניסוח</span></li>
+            <li class="brain-action"><svg width="18" height="18" aria-hidden="true"><use href="#icon-check"/></svg><span>ארגון מידע</span></li>
+            <li class="brain-action"><svg width="18" height="18" aria-hidden="true"><use href="#icon-check"/></svg><span>שינוי סגנון</span></li>
+            <li class="brain-action"><svg width="18" height="18" aria-hidden="true"><use href="#icon-check"/></svg><span>התאמת טון</span></li>
+            <li class="brain-action"><svg width="18" height="18" aria-hidden="true"><use href="#icon-check"/></svg><span>כתיבה יצירתית</span></li>
+            <li class="brain-action"><svg width="18" height="18" aria-hidden="true"><use href="#icon-check"/></svg><span>סיכום</span></li>
+            <li class="brain-action"><svg width="18" height="18" aria-hidden="true"><use href="#icon-check"/></svg><span>Brainstorming</span></li>
+            <li class="brain-action"><svg width="18" height="18" aria-hidden="true"><use href="#icon-check"/></svg><span>שכתוב ושיפור טקסטים</span></li>
+          </ul>
+        </article>
+
+        <article class="surface surface--warning">
+          <div class="warning-stripe">
+            <svg width="32" height="32"><use href="#icon-warning"/></svg>
+            <div class="warning-stripe__body">
+              <h3 class="warning-stripe__title">⚠️ אבל חשוב להבין משהו עמוק</h3>
+              <p class="warning-stripe__text">
+                Claude <strong>לא:</strong>
+                <strong>"מרגיש"</strong>,
+                <strong>"חווה השראה"</strong>,
+                <strong>"חושב כמו סופר"</strong>.
+                <em>הוא מודל שמזהה ומייצר Patterns של כתיבה אנושית.</em>
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <article class="surface surface--insight">
+          <span class="meta-chip meta-chip--ember">🤯 וזה מה שהופך אותו לכל כך חזק</span>
+          <h3 class="surface-title">כי הוא אומן <em>על קנה מידה עצום</em></h3>
+          <p class="surface-body">
+            ה־Patterns האלה לא הומצאו מאוויר — הם נשאבו ממיליוני דוגמאות אנושיות אמיתיות:
+          </p>
+
+          <div class="brain-channels-grid">
+            <div class="brain-channel"><span class="brain-channel__icon">📚</span><span class="brain-channel__label">ספרים</span></div>
+            <div class="brain-channel"><span class="brain-channel__icon">📰</span><span class="brain-channel__label">מאמרים</span></div>
+            <div class="brain-channel"><span class="brain-channel__icon">🎬</span><span class="brain-channel__label">תסריטים</span></div>
+            <div class="brain-channel"><span class="brain-channel__icon">📧</span><span class="brain-channel__label">מיילים</span></div>
+            <div class="brain-channel"><span class="brain-channel__icon">📱</span><span class="brain-channel__label">פוסטים</span></div>
+            <div class="brain-channel"><span class="brain-channel__icon">🌐</span><span class="brain-channel__label">תוכן אינטרנטי</span></div>
+            <div class="brain-channel"><span class="brain-channel__icon">💬</span><span class="brain-channel__label">דיאלוגים</span></div>
+          </div>
+
+          <div class="insight-band">
+            <p class="insight-band__title">🧠 בקנה מידה עצום</p>
+            <p class="insight-band__body">
+              <strong>זה לא ש־Claude "סופר".</strong> זה שכשאתה מבקש ממנו פוסט מקצועי —
+              הוא ראה <em>מיליוני פוסטים מקצועיים</em> והפנים את הצורה שלהם.
+              זה לא כישרון — זה <em>זיהוי דפוסים</em> שהופך לכלי שימושי בידיים שלך.
+            </p>
+          </div>
+        </article>
+      </section>
+
+      <!-- ▓▓▓ ACT 3 · Professional + Personal Emails ▓▓▓ -->
+      <section
+        id="emails"
+        class="scene scene--concept scene--feature"
+        data-scene-mood="ember"
+        data-scene-act="3"
+        style="--feature-eyebrow:'EMAILS · כתיבת מיילים מקצועיים ואישיים';"
+      >
+        <div class="scene-bg-glow" aria-hidden="true"></div>
+
+        <header class="scene-header">
+          <span class="meta-chip">📧 Concept 03 · השימוש הכי נפוץ</span>
+          <h2 class="scene-title">
+            📧 כתיבת מיילים <em>מקצועיים ואישיים</em>
+          </h2>
+          <p class="scene-lede">
+            <strong>זה אחד השימושים הכי נפוצים בעולם האמיתי.</strong>
+            כי לא משנה איפה אתה עובד או מה אתה עושה — <em>אתה כותב מיילים.</em>
+          </p>
+        </header>
+
+        <article class="surface surface--diagnosis">
+          <span class="meta-chip meta-chip--violet">🧠 למה אנשים מתקשים לכתוב מיילים?</span>
+          <h3 class="surface-title">כי צריך לחשוב על <em>שישה דברים בו־זמנית</em></h3>
+          <p class="surface-body">
+            כתיבת מייל מקצועי דורשת תכנון, בחירה והערכה — כולם בו זמן.
+          </p>
+
+          <ul class="pro-asks-grid" aria-label="ששת השיקולים בכתיבת מייל">
+            <li class="pro-ask"><svg width="18" height="18" aria-hidden="true"><use href="#icon-clip"/></svg><span>ניסוח</span></li>
+            <li class="pro-ask"><svg width="18" height="18" aria-hidden="true"><use href="#icon-clip"/></svg><span>טון</span></li>
+            <li class="pro-ask"><svg width="18" height="18" aria-hidden="true"><use href="#icon-clip"/></svg><span>מקצועיות</span></li>
+            <li class="pro-ask"><svg width="18" height="18" aria-hidden="true"><use href="#icon-clip"/></svg><span>סדר</span></li>
+            <li class="pro-ask"><svg width="18" height="18" aria-hidden="true"><use href="#icon-clip"/></svg><span>רושם</span></li>
+            <li class="pro-ask"><svg width="18" height="18" aria-hidden="true"><use href="#icon-clip"/></svg><span>בהירות</span></li>
+          </ul>
+        </article>
+
+        <article class="surface surface--insight">
+          <span class="meta-chip meta-chip--ember">🎬 הפער שכולם מכירים</span>
+          <h3 class="surface-title">לפעמים אנשים <em>יודעים מה הם רוצים להגיד</em></h3>
+
+          <div class="dialogue-compare">
+            <div class="dialogue-card dialogue-card--passive">
+              <span class="dialogue-card__eyebrow">KNOW · יודעים</span>
+              <h4 class="dialogue-card__title">מה הם רוצים להגיד</h4>
+              <ul class="dialogue-card__list">
+                <li><svg width="16" height="16" aria-hidden="true"><use href="#icon-check"/></svg>הסיטואציה ברורה</li>
+                <li><svg width="16" height="16" aria-hidden="true"><use href="#icon-check"/></svg>המסר ברור</li>
+                <li><svg width="16" height="16" aria-hidden="true"><use href="#icon-check"/></svg>הכוונה ברורה</li>
+              </ul>
+              <p class="dialogue-card__foot">המוח כבר עיבד את <em>מה.</em></p>
+            </div>
+
+            <div class="dialogue-divider" aria-hidden="true">
+              <span class="dialogue-divider__line"></span>
+              <span class="dialogue-divider__label">≠</span>
+            </div>
+
+            <div class="dialogue-card dialogue-card--active">
+              <span class="dialogue-card__eyebrow">DON'T KNOW · לא יודעים</span>
+              <h4 class="dialogue-card__title">איך להגיד את זה <em>נכון</em></h4>
+              <ul class="dialogue-card__list">
+                <li><svg width="16" height="16" aria-hidden="true"><use href="#icon-x"/></svg>איך לפתוח</li>
+                <li><svg width="16" height="16" aria-hidden="true"><use href="#icon-x"/></svg>באיזה טון</li>
+                <li><svg width="16" height="16" aria-hidden="true"><use href="#icon-x"/></svg>איך לסיים</li>
+                <li><svg width="16" height="16" aria-hidden="true"><use href="#icon-x"/></svg>איך לא להישמע גס/חלש</li>
+              </ul>
+              <p class="dialogue-card__foot"><em>פה</em> Claude נהיה מאוד שימושי.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="surface surface--portal">
+          <span class="meta-chip meta-chip--ember">📚 דוגמה מעשית</span>
+          <h3 class="surface-title">איך נראית <em>בקשה אמיתית</em>?</h3>
+
+          <pre class="prompt-block prompt-block--featured" dir="rtl"><code>"כתוב לי מייל מקצועי ללקוח,
+שמסביר שיהיה עיכוב קטן בפרויקט,
+בטון מכבד ומרגיע"</code></pre>
+
+          <p class="surface-body" style="margin-top:18px;">
+            <strong>🧠 מה Claude עושה מאחורי הקלעים?</strong>
+            <em>הוא מנסה:</em>
+          </p>
+
+          <ul class="behind-scenes" aria-label="מה Claude עושה מאחורי הקלעים בכתיבת מייל">
+            <li><svg width="16" height="16" aria-hidden="true"><use href="#icon-gear"/></svg>להבין את הסיטואציה</li>
+            <li><svg width="16" height="16" aria-hidden="true"><use href="#icon-gear"/></svg>לזהות את הטון הרצוי</li>
+            <li><svg width="16" height="16" aria-hidden="true"><use href="#icon-gear"/></svg>לבחור מילים מתאימות</li>
+            <li><svg width="16" height="16" aria-hidden="true"><use href="#icon-gear"/></svg>לבנות Flow נכון</li>
+          </ul>
+        </article>
+      </section>
+
+      <!-- ▓▓▓ ACT 4 · Tone changes EVERYTHING ▓▓▓ -->
+      <section
+        id="tone-matters"
+        class="scene scene--concept"
+        data-scene-mood="violet"
+        data-scene-act="4"
+        style="--feature-eyebrow:'TONE · אותן מילים, רגש שונה לגמרי';"
+      >
+        <div class="scene-bg-glow" aria-hidden="true"></div>
+
+        <header class="scene-header">
+          <span class="meta-chip">🎭 Concept 04 · TONE = EVERYTHING</span>
+          <h2 class="scene-title">
+            🎭 Tone משנה <em>EVERYTHING</em>
+          </h2>
+          <p class="scene-lede">
+            <strong>אותו מייל</strong> יכול להישמע <em>תוקפני, קר, לחוץ, מקצועי, חם, או אנושי —</em>
+            <strong>רק לפי הניסוח.</strong>
+          </p>
+        </header>
+
+        <article class="surface surface--portal">
+          <span class="meta-chip meta-chip--ember">🌐 מפת הטונים</span>
+          <h3 class="surface-title">אותה הודעה — <em>שש קריאות שונות</em></h3>
+          <p class="surface-body">
+            דיאגרמת טון: לוקחים <strong>אותו תוכן</strong> ומפצלים אותו לשש דרכי הגשה.
+            <em>שים לב</em> איך הקורא ירגיש שונה לחלוטין בכל אחת.
+          </p>
+
+          <div class="tone-shift" role="img"
+            aria-label="דיאגרמת מפת טונים: אותה הודעה ('הפרויקט יתעכב') יוצאת בשש גרסאות שונות — תוקפני, קר, לחוץ, מקצועי, חם ואנושי. כל גרסה משנה את התחושה אצל הקורא, גם כשהמסר זהה.">
+            <svg class="tone-shift__svg" viewBox="0 0 1100 520" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <marker id="ts-arrow-42" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+                  <path d="M0,0 L10,5 L0,10 Z" fill="rgba(255,200,140,0.85)" />
+                </marker>
+                <radialGradient id="ts-core-42" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="rgba(255,166,107,0.55)" />
+                  <stop offset="100%" stop-color="rgba(255,166,107,0)" />
+                </radialGradient>
+              </defs>
+
+              <!-- CORE -->
+              <text x="550" y="36" text-anchor="middle" class="diag-eyebrow diag-eyebrow--ember">SAME MESSAGE · SIX TONES</text>
+              <circle cx="550" cy="260" r="92" fill="url(#ts-core-42)" />
+              <circle class="anatomy-hub-ring" cx="550" cy="260" r="68" />
+              <text x="550" y="248" text-anchor="middle" class="diag-eyebrow diag-eyebrow--ember">CORE MESSAGE</text>
+              <text x="550" y="270" text-anchor="middle" class="diag-foot diag-foot--ember">"הפרויקט יתעכב"</text>
+              <text x="550" y="290" text-anchor="middle" class="diag-foot diag-foot--muted">אותו תוכן · אותה עובדה</text>
+
+              <!-- 6 spokes -->
+              <!-- 1: AGGRESSIVE (top-left) -->
+              <line x1="490" y1="220" x2="280" y2="120" stroke="rgba(255,90,115,0.85)" stroke-width="1.6" marker-end="url(#ts-arrow-42)"/>
+              <rect x="80" y="80" width="220" height="80" rx="12" fill="rgba(255,90,115,0.10)" stroke="rgba(255,90,115,0.55)" stroke-width="1.2"/>
+              <text x="190" y="106" text-anchor="middle" class="diag-eyebrow diag-eyebrow--violet">TONE 01 · תוקפני</text>
+              <text x="190" y="130" text-anchor="middle" class="diag-label diag-label--strong">"זה מתעכב. תתמודדו."</text>
+              <text x="190" y="150" text-anchor="middle" class="diag-foot diag-foot--muted">הקורא: נעלב · נסגר</text>
+
+              <!-- 2: COLD (left middle) -->
+              <line x1="468" y1="260" x2="280" y2="260" stroke="rgba(120,160,220,0.85)" stroke-width="1.6" marker-end="url(#ts-arrow-42)"/>
+              <rect x="80" y="220" width="220" height="80" rx="12" fill="rgba(120,160,220,0.10)" stroke="rgba(120,160,220,0.55)" stroke-width="1.2"/>
+              <text x="190" y="246" text-anchor="middle" class="diag-eyebrow" style="fill:rgba(140,180,230,0.95);">TONE 02 · קר</text>
+              <text x="190" y="270" text-anchor="middle" class="diag-label diag-label--strong">"הפרויקט יתעכב."</text>
+              <text x="190" y="290" text-anchor="middle" class="diag-foot diag-foot--muted">הקורא: לא מבין · רחוק</text>
+
+              <!-- 3: STRESSED (bottom-left) -->
+              <line x1="490" y1="300" x2="280" y2="400" stroke="rgba(255,194,77,0.9)" stroke-width="1.6" marker-end="url(#ts-arrow-42)"/>
+              <rect x="80" y="360" width="220" height="80" rx="12" fill="rgba(255,194,77,0.10)" stroke="rgba(255,194,77,0.55)" stroke-width="1.2"/>
+              <text x="190" y="386" text-anchor="middle" class="diag-eyebrow" style="fill:rgba(255,210,130,0.95);">TONE 03 · לחוץ</text>
+              <text x="190" y="410" text-anchor="middle" class="diag-label diag-label--strong">"מתנצלים, יש בלגן..."</text>
+              <text x="190" y="430" text-anchor="middle" class="diag-foot diag-foot--muted">הקורא: דואג · מאבד אמון</text>
+
+              <!-- 4: PROFESSIONAL (top-right) -->
+              <line x1="610" y1="220" x2="820" y2="120" stroke="rgba(255,200,140,0.95)" stroke-width="1.6" marker-end="url(#ts-arrow-42)"/>
+              <rect x="800" y="80" width="220" height="80" rx="12" fill="rgba(255,166,107,0.10)" stroke="rgba(255,166,107,0.55)" stroke-width="1.2"/>
+              <text x="910" y="106" text-anchor="middle" class="diag-eyebrow diag-eyebrow--ember">TONE 04 · מקצועי</text>
+              <text x="910" y="130" text-anchor="middle" class="diag-label diag-label--ember">"צפוי עיכוב קטן בלוחות"</text>
+              <text x="910" y="150" text-anchor="middle" class="diag-foot diag-foot--ember">הקורא: סומך · רגוע</text>
+
+              <!-- 5: WARM (right middle) -->
+              <line x1="632" y1="260" x2="820" y2="260" stroke="rgba(255,166,107,0.95)" stroke-width="1.6" marker-end="url(#ts-arrow-42)"/>
+              <rect x="800" y="220" width="220" height="80" rx="12" fill="rgba(255,200,140,0.12)" stroke="rgba(255,200,140,0.65)" stroke-width="1.2"/>
+              <text x="910" y="246" text-anchor="middle" class="diag-eyebrow diag-eyebrow--ember">TONE 05 · חם</text>
+              <text x="910" y="270" text-anchor="middle" class="diag-label diag-label--ember">"רוצים לעדכן אותך..."</text>
+              <text x="910" y="290" text-anchor="middle" class="diag-foot diag-foot--ember">הקורא: מוערך · מעורב</text>
+
+              <!-- 6: HUMAN (bottom-right) -->
+              <line x1="610" y1="300" x2="820" y2="400" stroke="rgba(107,212,160,0.9)" stroke-width="1.6" marker-end="url(#ts-arrow-42)"/>
+              <rect x="800" y="360" width="220" height="80" rx="12" fill="rgba(107,212,160,0.10)" stroke="rgba(107,212,160,0.55)" stroke-width="1.2"/>
+              <text x="910" y="386" text-anchor="middle" class="diag-eyebrow" style="fill:rgba(130,225,175,0.95);">TONE 06 · אנושי</text>
+              <text x="910" y="410" text-anchor="middle" class="diag-label diag-label--strong">"מתפתחים — רוצים שתדע"</text>
+              <text x="910" y="430" text-anchor="middle" class="diag-foot diag-foot--muted">הקורא: שותף · מחובר</text>
+
+              <text x="550" y="486" text-anchor="middle" class="diag-eyebrow diag-eyebrow--ember">SAME WORDS · DIFFERENT WORLD</text>
+              <text x="550" y="508" text-anchor="middle" class="diag-foot diag-foot--muted">הטון הוא מה שקובע איך המסר ייקלט אצל הקורא</text>
+            </svg>
+          </div>
+        </article>
+
+        <article class="surface surface--portal">
+          <span class="meta-chip meta-chip--ember">📚 דוגמה · אותו מסר, שתי גרסאות</span>
+          <h3 class="surface-title">השוואה <em>צמודה</em></h3>
+
+          <div class="metaphor-flip">
+            <div class="metaphor-card metaphor-card--scary">
+              <span class="metaphor-card__eyebrow">❌ קר מדי</span>
+              <p class="metaphor-card__phrase">"הפרויקט יתעכב."</p>
+              <p class="metaphor-card__foot">😶 שום הקשר. שום הזדהות. נשמע כמו הודעת כפתור.</p>
+            </div>
+            <div class="metaphor-arrow" aria-hidden="true">
+              <span class="metaphor-arrow__line"></span>
+              <span class="metaphor-arrow__head">→</span>
+              <span class="metaphor-arrow__label">שינוי טון</span>
+            </div>
+            <div class="metaphor-card metaphor-card--simple">
+              <span class="metaphor-card__eyebrow">✅ מקצועי ואנושי</span>
+              <p class="metaphor-card__phrase">"אנחנו עובדים כדי לספק את התוצאה הטובה ביותר, ולכן צפוי עיכוב קטן בלוחות הזמנים."</p>
+              <p class="metaphor-card__foot">😌 הקורא מבין למה. הסבר → הרגעה → אמון.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="surface surface--insight">
+          <span class="meta-chip meta-chip--ember">🤯 וזה סופר חשוב בעולם האמיתי</span>
+          <h3 class="surface-title">כי תקשורת טובה <em>יכולה</em></h3>
+
+          <ul class="benefit-list" aria-label="ארבעה רווחים מתקשורת בטון נכון">
+            <li><svg width="16" height="16" aria-hidden="true"><use href="#icon-check"/></svg>למנוע חיכוכים</li>
+            <li><svg width="16" height="16" aria-hidden="true"><use href="#icon-check"/></svg>לשפר יחסים</li>
+            <li><svg width="16" height="16" aria-hidden="true"><use href="#icon-check"/></svg>ליצור אמון</li>
+            <li><svg width="16" height="16" aria-hidden="true"><use href="#icon-check"/></svg>להיראות מקצועית יותר</li>
+          </ul>
+
+          <div class="insight-band">
+            <p class="insight-band__title">🎬 השורה התחתונה</p>
+            <p class="insight-band__body">
+              <strong>אותם מילים, אותו מסר — אבל הטון הוא מה שמחליט</strong>
+              אם הצד השני יסגור עליך, יסלח לך, או יבטח בך עוד יותר.
+            </p>
+          </div>
+        </article>
+      </section>
+
+      <!-- ▓▓▓ ACT 5 · Social Posts + Hooks ▓▓▓ -->
+      <section
+        id="social-posts"
+        class="scene scene--concept scene--feature"
+        data-scene-mood="ember"
+        data-scene-act="5"
+        style="--feature-eyebrow:'POSTS · יצירת פוסטים לרשתות חברתיות';"
+      >
+        <div class="scene-bg-glow" aria-hidden="true"></div>
+
+        <header class="scene-header">
+          <span class="meta-chip">📱 Concept 05 · התפוצצות התוכן</span>
+          <h2 class="scene-title">
+            📱 יצירת פוסטים <em>לרשתות חברתיות</em>
+          </h2>
+          <p class="scene-lede">
+            <strong>וזה תחום שהתפוצץ עם AI 🚀</strong> כי תוכן לרשתות צריך לעמוד בארבעה תנאים בו זמנית —
+            ולא לכל אחד יש את היכולת לעמוד בכולם בכל פעם.
+          </p>
+        </header>
+
+        <article class="surface surface--portal">
+          <span class="meta-chip meta-chip--ember">🧠 למה תוכן לרשתות הוא קשה?</span>
+          <h3 class="surface-title">כי תוכן לרשתות <em>צריך</em></h3>
+
+          <div class="adapt-grid">
+            <div class="adapt-pillar">
+              <span class="adapt-pillar__num">01</span>
+              <h4 class="adapt-pillar__title">למשוך תשומת לב <em>מהר</em></h4>
+              <p class="adapt-pillar__body">יש לך פחות משנייה לפני שהאצבע ממשיכה לגלול.</p>
+            </div>
+            <div class="adapt-pillar">
+              <span class="adapt-pillar__num">02</span>
+              <h4 class="adapt-pillar__title">להיות <em>ברור</em></h4>
+              <p class="adapt-pillar__body">בלי קונטקסט, בלי מבוא ארוך — ישר לעניין.</p>
+            </div>
+            <div class="adapt-pillar">
+              <span class="adapt-pillar__num">03</span>
+              <h4 class="adapt-pillar__title">לעורר <em>רגש או עניין</em></h4>
+              <p class="adapt-pillar__body">פוסט בלי רגש = פוסט שעוברים מעליו.</p>
+            </div>
+            <div class="adapt-pillar">
+              <span class="adapt-pillar__num">04</span>
+              <h4 class="adapt-pillar__title">לגרום לאנשים <em>לעצור בגלילה</em></h4>
+              <p class="adapt-pillar__body">היעד האמיתי — לעצור את האצבע.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="surface surface--analogy">
+          <span class="meta-chip meta-chip--ember">🎯 וזה מוביל למושג חשוב מאוד</span>
+          <h3 class="surface-title">מה זה <em>Hook?</em></h3>
+          <p class="surface-body">
+            <strong>Hook</strong> = המשפט הראשון שגורם לאנשים <em>לא להמשיך לגלול.</em>
+            הנה איך זה עובד מבחינה מבנית — דיאגרמת אנטומיה של Hook.
+          </p>
+
+          <div class="hook-anatomy" role="img"
+            aria-label="דיאגרמת אנטומיה של Hook: המוח של הגולש בגלילה רואה משפט פתיחה, הוא מפעיל ארבעה טריגרים — סקרנות, מתח, עניין ו־Emotion Trigger — שגורמים לאצבע להיעצר ולהמשיך לקרוא את הפוסט במקום לדפדף הלאה.">
+            <svg class="hook-anatomy__svg" viewBox="0 0 1100 480" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <marker id="ha-arrow-42" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+                  <path d="M0,0 L10,5 L0,10 Z" fill="rgba(255,200,140,0.95)" />
+                </marker>
+                <radialGradient id="ha-stop-42" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="rgba(107,212,160,0.55)" />
+                  <stop offset="100%" stop-color="rgba(107,212,160,0)" />
+                </radialGradient>
+              </defs>
+
+              <!-- LEFT — phone frame with hook -->
+              <text x="180" y="36" text-anchor="middle" class="diag-eyebrow diag-eyebrow--ember">FEED · גולש בגלילה</text>
+              <rect x="80" y="60" width="200" height="360" rx="22" fill="rgba(28,28,38,0.7)" stroke="rgba(255,200,140,0.45)" stroke-width="1.4"/>
+              <rect x="96" y="80" width="168" height="40" rx="6" fill="rgba(120,120,140,0.18)"/>
+              <rect x="96" y="130" width="168" height="40" rx="6" fill="rgba(120,120,140,0.18)"/>
+
+              <!-- THE HOOK POST -->
+              <rect x="92" y="180" width="176" height="86" rx="8" fill="rgba(255,166,107,0.16)" stroke="rgba(255,200,140,0.85)" stroke-width="1.6"/>
+              <text x="180" y="206" text-anchor="middle" class="diag-eyebrow diag-eyebrow--ember">HOOK</text>
+              <text x="180" y="226" text-anchor="middle" class="diag-label diag-label--ember">"רוב האנשים</text>
+              <text x="180" y="246" text-anchor="middle" class="diag-label diag-label--ember">משתמשים ב־AI</text>
+              <text x="180" y="262" text-anchor="middle" class="diag-foot diag-foot--ember">בצורה לא נכונה..."</text>
+
+              <rect x="96" y="278" width="168" height="40" rx="6" fill="rgba(120,120,140,0.18)"/>
+              <rect x="96" y="328" width="168" height="40" rx="6" fill="rgba(120,120,140,0.18)"/>
+              <rect x="96" y="378" width="168" height="32" rx="6" fill="rgba(120,120,140,0.10)"/>
+
+              <!-- ARROW from hook into triggers -->
+              <line x1="290" y1="220" x2="430" y2="220" stroke="rgba(255,200,140,0.95)" stroke-width="1.6" marker-end="url(#ha-arrow-42)"/>
+              <text x="360" y="206" text-anchor="middle" class="diag-foot diag-foot--ember">מפעיל</text>
+
+              <!-- 4 BRAIN TRIGGERS -->
+              <text x="650" y="36" text-anchor="middle" class="diag-eyebrow diag-eyebrow--ember">BRAIN TRIGGERS · מנגנונים שמופעלים</text>
+              <rect x="450" y="80" width="220" height="60" rx="10" fill="rgba(255,166,107,0.12)" stroke="rgba(255,166,107,0.55)" stroke-width="1.2"/>
+              <text x="560" y="104" text-anchor="middle" class="diag-eyebrow diag-eyebrow--ember">TRIGGER 01</text>
+              <text x="560" y="126" text-anchor="middle" class="diag-label diag-label--ember">סקרנות</text>
+
+              <rect x="450" y="160" width="220" height="60" rx="10" fill="rgba(255,166,107,0.12)" stroke="rgba(255,166,107,0.55)" stroke-width="1.2"/>
+              <text x="560" y="184" text-anchor="middle" class="diag-eyebrow diag-eyebrow--ember">TRIGGER 02</text>
+              <text x="560" y="206" text-anchor="middle" class="diag-label diag-label--ember">מתח</text>
+
+              <rect x="450" y="240" width="220" height="60" rx="10" fill="rgba(255,166,107,0.12)" stroke="rgba(255,166,107,0.55)" stroke-width="1.2"/>
+              <text x="560" y="264" text-anchor="middle" class="diag-eyebrow diag-eyebrow--ember">TRIGGER 03</text>
+              <text x="560" y="286" text-anchor="middle" class="diag-label diag-label--ember">עניין</text>
+
+              <rect x="450" y="320" width="220" height="60" rx="10" fill="rgba(255,166,107,0.12)" stroke="rgba(255,166,107,0.55)" stroke-width="1.2"/>
+              <text x="560" y="344" text-anchor="middle" class="diag-eyebrow diag-eyebrow--ember">TRIGGER 04</text>
+              <text x="560" y="366" text-anchor="middle" class="diag-label diag-label--ember">Emotion Trigger</text>
+
+              <!-- arrows to STOP -->
+              <line x1="680" y1="110" x2="850" y2="200" stroke="rgba(107,212,160,0.85)" stroke-width="1.4" marker-end="url(#ha-arrow-42)"/>
+              <line x1="680" y1="190" x2="850" y2="220" stroke="rgba(107,212,160,0.85)" stroke-width="1.4" marker-end="url(#ha-arrow-42)"/>
+              <line x1="680" y1="270" x2="850" y2="240" stroke="rgba(107,212,160,0.85)" stroke-width="1.4" marker-end="url(#ha-arrow-42)"/>
+              <line x1="680" y1="350" x2="850" y2="260" stroke="rgba(107,212,160,0.85)" stroke-width="1.4" marker-end="url(#ha-arrow-42)"/>
+
+              <!-- STOP THE SCROLL outcome -->
+              <circle cx="940" cy="230" r="78" fill="url(#ha-stop-42)" />
+              <circle cx="940" cy="230" r="56" fill="none" stroke="rgba(107,212,160,0.85)" stroke-width="1.6"/>
+              <text x="940" y="220" text-anchor="middle" class="diag-eyebrow" style="fill:rgba(130,225,175,0.95);">RESULT</text>
+              <text x="940" y="244" text-anchor="middle" class="diag-foot diag-foot--ember">SCROLL · STOPPED</text>
+
+              <text x="550" y="436" text-anchor="middle" class="diag-eyebrow diag-eyebrow--ember">FIRST LINE → BRAIN TRIGGERS → ATTENTION</text>
+              <text x="550" y="460" text-anchor="middle" class="diag-foot diag-foot--muted">הפסיכולוגיה שמאחורי כל פוסט שעצר אותך אי פעם</text>
+            </svg>
+          </div>
+        </article>
+
+        <article class="surface surface--portal">
+          <span class="meta-chip meta-chip--ember">📚 השוואה · Hook חלש מול Hook חזק</span>
+          <h3 class="surface-title">למה <em>אחד עובד</em> והשני לא</h3>
+
+          <div class="metaphor-flip">
+            <div class="metaphor-card metaphor-card--scary">
+              <span class="metaphor-card__eyebrow">❌ דוגמה חלשה</span>
+              <p class="metaphor-card__phrase">"הנה כמה טיפים ל־AI"</p>
+              <p class="metaphor-card__foot">😴 גנרי. מבטיח רשימה. אין סקרנות.</p>
+            </div>
+            <div class="metaphor-arrow" aria-hidden="true">
+              <span class="metaphor-arrow__line"></span>
+              <span class="metaphor-arrow__head">→</span>
+              <span class="metaphor-arrow__label">שינוי בכוח המשיכה</span>
+            </div>
+            <div class="metaphor-card metaphor-card--simple">
+              <span class="metaphor-card__eyebrow">✅ דוגמה חזקה</span>
+              <p class="metaphor-card__phrase">"רוב האנשים משתמשים ב־AI בצורה לא נכונה — והם אפילו לא יודעים את זה."</p>
+              <p class="metaphor-card__foot">⚡ "הם" כוללים אותי? אני חייב לבדוק.</p>
+            </div>
+          </div>
+
+          <p class="diag-frame__caption">
+            <strong>למה זה עובד?</strong> כי זה יוצר <em>סקרנות, מתח, עניין, ו־Emotion Trigger</em> —
+            ארבעת מנגנוני הקליטה שראינו בדיאגרמה.
+          </p>
+        </article>
+
+        <article class="surface surface--insight">
+          <span class="meta-chip meta-chip--ember">🧠 Claude טוב מאוד בזיהוי Patterns כאלה</span>
+          <h3 class="surface-title">כי הוא אומן <em>על תוכן ויראלי</em></h3>
+
+          <div class="brain-channels-grid">
+            <div class="brain-channel"><span class="brain-channel__icon">📱</span><span class="brain-channel__label">פוסטים</span></div>
+            <div class="brain-channel"><span class="brain-channel__icon">🔥</span><span class="brain-channel__label">תוכן ויראלי</span></div>
+            <div class="brain-channel"><span class="brain-channel__icon">🏗️</span><span class="brain-channel__label">מבני כתיבה</span></div>
+            <div class="brain-channel"><span class="brain-channel__icon">📈</span><span class="brain-channel__label">שיווק דיגיטלי</span></div>
+          </div>
+        </article>
+
+        <article class="surface surface--portal">
+          <span class="meta-chip meta-chip--ember">📚 Prompt מקצועי · ככה מבקשים פוסט</span>
+          <h3 class="surface-title">בקשה ש<em>מקצוען</em> היה כותב</h3>
+
+          <pre class="prompt-block prompt-block--featured" dir="rtl"><code>"כתוב פוסט ללינקדאין על AI,
+עם Hook חזק,
+טון מקצועי,
+וסיום שמעודד תגובות"</code></pre>
+
+          <p class="diag-frame__caption">
+            <strong>שים לב:</strong> ארבעה אילוצים פשוטים שהופכים בקשה גנרית
+            <em>לפוסט שאפשר לפרסם</em> כמו שהוא.
+          </p>
+        </article>
+
+        <article class="surface surface--warning">
+          <div class="warning-stripe">
+            <svg width="32" height="32"><use href="#icon-warning"/></svg>
+            <div class="warning-stripe__body">
+              <h3 class="warning-stripe__title">⚠️ אבל מקצוענים יודעים משהו חשוב</h3>
+              <p class="warning-stripe__text">
+                <strong>AI יכול לייצר תוכן מהר.</strong> אבל
+                <em>אותנטיות עדיין מגיעה מבני אדם.</em>
+                Claude נותן לך מבנה — <strong>אתה</strong> מוסיף את הסיפור האישי, הניסיון,
+                והקול שלא ניתן לחקות.
+              </p>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- ▓▓▓ ACT 6 · Summarization ▓▓▓ -->
+      <section
+        id="summarization"
+        class="scene scene--concept"
+        data-scene-mood="violet"
+        data-scene-act="6"
+        style="--feature-eyebrow:'SUMMARY · סיכום מאמרים וספרים';"
+      >
+        <div class="scene-bg-glow" aria-hidden="true"></div>
+
+        <header class="scene-header">
+          <span class="meta-chip">📖 Concept 06 · יותר מדי מידע</span>
+          <h2 class="scene-title">
+            📖 סיכום <em>מאמרים וספרים</em>
+          </h2>
+          <p class="scene-lede">
+            <strong>וזה אחד השימושים הכי חזקים בעולם המודרני.</strong>
+            כי היום יש <em>יותר מדי מידע, יותר מדי תוכן, יותר מדי לקרוא —</em>
+            <strong>והמוח האנושי מוגבל.</strong>
+          </p>
+        </header>
+
+        <article class="surface surface--diagnosis">
+          <span class="meta-chip meta-chip--violet">🤯 הבעיה</span>
+          <h3 class="surface-title">המוח האנושי <em>מוגבל</em></h3>
+          <p class="surface-body">
+            <strong>אי אפשר לקרוא:</strong>
+          </p>
+
+          <ul class="learning-channels" aria-label="שלוש הגבלות של המוח האנושי בקריאה">
+            <li class="learning-channel"><span class="learning-channel__num">01</span><span class="learning-channel__label">הכל</span></li>
+            <li class="learning-channel"><span class="learning-channel__num">02</span><span class="learning-channel__label">כל הזמן</span></li>
+            <li class="learning-channel"><span class="learning-channel__num">03</span><span class="learning-channel__label">לעומק מלא</span></li>
+          </ul>
+        </article>
+
+        <article class="surface surface--portal">
+          <span class="meta-chip meta-chip--ember">🤖 איפה Claude עוזר</span>
+          <h3 class="surface-title">Claude יכול לעזור <em>ב־ארבעה דברים</em></h3>
+          <p class="surface-body">
+            הוא לא מחליף קריאה — הוא <em>קומפרס</em> אותה לתוך משהו שאפשר לקלוט בזמן סביר.
+          </p>
+
+          <ul class="brain-actions-grid" aria-label="ארבע יכולות סיכום של Claude">
+            <li class="brain-action"><svg width="18" height="18" aria-hidden="true"><use href="#icon-check"/></svg><span>קיצור מידע</span></li>
+            <li class="brain-action"><svg width="18" height="18" aria-hidden="true"><use href="#icon-check"/></svg><span>זיהוי רעיונות מרכזיים</span></li>
+            <li class="brain-action"><svg width="18" height="18" aria-hidden="true"><use href="#icon-check"/></svg><span>הוצאת נקודות חשובות</span></li>
+            <li class="brain-action"><svg width="18" height="18" aria-hidden="true"><use href="#icon-check"/></svg><span>ארגון מסקנות</span></li>
+          </ul>
+        </article>
+
+        <article class="surface surface--portal">
+          <span class="meta-chip meta-chip--ember">🌪️ הדיאגרמה · מהמון אל המהות</span>
+          <h3 class="surface-title">איך Claude <em>קומפרס מידע</em></h3>
+          <p class="surface-body">
+            דיאגרמת משפך: למעלה — <strong>הצונאמי של מידע</strong>. למטה — <em>החילוץ של מה שבאמת חשוב.</em>
+          </p>
+
+          <div class="summary-funnel" role="img"
+            aria-label="דיאגרמת משפך סיכום: למעלה ים של תוכן (פרקי ספר, מאמרים, מקורות, פסקאות), עובר דרך משפך עם Claude שמסנן ומדגיש, ויוצא למטה כחמש נקודות מרכזיות מקובצות עם אזהרה לצד שסיכום הוא לא תחליף לקריאה לעומק.">
+            <svg class="summary-funnel__svg" viewBox="0 0 1100 520" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <marker id="sf-arrow-42" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+                  <path d="M0,0 L10,5 L0,10 Z" fill="rgba(255,200,140,0.95)" />
+                </marker>
+                <linearGradient id="sf-funnel-42" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="rgba(138,110,224,0.20)" />
+                  <stop offset="100%" stop-color="rgba(255,166,107,0.35)" />
+                </linearGradient>
+              </defs>
+
+              <!-- TOP — chaotic input -->
+              <text x="550" y="36" text-anchor="middle" class="diag-eyebrow diag-eyebrow--violet">INPUT · ים של תוכן</text>
+              <rect x="120" y="60" width="120" height="40" rx="6" fill="rgba(138,110,224,0.16)" stroke="rgba(138,110,224,0.55)" stroke-width="1"/>
+              <text x="180" y="86" text-anchor="middle" class="diag-foot diag-foot--violet">פרק 1</text>
+              <rect x="260" y="60" width="120" height="40" rx="6" fill="rgba(138,110,224,0.16)" stroke="rgba(138,110,224,0.55)" stroke-width="1"/>
+              <text x="320" y="86" text-anchor="middle" class="diag-foot diag-foot--violet">פרק 2</text>
+              <rect x="400" y="60" width="120" height="40" rx="6" fill="rgba(138,110,224,0.16)" stroke="rgba(138,110,224,0.55)" stroke-width="1"/>
+              <text x="460" y="86" text-anchor="middle" class="diag-foot diag-foot--violet">מאמר A</text>
+              <rect x="540" y="60" width="120" height="40" rx="6" fill="rgba(138,110,224,0.16)" stroke="rgba(138,110,224,0.55)" stroke-width="1"/>
+              <text x="600" y="86" text-anchor="middle" class="diag-foot diag-foot--violet">מאמר B</text>
+              <rect x="680" y="60" width="120" height="40" rx="6" fill="rgba(138,110,224,0.16)" stroke="rgba(138,110,224,0.55)" stroke-width="1"/>
+              <text x="740" y="86" text-anchor="middle" class="diag-foot diag-foot--violet">פסקאות</text>
+              <rect x="820" y="60" width="120" height="40" rx="6" fill="rgba(138,110,224,0.16)" stroke="rgba(138,110,224,0.55)" stroke-width="1"/>
+              <text x="880" y="86" text-anchor="middle" class="diag-foot diag-foot--violet">מקורות</text>
+
+              <!-- FUNNEL shape -->
+              <path d="M 180 110 L 920 110 L 660 280 L 440 280 Z" fill="url(#sf-funnel-42)" stroke="rgba(255,200,140,0.55)" stroke-width="1.4"/>
+              <text x="550" y="200" text-anchor="middle" class="diag-eyebrow diag-eyebrow--ember">CLAUDE · summarization engine</text>
+              <text x="550" y="226" text-anchor="middle" class="diag-foot diag-foot--ember">קיצור · זיהוי · הוצאת תובנות · ארגון</text>
+
+              <!-- ARROW down -->
+              <line x1="550" y1="290" x2="550" y2="330" stroke="rgba(255,200,140,0.95)" stroke-width="1.8" marker-end="url(#sf-arrow-42)"/>
+
+              <!-- BOTTOM — 5 distilled points -->
+              <text x="550" y="330" text-anchor="middle" class="diag-eyebrow diag-eyebrow--ember">OUTPUT · 5 נקודות מרכזיות</text>
+              <rect x="100" y="350" width="170" height="60" rx="10" fill="rgba(255,166,107,0.14)" stroke="rgba(255,200,140,0.65)" stroke-width="1.2"/>
+              <text x="185" y="376" text-anchor="middle" class="diag-eyebrow diag-eyebrow--ember">POINT 01</text>
+              <text x="185" y="396" text-anchor="middle" class="diag-foot diag-foot--ember">רעיון מרכזי</text>
+
+              <rect x="285" y="350" width="170" height="60" rx="10" fill="rgba(255,166,107,0.14)" stroke="rgba(255,200,140,0.65)" stroke-width="1.2"/>
+              <text x="370" y="376" text-anchor="middle" class="diag-eyebrow diag-eyebrow--ember">POINT 02</text>
+              <text x="370" y="396" text-anchor="middle" class="diag-foot diag-foot--ember">תובנה</text>
+
+              <rect x="470" y="350" width="170" height="60" rx="10" fill="rgba(255,166,107,0.14)" stroke="rgba(255,200,140,0.65)" stroke-width="1.2"/>
+              <text x="555" y="376" text-anchor="middle" class="diag-eyebrow diag-eyebrow--ember">POINT 03</text>
+              <text x="555" y="396" text-anchor="middle" class="diag-foot diag-foot--ember">דוגמה</text>
+
+              <rect x="655" y="350" width="170" height="60" rx="10" fill="rgba(255,166,107,0.14)" stroke="rgba(255,200,140,0.65)" stroke-width="1.2"/>
+              <text x="740" y="376" text-anchor="middle" class="diag-eyebrow diag-eyebrow--ember">POINT 04</text>
+              <text x="740" y="396" text-anchor="middle" class="diag-foot diag-foot--ember">מסקנה</text>
+
+              <rect x="840" y="350" width="170" height="60" rx="10" fill="rgba(255,166,107,0.14)" stroke="rgba(255,200,140,0.65)" stroke-width="1.2"/>
+              <text x="925" y="376" text-anchor="middle" class="diag-eyebrow diag-eyebrow--ember">POINT 05</text>
+              <text x="925" y="396" text-anchor="middle" class="diag-foot diag-foot--ember">פעולה</text>
+
+              <!-- WARNING stripe -->
+              <rect x="200" y="440" width="700" height="46" rx="10" fill="rgba(255,90,115,0.10)" stroke="rgba(255,90,115,0.55)" stroke-width="1.2"/>
+              <text x="550" y="466" text-anchor="middle" class="diag-foot" style="fill:rgba(255,140,160,0.95); font-weight:600;">⚠ סיכום ≠ תחליף לקריאה — חלק מהעומק נשאר במשפך</text>
+
+              <text x="550" y="510" text-anchor="middle" class="diag-foot diag-foot--muted">FROM INFORMATION OVERLOAD · TO ACTIONABLE ESSENCE</text>
+            </svg>
+          </div>
+        </article>
+
+        <article class="surface surface--portal">
+          <span class="meta-chip meta-chip--ember">📚 דוגמאות לבקשות</span>
+          <h3 class="surface-title">שלוש <em>בקשות סיכום קלאסיות</em></h3>
+
+          <div class="quiz-deck">
+            <div class="quiz-card">
+              <span class="quiz-card__eyebrow">SUMMARY 01 · רשימת נקודות</span>
+              <pre class="prompt-block" dir="rtl"><code>"סכם לי את המאמר
+ב־5 נקודות"</code></pre>
+              <p class="quiz-card__foot">סיכום מבני, מהיר, קל לשליפה.</p>
+            </div>
+            <div class="quiz-card">
+              <span class="quiz-card__eyebrow">SUMMARY 02 · הסבר פשוט</span>
+              <pre class="prompt-block" dir="rtl"><code>"תסביר את הפרק
+בצורה פשוטה"</code></pre>
+              <p class="quiz-card__foot">תרגום מ"שפת מקור" לאדם מתחיל.</p>
+            </div>
+            <div class="quiz-card">
+              <span class="quiz-card__eyebrow">SUMMARY 03 · תובנות מרכזיות</span>
+              <pre class="prompt-block" dir="rtl"><code>"תוציא את התובנות
+המרכזיות מהספר"</code></pre>
+              <p class="quiz-card__foot">חילוץ של "מה לקחת מזה" — לא תוכן עניינים.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="surface surface--insight">
+          <span class="meta-chip meta-chip--ember">🧠 אבל יש פה משהו עמוק להבין</span>
+          <h3 class="surface-title">סיכום טוב הוא <em>לא רק לקצר</em></h3>
+
+          <div class="iron-law">
+            <span class="iron-law__eyebrow">⚠️ אמת מקצועית</span>
+            <p class="iron-law__statement">
+              <span class="iron-law__left">לקצר טקסט</span>
+              <span class="iron-law__op">≠</span>
+              <span class="iron-law__right">להבין מה חשוב</span>
+            </p>
+            <p class="iron-law__foot">סיכום הוא תהליך פילטור — מי שלא מבין מה חשוב, יקצר את הדברים הלא נכונים.</p>
+          </div>
+        </article>
+
+        <article class="surface surface--warning">
+          <div class="warning-stripe">
+            <svg width="32" height="32"><use href="#icon-warning"/></svg>
+            <div class="warning-stripe__body">
+              <h3 class="warning-stripe__title">⚠️ ולכן סיכומים הם כוח — אבל גם סכנה</h3>
+              <p class="warning-stripe__text">
+                אם מסתמכים <strong>רק על סיכומים:</strong>
+                אפשר <em>לפספס עומק,</em>
+                אפשר <em>לפספס הקשרים,</em>
+                ואפשר <em>להבין חלקית בלבד.</em>
+                סיכום הוא נקודת התחלה — לא נקודת סיום.
+              </p>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- ▓▓▓ ACT 7 · Video Scripts ▓▓▓ -->
+      <section
+        id="video-scripts"
+        class="scene scene--concept scene--feature"
+        data-scene-mood="ember"
+        data-scene-act="7"
+        style="--feature-eyebrow:'SCRIPTS · כתיבת תסריטים לסרטונים קצרים';"
+      >
+        <div class="scene-bg-glow" aria-hidden="true"></div>
+
+        <header class="scene-header">
+          <span class="meta-chip">🎥 Concept 07 · קצב מהיר</span>
+          <h2 class="scene-title">
+            🎥 כתיבת תסריטים <em>לסרטונים קצרים</em>
+          </h2>
+          <p class="scene-lede">
+            <strong>וזה תחום ש־AI שינה בצורה מטורפת.</strong>
+            סרטון קצר עובד <em>אם ורק אם</em> חמשת המרכיבים שלו עובדים יחד —
+            <em>קצב, Hook, זרימה, עניין, ומבנה מהיר.</em>
+          </p>
+        </header>
+
+        <article class="surface surface--portal">
+          <span class="meta-chip meta-chip--ember">🧠 למה סרטונים קצרים עובדים?</span>
+          <h3 class="surface-title">כי הם בנויים על <em>חמישה רכיבים</em></h3>
+
+          <ul class="pro-asks-grid" aria-label="חמשת המרכיבים של סרטון קצר">
+            <li class="pro-ask"><svg width="18" height="18" aria-hidden="true"><use href="#icon-check"/></svg><span>קצב</span></li>
+            <li class="pro-ask"><svg width="18" height="18" aria-hidden="true"><use href="#icon-check"/></svg><span>Hook</span></li>
+            <li class="pro-ask"><svg width="18" height="18" aria-hidden="true"><use href="#icon-check"/></svg><span>זרימה</span></li>
+            <li class="pro-ask"><svg width="18" height="18" aria-hidden="true"><use href="#icon-check"/></svg><span>עניין</span></li>
+            <li class="pro-ask"><svg width="18" height="18" aria-hidden="true"><use href="#icon-check"/></svg><span>מבנה מהיר</span></li>
+          </ul>
+        </article>
+
+        <article class="surface surface--analogy">
+          <span class="meta-chip meta-chip--ember">🎬 המבנה הקלאסי</span>
+          <h3 class="surface-title">Hook → Value → Ending</h3>
+          <p class="surface-body">
+            כל סרטון קצר טוב מורכב משלושה שלבים. דיאגרמת ה־<em>Tri-Phase</em>:
+          </p>
+
+          <div class="video-script" role="img"
+            aria-label="דיאגרמת שלושת השלבים של תסריט וידאו קצר: שלב Hook בשניות הראשונות לעצור את הצופה, שלב Value באמצע לתת ערך ברור, ושלב Ending בסוף לסגור עם פעולה. ציר זמן בתחתית מסמן 0-3, 3-25, 25-30 שניות.">
+            <svg class="video-script__svg" viewBox="0 0 1100 460" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <marker id="vs-arrow-42" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+                  <path d="M0,0 L10,5 L0,10 Z" fill="rgba(255,200,140,0.95)" />
+                </marker>
+                <linearGradient id="vs-hook-42" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="rgba(255,166,107,0.30)" />
+                  <stop offset="100%" stop-color="rgba(255,166,107,0.10)" />
+                </linearGradient>
+                <linearGradient id="vs-value-42" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="rgba(138,110,224,0.25)" />
+                  <stop offset="100%" stop-color="rgba(138,110,224,0.10)" />
+                </linearGradient>
+                <linearGradient id="vs-end-42" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="rgba(107,212,160,0.25)" />
+                  <stop offset="100%" stop-color="rgba(107,212,160,0.10)" />
+                </linearGradient>
+              </defs>
+
+              <text x="550" y="36" text-anchor="middle" class="diag-eyebrow diag-eyebrow--ember">SHORT VIDEO · TRI-PHASE STRUCTURE</text>
+
+              <!-- PHASE 1 — HOOK -->
+              <rect x="80" y="80" width="240" height="200" rx="14" fill="url(#vs-hook-42)" stroke="rgba(255,200,140,0.85)" stroke-width="1.6"/>
+              <text x="200" y="116" text-anchor="middle" class="diag-eyebrow diag-eyebrow--ember">PHASE 01</text>
+              <text x="200" y="146" text-anchor="middle" class="diag-label diag-label--strong">HOOK</text>
+              <text x="200" y="172" text-anchor="middle" class="diag-foot diag-foot--ember">לעצור את הצופה</text>
+              <line x1="120" y1="190" x2="280" y2="190" stroke="rgba(255,200,140,0.45)" stroke-width="1"/>
+              <text x="200" y="216" text-anchor="middle" class="diag-foot diag-foot--ember">"הטעות הזאת</text>
+              <text x="200" y="234" text-anchor="middle" class="diag-foot diag-foot--ember">הורסת לרוב האנשים</text>
+              <text x="200" y="252" text-anchor="middle" class="diag-foot diag-foot--ember">את ה־Prompts."</text>
+
+              <!-- arrow -->
+              <line x1="328" y1="180" x2="392" y2="180" stroke="rgba(255,200,140,0.95)" stroke-width="1.6" marker-end="url(#vs-arrow-42)"/>
+
+              <!-- PHASE 2 — VALUE -->
+              <rect x="400" y="80" width="300" height="200" rx="14" fill="url(#vs-value-42)" stroke="rgba(138,110,224,0.65)" stroke-width="1.6"/>
+              <text x="550" y="116" text-anchor="middle" class="diag-eyebrow" style="fill:rgba(176,156,236,0.95);">PHASE 02</text>
+              <text x="550" y="146" text-anchor="middle" class="diag-label diag-label--strong">VALUE</text>
+              <text x="550" y="172" text-anchor="middle" class="diag-foot diag-foot--violet">הסבר קצר וברור</text>
+              <line x1="450" y1="190" x2="650" y2="190" stroke="rgba(138,110,224,0.45)" stroke-width="1"/>
+              <text x="550" y="216" text-anchor="middle" class="diag-foot diag-foot--violet">המידע · הדוגמה · הטיפ</text>
+              <text x="550" y="236" text-anchor="middle" class="diag-foot diag-foot--violet">שמצדיק את ה־Hook</text>
+              <text x="550" y="256" text-anchor="middle" class="diag-foot diag-foot--muted">(מה שהבטחת — תספק)</text>
+
+              <!-- arrow -->
+              <line x1="708" y1="180" x2="772" y2="180" stroke="rgba(255,200,140,0.95)" stroke-width="1.6" marker-end="url(#vs-arrow-42)"/>
+
+              <!-- PHASE 3 — ENDING -->
+              <rect x="780" y="80" width="240" height="200" rx="14" fill="url(#vs-end-42)" stroke="rgba(107,212,160,0.75)" stroke-width="1.6"/>
+              <text x="900" y="116" text-anchor="middle" class="diag-eyebrow" style="fill:rgba(130,225,175,0.95);">PHASE 03</text>
+              <text x="900" y="146" text-anchor="middle" class="diag-label diag-label--strong">ENDING</text>
+              <text x="900" y="172" text-anchor="middle" class="diag-foot" style="fill:rgba(130,225,175,0.95);">לסגור · להזמין פעולה</text>
+              <line x1="820" y1="190" x2="980" y2="190" stroke="rgba(107,212,160,0.45)" stroke-width="1"/>
+              <text x="900" y="216" text-anchor="middle" class="diag-foot" style="fill:rgba(130,225,175,0.95);">"אם אתה עובד עם AI —</text>
+              <text x="900" y="234" text-anchor="middle" class="diag-foot" style="fill:rgba(130,225,175,0.95);">אתה חייב</text>
+              <text x="900" y="252" text-anchor="middle" class="diag-foot" style="fill:rgba(130,225,175,0.95);">להכיר את זה."</text>
+
+              <!-- TIMELINE -->
+              <text x="550" y="320" text-anchor="middle" class="diag-eyebrow diag-eyebrow--ember">TIMELINE · ציר זמן</text>
+              <line x1="80" y1="350" x2="1020" y2="350" stroke="rgba(255,200,140,0.55)" stroke-width="1.2"/>
+              <line x1="80" y1="344" x2="80" y2="356" stroke="rgba(255,200,140,0.95)" stroke-width="1.4"/>
+              <line x1="320" y1="344" x2="320" y2="356" stroke="rgba(255,200,140,0.95)" stroke-width="1.4"/>
+              <line x1="780" y1="344" x2="780" y2="356" stroke="rgba(255,200,140,0.95)" stroke-width="1.4"/>
+              <line x1="1020" y1="344" x2="1020" y2="356" stroke="rgba(255,200,140,0.95)" stroke-width="1.4"/>
+              <text x="200" y="378" text-anchor="middle" class="diag-foot diag-foot--ember">0 — 3s</text>
+              <text x="550" y="378" text-anchor="middle" class="diag-foot diag-foot--ember">3 — 25s</text>
+              <text x="900" y="378" text-anchor="middle" class="diag-foot diag-foot--ember">25 — 30s</text>
+
+              <text x="550" y="424" text-anchor="middle" class="diag-foot diag-foot--muted">פתיחה שעוצרת · אמצע שמספק · סיום שמזמין</text>
+            </svg>
+          </div>
+        </article>
+
+        <article class="surface surface--insight">
+          <span class="meta-chip meta-chip--ember">🤯 Claude טוב מאוד במבנים כאלה</span>
+          <h3 class="surface-title">כי הוא ראה <em>מיליוני תסריטים</em></h3>
+
+          <div class="brain-channels-grid">
+            <div class="brain-channel"><span class="brain-channel__icon">🎬</span><span class="brain-channel__label">מיליוני תסריטים</span></div>
+            <div class="brain-channel"><span class="brain-channel__icon">⏱️</span><span class="brain-channel__label">תוכן קצר</span></div>
+            <div class="brain-channel"><span class="brain-channel__icon">🔥</span><span class="brain-channel__label">מבני תוכן ויראליים</span></div>
+          </div>
+        </article>
+
+        <article class="surface surface--warning">
+          <div class="warning-stripe">
+            <svg width="32" height="32"><use href="#icon-warning"/></svg>
+            <div class="warning-stripe__body">
+              <h3 class="warning-stripe__title">⚠️ אבל מקצוענים לא נותנים ל־Claude לעשות הכל לבד</h3>
+              <p class="warning-stripe__text">
+                <strong>הם:</strong>
+                <em>עורכים,</em>
+                <em>משנים,</em>
+                <em>מוסיפים אישיות,</em>
+                <em>מוסיפים ניסיון אמיתי.</em>
+                Claude נותן לך את <strong>השלד</strong> — אתה מוסיף את <strong>הבשר.</strong>
+              </p>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- ▓▓▓ ACT 8 · Brainstorming ▓▓▓ -->
+      <section
+        id="brainstorming"
+        class="scene scene--concept"
+        data-scene-mood="violet"
+        data-scene-act="8"
+        style="--feature-eyebrow:'BRAINSTORM · העלאת רעיונות יצירתיים';"
+      >
+        <div class="scene-bg-glow" aria-hidden="true"></div>
+
+        <header class="scene-header">
+          <span class="meta-chip">💡 Concept 08 · רעיונות</span>
+          <h2 class="scene-title">
+            💡 Brainstorming — <em>העלאת רעיונות יצירתיים</em>
+          </h2>
+          <p class="scene-lede">
+            וזה אחד הדברים <strong>הכי כיפיים וחזקים ב־AI 😄</strong>
+            כי לפעמים הבעיה היא לא <em>לעבוד קשה</em> — אלא <em>להיתקע בלי רעיונות.</em>
+          </p>
+        </header>
+
+        <article class="surface surface--portal">
+          <span class="meta-chip meta-chip--ember">🧠 מה זה Brainstorming?</span>
+          <h3 class="surface-title">תהליך של <em>שלוש פעולות</em></h3>
+          <p class="surface-body">
+            המוח האנושי לא תמיד טוב בלפתוח לעצמו דלתות חדשות. זה מה ש־Brainstorming פותר:
+          </p>
+
+          <ul class="learning-channels" aria-label="שלושת חלקי תהליך ה־Brainstorming">
+            <li class="learning-channel"><span class="learning-channel__num">01</span><span class="learning-channel__label">פתיחת כיווני חשיבה</span></li>
+            <li class="learning-channel"><span class="learning-channel__num">02</span><span class="learning-channel__label">יצירת רעיונות</span></li>
+            <li class="learning-channel"><span class="learning-channel__num">03</span><span class="learning-channel__label">מציאת אפשרויות חדשות</span></li>
+          </ul>
+        </article>
+
+        <article class="surface surface--portal">
+          <span class="meta-chip meta-chip--ember">🤖 למה Claude טוב בזה?</span>
+          <h3 class="surface-title">כי הוא יודע <em>ארבע פעולות</em> שהמוח האנושי לא תמיד עושה לבד</h3>
+
+          <div class="adapt-grid">
+            <div class="adapt-pillar">
+              <span class="adapt-pillar__num">01</span>
+              <h4 class="adapt-pillar__title"><em>לשלב</em> רעיונות</h4>
+              <p class="adapt-pillar__body">לקחת שני רעיונות נפרדים ולחבר אותם לרעיון שלישי שלא חשבת עליו.</p>
+            </div>
+            <div class="adapt-pillar">
+              <span class="adapt-pillar__num">02</span>
+              <h4 class="adapt-pillar__title"><em>ליצור</em> וריאציות</h4>
+              <p class="adapt-pillar__body">לקחת רעיון אחד ולגרסת אותו ל־10 גרסאות שונות.</p>
+            </div>
+            <div class="adapt-pillar">
+              <span class="adapt-pillar__num">03</span>
+              <h4 class="adapt-pillar__title"><em>לחבר</em> עולמות שונים</h4>
+              <p class="adapt-pillar__body">לערבב תחומים — אוכל + טכנולוגיה, אופנה + AI, ילדים + פרודקטיביות.</p>
+            </div>
+            <div class="adapt-pillar">
+              <span class="adapt-pillar__num">04</span>
+              <h4 class="adapt-pillar__title"><em>לזהות</em> Patterns</h4>
+              <p class="adapt-pillar__body">לראות מבנים חוזרים בתחומים שונים ולהציע גרסאות חדשות.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="surface surface--analogy">
+          <span class="meta-chip meta-chip--ember">🌳 הדיאגרמה · מאחד אל הרבה</span>
+          <h3 class="surface-title">איך נראה <em>Brainstorming Fan</em></h3>
+          <p class="surface-body">
+            דיאגרמה שמראה איך <strong>זרע אחד</strong> של רעיון הופך, דרך Claude, ל־<em>מניפה של אפשרויות.</em>
+          </p>
+
+          <div class="brainstorm-fan" role="img"
+            aria-label="דיאגרמת מניפת רעיונות: זרע יחיד של רעיון בסיסי כמו 'ערוץ יוטיוב על AI' עובר דרך Claude כמנוע יצירתי, ויוצא כעשרה רעיונות שונים — כל אחד עם ניואנס אחר. זה מה שהופך את Claude לשותף חשיבה ומנוע השראה.">
+            <svg class="brainstorm-fan__svg" viewBox="0 0 1100 500" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <marker id="bf-arrow-42" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+                  <path d="M0,0 L10,5 L0,10 Z" fill="rgba(255,200,140,0.95)" />
+                </marker>
+                <radialGradient id="bf-engine-42" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="rgba(255,166,107,0.55)" />
+                  <stop offset="100%" stop-color="rgba(255,166,107,0)" />
+                </radialGradient>
+              </defs>
+
+              <!-- SEED -->
+              <text x="120" y="40" text-anchor="middle" class="diag-eyebrow diag-eyebrow--violet">SEED · רעיון יחיד</text>
+              <circle cx="120" cy="250" r="46" fill="rgba(138,110,224,0.18)" stroke="rgba(138,110,224,0.65)" stroke-width="1.4"/>
+              <text x="120" y="246" text-anchor="middle" class="diag-foot diag-foot--violet">"ערוץ יוטיוב</text>
+              <text x="120" y="266" text-anchor="middle" class="diag-foot diag-foot--violet">על AI"</text>
+
+              <!-- ENGINE -->
+              <line x1="170" y1="250" x2="240" y2="250" stroke="rgba(255,200,140,0.95)" stroke-width="1.6" marker-end="url(#bf-arrow-42)"/>
+              <circle cx="320" cy="250" r="64" fill="url(#bf-engine-42)" />
+              <circle class="anatomy-hub-ring" cx="320" cy="250" r="46" />
+              <text x="320" y="246" text-anchor="middle" class="diag-eyebrow diag-eyebrow--ember">CLAUDE</text>
+              <text x="320" y="266" text-anchor="middle" class="diag-foot diag-foot--ember">brainstorm engine</text>
+
+              <!-- 10 FAN OUTPUTS -->
+              <g>
+                <line x1="380" y1="200" x2="540" y2="60" stroke="rgba(255,200,140,0.85)" stroke-width="1.4" marker-end="url(#bf-arrow-42)"/>
+                <rect x="540" y="40" width="240" height="40" rx="8" fill="rgba(255,166,107,0.10)" stroke="rgba(255,200,140,0.65)" stroke-width="1.1"/>
+                <text x="660" y="65" text-anchor="middle" class="diag-foot diag-foot--ember">"AI for non-coders" — סדרה</text>
+              </g>
+              <g>
+                <line x1="380" y1="215" x2="540" y2="100" stroke="rgba(255,200,140,0.85)" stroke-width="1.4" marker-end="url(#bf-arrow-42)"/>
+                <rect x="540" y="84" width="240" height="40" rx="8" fill="rgba(255,166,107,0.10)" stroke="rgba(255,200,140,0.65)" stroke-width="1.1"/>
+                <text x="660" y="109" text-anchor="middle" class="diag-foot diag-foot--ember">"Prompts ביום" — שורט יומי</text>
+              </g>
+              <g>
+                <line x1="380" y1="230" x2="540" y2="148" stroke="rgba(255,200,140,0.85)" stroke-width="1.4" marker-end="url(#bf-arrow-42)"/>
+                <rect x="540" y="128" width="240" height="40" rx="8" fill="rgba(255,166,107,0.10)" stroke="rgba(255,200,140,0.65)" stroke-width="1.1"/>
+                <text x="660" y="153" text-anchor="middle" class="diag-foot diag-foot--ember">"AI נגד אנשים" — אתגרים</text>
+              </g>
+              <g>
+                <line x1="380" y1="240" x2="540" y2="192" stroke="rgba(255,200,140,0.85)" stroke-width="1.4" marker-end="url(#bf-arrow-42)"/>
+                <rect x="540" y="172" width="240" height="40" rx="8" fill="rgba(255,166,107,0.10)" stroke="rgba(255,200,140,0.65)" stroke-width="1.1"/>
+                <text x="660" y="197" text-anchor="middle" class="diag-foot diag-foot--ember">"AI Tools של השבוע"</text>
+              </g>
+              <g>
+                <line x1="380" y1="250" x2="540" y2="236" stroke="rgba(255,200,140,0.85)" stroke-width="1.4" marker-end="url(#bf-arrow-42)"/>
+                <rect x="540" y="216" width="240" height="40" rx="8" fill="rgba(255,166,107,0.10)" stroke="rgba(255,200,140,0.65)" stroke-width="1.1"/>
+                <text x="660" y="241" text-anchor="middle" class="diag-foot diag-foot--ember">"מאחורי הקלעים של AI"</text>
+              </g>
+              <g>
+                <line x1="380" y1="260" x2="540" y2="280" stroke="rgba(255,200,140,0.85)" stroke-width="1.4" marker-end="url(#bf-arrow-42)"/>
+                <rect x="540" y="260" width="240" height="40" rx="8" fill="rgba(255,166,107,0.10)" stroke="rgba(255,200,140,0.65)" stroke-width="1.1"/>
+                <text x="660" y="285" text-anchor="middle" class="diag-foot diag-foot--ember">"Claude vs ChatGPT" — קרבות</text>
+              </g>
+              <g>
+                <line x1="380" y1="270" x2="540" y2="324" stroke="rgba(255,200,140,0.85)" stroke-width="1.4" marker-end="url(#bf-arrow-42)"/>
+                <rect x="540" y="304" width="240" height="40" rx="8" fill="rgba(255,166,107,0.10)" stroke="rgba(255,200,140,0.65)" stroke-width="1.1"/>
+                <text x="660" y="329" text-anchor="middle" class="diag-foot diag-foot--ember">"AI ל־ילדים" — נישה</text>
+              </g>
+              <g>
+                <line x1="380" y1="285" x2="540" y2="368" stroke="rgba(255,200,140,0.85)" stroke-width="1.4" marker-end="url(#bf-arrow-42)"/>
+                <rect x="540" y="348" width="240" height="40" rx="8" fill="rgba(255,166,107,0.10)" stroke="rgba(255,200,140,0.65)" stroke-width="1.1"/>
+                <text x="660" y="373" text-anchor="middle" class="diag-foot diag-foot--ember">"AI בעבודה" — לעובדים</text>
+              </g>
+              <g>
+                <line x1="380" y1="300" x2="540" y2="412" stroke="rgba(255,200,140,0.85)" stroke-width="1.4" marker-end="url(#bf-arrow-42)"/>
+                <rect x="540" y="392" width="240" height="40" rx="8" fill="rgba(255,166,107,0.10)" stroke="rgba(255,200,140,0.65)" stroke-width="1.1"/>
+                <text x="660" y="417" text-anchor="middle" class="diag-foot diag-foot--ember">"AI vs ידני" — שוואות</text>
+              </g>
+              <g>
+                <line x1="380" y1="312" x2="540" y2="456" stroke="rgba(255,200,140,0.85)" stroke-width="1.4" marker-end="url(#bf-arrow-42)"/>
+                <rect x="540" y="436" width="240" height="40" rx="8" fill="rgba(255,166,107,0.10)" stroke="rgba(255,200,140,0.65)" stroke-width="1.1"/>
+                <text x="660" y="461" text-anchor="middle" class="diag-foot diag-foot--ember">"רעיון יומי עם AI" — Vlog</text>
+              </g>
+
+              <!-- side label -->
+              <text x="900" y="40" text-anchor="middle" class="diag-eyebrow diag-eyebrow--ember">10 RAYS · גרסאות שלא חשבת עליהן</text>
+              <text x="900" y="486" text-anchor="middle" class="diag-foot diag-foot--muted">לוח רעיונות אינסופי · מנוע Inspiration</text>
+            </svg>
+          </div>
+        </article>
+
+        <article class="surface surface--portal">
+          <span class="meta-chip meta-chip--ember">📚 דוגמאות</span>
+          <h3 class="surface-title">שלוש <em>בקשות Brainstorm</em> אמיתיות</h3>
+
+          <div class="quiz-deck">
+            <div class="quiz-card">
+              <span class="quiz-card__eyebrow">BRAINSTORM 01 · ערוץ יוטיוב</span>
+              <pre class="prompt-block" dir="rtl"><code>"תן לי רעיונות לערוץ
+יוטיוב על AI"</code></pre>
+              <p class="quiz-card__foot">פתיחת כיווני חשיבה לתחום שלם.</p>
+            </div>
+            <div class="quiz-card">
+              <span class="quiz-card__eyebrow">BRAINSTORM 02 · שמות</span>
+              <pre class="prompt-block" dir="rtl"><code>"תציע שמות לסטארטאפ
+טכנולוגי"</code></pre>
+              <p class="quiz-card__foot">וריאציות יצירתיות ליצירה ספציפית.</p>
+            </div>
+            <div class="quiz-card">
+              <span class="quiz-card__eyebrow">BRAINSTORM 03 · 20 רעיונות</span>
+              <pre class="prompt-block" dir="rtl"><code>"תן לי 20 רעיונות
+לסרטונים קצרים"</code></pre>
+              <p class="quiz-card__foot">כמות יוצרת איכות — לבחירה אחר כך.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="surface surface--insight">
+          <span class="meta-chip meta-chip--ember">🤯 וזה כוח עצום</span>
+          <h3 class="surface-title">כי לפעמים הבעיה היא <em>לא לעבוד קשה</em></h3>
+
+          <div class="iron-law">
+            <span class="iron-law__eyebrow">⚠️ אמת חשובה</span>
+            <p class="iron-law__statement">
+              <span class="iron-law__left">לעבוד קשה</span>
+              <span class="iron-law__op">≠</span>
+              <span class="iron-law__right">להיתקע בלי רעיונות</span>
+            </p>
+            <p class="iron-law__foot">המאמץ נופל כשאין כיוון. Claude נותן את הכיוון הראשון.</p>
+          </div>
+
+          <div class="insight-band">
+            <p class="insight-band__title">🧠 Claude יכול להפוך ל</p>
+            <p class="insight-band__body">
+              <strong>שותף חשיבה,</strong>
+              <em>לוח רעיונות אינסופי,</em>
+              <strong>מנוע Inspiration.</strong>
+              לא מחליף — מרחיב.
+            </p>
+          </div>
+        </article>
+
+        <article class="surface surface--warning">
+          <div class="warning-stripe">
+            <svg width="32" height="32"><use href="#icon-warning"/></svg>
+            <div class="warning-stripe__body">
+              <h3 class="warning-stripe__title">⚠️ אבל חשוב להבין משהו עמוק מאוד</h3>
+              <p class="warning-stripe__text">
+                <strong>AI לא מחליף:</strong>
+                <em>יצירתיות אנושית,</em>
+                <em>ניסיון חיים,</em>
+                <em>זווית אישית,</em>
+                <em>רגש אמיתי.</em>
+                <strong>הוא מאיץ ומרחיב חשיבה אנושית — לא ממציא אותה במקומה.</strong>
+              </p>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- ▓▓▓ ACT 9 · The Big Insight + Summary ▓▓▓ -->
+      <section
+        id="summary-chamber"
+        class="scene scene--summary"
+        data-scene-mood="ember"
+        data-scene-act="9"
+        style="--feature-eyebrow:'INSIGHT · התובנה הגדולה וסיכום הפרק';"
+      >
+        <div class="scene-bg-glow" aria-hidden="true"></div>
+
+        <header class="scene-header">
+          <span class="meta-chip">🚀 התובנה הגדולה · Lesson 4.2</span>
+          <h2 class="scene-title">
+            🚀 התובנה הגדולה <em>של הפרק</em>
+          </h2>
+          <p class="scene-lede">
+            <strong>Claude משנה את עולם הכתיבה</strong> בגלל שהוא מאפשר משהו שלא היה אפשרי קודם —
+            לכל אחד, בכל רגע, בכל סוג של תוכן.
+          </p>
+        </header>
+
+        <article class="surface surface--insight">
+          <span class="meta-chip meta-chip--ember">✅ מה Claude מאפשר</span>
+          <h3 class="surface-title">שש <em>יכולות חדשות</em> שלא היו לאדם הממוצע</h3>
+
+          <ul class="brain-actions-grid" aria-label="שש היכולות שClaude מאפשר בכתיבה">
+            <li class="brain-action"><svg width="18" height="18" aria-hidden="true"><use href="#icon-check"/></svg><span>כתיבה מהירה יותר</span></li>
+            <li class="brain-action"><svg width="18" height="18" aria-hidden="true"><use href="#icon-check"/></svg><span>ארגון רעיונות</span></li>
+            <li class="brain-action"><svg width="18" height="18" aria-hidden="true"><use href="#icon-check"/></svg><span>שיפור ניסוח</span></li>
+            <li class="brain-action"><svg width="18" height="18" aria-hidden="true"><use href="#icon-check"/></svg><span>יצירת תוכן</span></li>
+            <li class="brain-action"><svg width="18" height="18" aria-hidden="true"><use href="#icon-check"/></svg><span>Brainstorming</span></li>
+            <li class="brain-action"><svg width="18" height="18" aria-hidden="true"><use href="#icon-check"/></svg><span>התאמת טון וסגנון</span></li>
+          </ul>
+        </article>
+
+        <article class="surface surface--insight">
+          <span class="meta-chip meta-chip--ember">🧠 אבל — הערך האמיתי</span>
+          <p class="big-insight">
+            <strong>הערך האמיתי</strong> עדיין מגיע <em>מהאדם:</em>
+            <strong>מהחשיבה, מהניסיון, ומהאותנטיות שלו.</strong>
+          </p>
+        </article>
+
+        <header class="scene-header" style="margin-top:24px;">
+          <span class="meta-chip">🎓 סיכום · Lesson 4.2</span>
+          <h2 class="scene-title">
+            🎓 <em>סיכום הפרק</em>
+          </h2>
+          <p class="scene-lede">
+            בפרק הזה למדנו <em>איך Claude משנה את עולם הכתיבה</em>
+            <strong>—</strong> ואיפה עדיין צריך אותך כדי לסיים את העבודה.
+          </p>
+        </header>
+
+        <div class="summary-pillars">
+          <article class="summary-pillar">
+            <span class="summary-pillar__num">01</span>
+            <h3 class="summary-pillar__title">כתיבת מיילים <em>מקצועיים ואישיים</em></h3>
+            <p class="summary-pillar__body">
+              איך להבין סיטואציה, לזהות טון, לבחור מילים ולבנות Flow —
+              <em>כדי שהמסר ייקלט נכון בצד השני.</em>
+            </p>
+          </article>
+
+          <article class="summary-pillar">
+            <span class="summary-pillar__num">02</span>
+            <h3 class="summary-pillar__title">יצירת <em>פוסטים לרשתות חברתיות</em></h3>
+            <p class="summary-pillar__body">
+              Hook חזק, טון מקצועי, וסיום שמעודד תגובות. ארבעת מנגנוני המוח:
+              <em>סקרנות, מתח, עניין, Emotion Trigger.</em>
+            </p>
+          </article>
+
+          <article class="summary-pillar">
+            <span class="summary-pillar__num">03</span>
+            <h3 class="summary-pillar__title">סיכום <em>מאמרים וספרים</em></h3>
+            <p class="summary-pillar__body">
+              קיצור מידע, זיהוי רעיונות מרכזיים, הוצאת תובנות, וארגון מסקנות —
+              <em>בלי לפספס את העומק.</em>
+            </p>
+          </article>
+
+          <article class="summary-pillar">
+            <span class="summary-pillar__num">04</span>
+            <h3 class="summary-pillar__title">כתיבת <em>תסריטים לסרטונים קצרים</em></h3>
+            <p class="summary-pillar__body">
+              המבנה הקלאסי <em>Hook → Value → Ending</em> — ולמה מקצוענים
+              עורכים את התסריט אחרי Claude.
+            </p>
+          </article>
+
+          <article class="summary-pillar">
+            <span class="summary-pillar__num">05</span>
+            <h3 class="summary-pillar__title">Brainstorming <em>ורעיונות יצירתיים</em></h3>
+            <p class="summary-pillar__body">
+              שילוב רעיונות, יצירת וריאציות, חיבור עולמות, וזיהוי Patterns —
+              <em>שותף חשיבה ולוח רעיונות אינסופי.</em>
+            </p>
+          </article>
+
+          <article class="summary-pillar">
+            <span class="summary-pillar__num">06</span>
+            <h3 class="summary-pillar__title">איך <em>AI עוזר בעולם הכתיבה</em></h3>
+            <p class="summary-pillar__body">
+              דרך זיהוי Patterns של כתיבה אנושית — ניסוח, ארגון, סגנון, טון, יצירתיות,
+              סיכום, Brainstorming, ושכתוב.
+            </p>
+          </article>
+
+          <article class="summary-pillar summary-pillar--wide">
+            <span class="summary-pillar__num">07</span>
+            <h3 class="summary-pillar__title">ומה <em>המגבלות שלו</em></h3>
+            <p class="summary-pillar__body">
+              Claude לא מרגיש, לא חווה השראה, ולא חושב כמו סופר. הוא מודל שמזהה Patterns —
+              <em>אותנטיות, יצירתיות, ניסיון חיים, וקול אישי</em> עדיין מגיעים ממך בלבד.
+            </p>
+          </article>
+        </div>
+
+        <article class="surface surface--insight surface--final">
+          <span class="meta-chip meta-chip--ember">🧠 והנה אחת התובנות הכי חשובות בפרק 👇</span>
+          <p class="big-insight big-insight--final">
+            <strong>AI לא מחליף כותבים טובים.</strong>
+            <em>AI מחזק אנשים שיודעים</em>
+            <strong>לחשוב טוב.</strong>
+          </p>
+        </article>
+      </section>
+
+      <!-- ▓▓▓ ACT 10 · Ownership Chamber ▓▓▓ -->
+      <section
+        id="ownership-chamber"
+        class="scene scene--ownership"
+        data-scene-mood="ember"
+        data-scene-act="10"
+      >
+        <div class="ownership-chamber__atmosphere" aria-hidden="true">
+          <div class="ownership-glow ownership-glow--ember"></div>
+          <div class="ownership-glow ownership-glow--violet"></div>
+          <div class="ownership-orbital"></div>
+        </div>
+
+        <div class="completion-seal" role="status" aria-label="השיעור הושלם">
+          <div class="completion-seal__badge" aria-hidden="true">
+            <svg class="icon"><use href="#icon-check"/></svg>
+          </div>
+          <h3 class="completion-seal__title">סיימת את השיעור</h3>
+          <p class="completion-seal__subtitle">11 / 11 שלבים נטענו · המסע הושלם</p>
+          <div class="completion-seal__divider" aria-hidden="true"></div>
+        </div>
+
+        <header class="scene-header scene-header--centered">
+          <span class="meta-chip">© Cinematic Ownership Chamber</span>
+          <h2 class="scene-title">חתימת <em>היוצר</em></h2>
+          <p class="scene-lede">
+            השיעור הזה — <strong>הכתיבה, ההסברים, הדוגמאות, והעיצוב</strong> —
+            הוא יצירה מקורית. <em>הוצא לאוויר על ידי</em>
+          </p>
+        </header>
+
+        <div class="signature-glyph" aria-label="חתימה הולוגרפית של היוצר">
+          <span class="signature-glyph__char">י</span>
+          <span class="signature-glyph__char">ו</span>
+          <span class="signature-glyph__char">ב</span>
+          <span class="signature-glyph__char">ל</span>
+          <span class="signature-glyph__space" aria-hidden="true"></span>
+          <span class="signature-glyph__char">ז</span>
+          <span class="signature-glyph__char">כ</span>
+          <span class="signature-glyph__char">א</span>
+          <span class="signature-glyph__char">י</span>
+        </div>
+
+        <p class="ownership-name">יובל זכאי</p>
+
+        <ul class="ownership-contact" aria-label="פרטי קשר של היוצר">
+          <li>
+            <a class="meta-chip meta-chip--ember ownership-contact__chip" href="mailto:yuvalzakay25@gmail.com">
+              yuvalzakay25@gmail.com
+            </a>
+          </li>
+          <li>
+            <a class="meta-chip meta-chip--ember ownership-contact__chip" href="tel:+972533339341">
+              053-3339341
+            </a>
+          </li>
+        </ul>
+
+        <article class="surface surface--hologram copyright-seal">
+          <p class="copyright-seal__year">© 2026</p>
+          <p class="copyright-seal__clause">
+            כל הזכויות שמורות ליובל זכאי. אסור לשכפל, להפיץ או ללמד מחומר זה
+            ללא רישיון בכתב מהיוצר.
+          </p>
+          <p class="copyright-seal__sub">
+            השיעור הוא חלק מהקורס "Claude 101" — Module 4 · Lesson 4.2 · Claude לכתיבה.
+          </p>
+        </article>
+      </section>
+
+    </main>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         SCROLL RETURN BEACON
+         ═══════════════════════════════════════════════════════════════════ -->
+    <button class="scroll-return" type="button" data-state="hidden" aria-label="חזרה לראש השיעור" title="חזרה לראש השיעור">
+      <span class="scroll-return__ring" aria-hidden="true"></span>
+      <span class="scroll-return__halo" aria-hidden="true"></span>
+      <svg class="scroll-return__glyph" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 19 V6 M6 12 L12 6 L18 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </button>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         OPTIONAL: GSAP / LENIS — degrade gracefully if blocked
+         ═══════════════════════════════════════════════════════════════════ -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js" defer></script>
+    <script src="./script.js" defer></script>
+  </body>
+</html>

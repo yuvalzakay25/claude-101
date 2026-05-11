@@ -1,0 +1,1777 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta
+      name="description"
+      content="פרק 1.3 — איך Claude עובד? · Module 1 · Lesson 1.3 — Prompt, Context, Instruction Following, ואיכות הקלט שמשפיעה ישירות על איכות התגובה."
+    />
+
+    <title>פרק 1.3 — איך Claude עובד? · Lesson 1.3 · Claude 101</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./print.css" media="print" />
+  </head>
+
+  <body data-mood="ember" data-hud-revealed="false">
+    <!-- ═══════════════════════════════════════════════════════════════════
+       SVG ICON SPRITE
+       ═══════════════════════════════════════════════════════════════════ -->
+    <svg class="icon-sprite" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden;">
+      <defs>
+        <symbol id="icon-brain" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"
+            d="M9 4a3 3 0 0 0-3 3v0a2.5 2.5 0 0 0-2 4 3 3 0 0 0 0 5 2.5 2.5 0 0 0 2 4 3 3 0 0 0 3 3v-15Z M15 4a3 3 0 0 1 3 3v0a2.5 2.5 0 0 1 2 4 3 3 0 0 1 0 5 2.5 2.5 0 0 1-2 4 3 3 0 0 1-3 3v-15Z M9 12h6 M11 8h2 M11 16h2"/>
+        </symbol>
+        <symbol id="icon-target" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <circle cx="12" cy="12" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <circle cx="12" cy="12" r="2" fill="currentColor"/>
+        </symbol>
+        <symbol id="icon-bolt" viewBox="0 0 24 24">
+          <path fill="currentColor" d="M14 2 L4 14 L10.5 14 L9 22 L20 9.5 L13 9.5 Z"/>
+        </symbol>
+        <symbol id="icon-cycle" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"
+            d="M3 12 A9 9 0 0 1 19 6 M19 3 V6 H16 M21 12 A9 9 0 0 1 5 18 M5 21 V18 H8"/>
+        </symbol>
+        <symbol id="icon-chat" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"
+            d="M4 5 H20 A1 1 0 0 1 21 6 V16 A1 1 0 0 1 20 17 H10 L6 21 V17 H4 A1 1 0 0 1 3 16 V6 A1 1 0 0 1 4 5 Z"/>
+          <line x1="7" y1="9.5" x2="17" y2="9.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          <line x1="7" y1="13" x2="14" y2="13" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        </symbol>
+        <symbol id="icon-document" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"
+            d="M6 3 H14 L18 7 V21 H6 Z M14 3 V7 H18"/>
+          <line x1="9" y1="11" x2="15" y2="11" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          <line x1="9" y1="14" x2="15" y2="14" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          <line x1="9" y1="17" x2="13" y2="17" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        </symbol>
+        <symbol id="icon-window" viewBox="0 0 24 24">
+          <rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <line x1="3" y1="9" x2="21" y2="9" stroke="currentColor" stroke-width="1.4"/>
+          <line x1="12" y1="9" x2="12" y2="20" stroke="currentColor" stroke-width="1.4"/>
+        </symbol>
+        <symbol id="icon-scope" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="6" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <line x1="15.5" y1="15.5" x2="20" y2="20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          <line x1="8" y1="11" x2="14" y2="11" stroke="currentColor" stroke-width="1.4"/>
+          <line x1="11" y1="8" x2="11" y2="14" stroke="currentColor" stroke-width="1.4"/>
+        </symbol>
+        <symbol id="icon-alert" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M12 3 L22 20 H2 Z"/>
+          <line x1="12" y1="10" x2="12" y2="14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="12" cy="17" r="1" fill="currentColor"/>
+        </symbol>
+        <symbol id="icon-warning" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <line x1="12" y1="7" x2="12" y2="13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="12" cy="16.5" r="1" fill="currentColor"/>
+        </symbol>
+        <symbol id="icon-spiral" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+            d="M12 12 m -1 0 a 1 1 0 1 1 2 0 a 2 2 0 1 1 -4 0 a 3.5 3.5 0 1 1 7 0 a 5.5 5.5 0 1 1 -11 0 a 8 8 0 1 1 16 0"/>
+        </symbol>
+        <symbol id="icon-contradict" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"
+            d="M3 9 H21 M6 6 L3 9 L6 12 M21 15 H3 M18 12 L21 15 L18 18"/>
+        </symbol>
+        <symbol id="icon-robot" viewBox="0 0 24 24">
+          <rect x="5" y="7" width="14" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <line x1="12" y1="3" x2="12" y2="7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <circle cx="12" cy="3" r="1.2" fill="currentColor"/>
+          <circle cx="9" cy="12" r="1.2" fill="currentColor"/>
+          <circle cx="15" cy="12" r="1.2" fill="currentColor"/>
+          <line x1="9" y1="16" x2="15" y2="16" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        </symbol>
+        <symbol id="icon-sparkle" viewBox="0 0 24 24">
+          <path fill="currentColor" d="M12 2 L13 10 L22 12 L13 14 L12 22 L11 14 L2 12 L11 10 Z"/>
+        </symbol>
+        <symbol id="icon-globe" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <ellipse cx="12" cy="12" rx="4" ry="9" fill="none" stroke="currentColor" stroke-width="1.4"/>
+          <line x1="3" y1="12" x2="21" y2="12" stroke="currentColor" stroke-width="1.4"/>
+        </symbol>
+        <symbol id="icon-check" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+            d="M4 12.5 L9.5 18 L20 6"/>
+        </symbol>
+        <symbol id="icon-x" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            d="M6 6 L18 18 M18 6 L6 18"/>
+        </symbol>
+        <symbol id="icon-grad" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"
+            d="M2 9 L12 4 L22 9 L12 14 Z M6 11 V16 C6 17.5 9 19 12 19 C15 19 18 17.5 18 16 V11"/>
+          <line x1="20" y1="9" x2="20" y2="14" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        </symbol>
+        <symbol id="icon-burst" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <line x1="12" y1="2" x2="12" y2="5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <line x1="12" y1="19" x2="12" y2="22" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <line x1="2" y1="12" x2="5" y2="12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <line x1="19" y1="12" x2="22" y2="12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <line x1="5" y1="5" x2="7" y2="7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <line x1="17" y1="17" x2="19" y2="19" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <line x1="5" y1="19" x2="7" y2="17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <line x1="17" y1="7" x2="19" y2="5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </symbol>
+        <symbol id="icon-code" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"
+            d="M8 6 L2 12 L8 18 M16 6 L22 12 L16 18 M14 4 L10 20"/>
+        </symbol>
+        <symbol id="icon-link" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"
+            d="M10 14 a4 4 0 0 1 0-5.66 l3.5-3.5 a4 4 0 0 1 5.66 5.66 l-1.5 1.5 M14 10 a4 4 0 0 1 0 5.66 l-3.5 3.5 a4 4 0 0 1-5.66-5.66 l1.5-1.5"/>
+        </symbol>
+        <symbol id="icon-hand" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"
+            d="M9 11 V4 a1.5 1.5 0 0 1 3 0 V11 M12 11 V3 a1.5 1.5 0 0 1 3 0 V11 M15 11 V4 a1.5 1.5 0 0 1 3 0 V13 M9 11 V7 a1.5 1.5 0 0 0 -3 0 V15 c0 4 3 7 7 7 a7 7 0 0 0 5-2"/>
+        </symbol>
+        <symbol id="icon-shield" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"
+            d="M12 3 L20 6 V12 C20 17 16 20 12 21 C8 20 4 17 4 12 V6 Z"/>
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M9 12 L11 14 L15 10"/>
+        </symbol>
+        <symbol id="icon-balance" viewBox="0 0 24 24">
+          <line x1="12" y1="3" x2="12" y2="21" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <line x1="6" y1="20" x2="18" y2="20" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <line x1="4" y1="7" x2="20" y2="7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <path fill="none" stroke="currentColor" stroke-width="1.4" d="M4 7 L1 13 a3 3 0 0 0 6 0 Z"/>
+          <path fill="none" stroke="currentColor" stroke-width="1.4" d="M20 7 L17 13 a3 3 0 0 0 6 0 Z"/>
+        </symbol>
+        <symbol id="icon-search" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <line x1="16" y1="16" x2="21" y2="21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </symbol>
+        <!-- ─── Lesson-1.3-specific additions ─── -->
+        <symbol id="icon-prompt" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"
+            d="M4 6 L9 12 L4 18 M11 18 H20"/>
+        </symbol>
+        <symbol id="icon-layers" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"
+            d="M12 3 L21 8 L12 13 L3 8 Z M3 13 L12 18 L21 13 M3 18 L12 23 L21 18"/>
+        </symbol>
+        <symbol id="icon-thread" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+            d="M3 6 H10 A3 3 0 0 1 13 9 V12 A3 3 0 0 0 16 15 H21 M3 12 H7 A3 3 0 0 1 10 15 V18"/>
+          <circle cx="3" cy="6" r="1.4" fill="currentColor"/>
+          <circle cx="21" cy="15" r="1.4" fill="currentColor"/>
+        </symbol>
+        <symbol id="icon-precision" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <line x1="12" y1="2" x2="12" y2="22" stroke="currentColor" stroke-width="1.4" opacity="0.5"/>
+          <line x1="2" y1="12" x2="22" y2="12" stroke="currentColor" stroke-width="1.4" opacity="0.5"/>
+          <circle cx="12" cy="12" r="1.6" fill="currentColor"/>
+        </symbol>
+        <symbol id="icon-funnel" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"
+            d="M3 4 H21 L14 12 V20 L10 22 V12 Z"/>
+        </symbol>
+        <symbol id="icon-list" viewBox="0 0 24 24">
+          <line x1="8" y1="6" x2="21" y2="6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <line x1="8" y1="12" x2="21" y2="12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <line x1="8" y1="18" x2="21" y2="18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <circle cx="4" cy="6" r="1.4" fill="currentColor"/>
+          <circle cx="4" cy="12" r="1.4" fill="currentColor"/>
+          <circle cx="4" cy="18" r="1.4" fill="currentColor"/>
+        </symbol>
+        <symbol id="icon-mic" viewBox="0 0 24 24">
+          <rect x="9" y="3" width="6" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+            d="M5 11 V12 A7 7 0 0 0 19 12 V11 M12 19 V22 M8 22 H16"/>
+        </symbol>
+        <symbol id="icon-puzzle" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"
+            d="M4 4 H10 V6 a2 2 0 0 0 4 0 V4 H20 V10 H18 a2 2 0 0 0 0 4 H20 V20 H14 V18 a2 2 0 0 0 -4 0 V20 H4 V14 H6 a2 2 0 0 0 0 -4 H4 Z"/>
+        </symbol>
+      </defs>
+    </svg>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+       ATMOSPHERE LAYER
+       ═══════════════════════════════════════════════════════════════════ -->
+    <div class="atmosphere-layer" aria-hidden="true">
+      <div class="deep-fog"></div>
+      <div class="ambient-fog"></div>
+      <svg class="neural-grid" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <pattern id="grid-cell" x="0" y="0" width="80" height="80" patternUnits="userSpaceOnUse">
+            <path d="M 80 0 L 0 0 0 80" fill="none" stroke="rgba(245,241,236,0.06)" stroke-width="0.5" />
+          </pattern>
+          <radialGradient id="grid-fade" cx="50%" cy="50%" r="55%">
+            <stop offset="0%" stop-color="rgba(245,241,236,0)" />
+            <stop offset="60%" stop-color="rgba(245,241,236,0.6)" />
+            <stop offset="100%" stop-color="rgba(245,241,236,0.95)" />
+          </radialGradient>
+          <mask id="grid-mask"><rect width="100%" height="100%" fill="url(#grid-fade)" /></mask>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#grid-cell)" mask="url(#grid-mask)" />
+      </svg>
+      <div class="light-beams">
+        <div class="beam beam--ember"></div>
+        <div class="beam beam--violet"></div>
+      </div>
+      <canvas class="particle-field"></canvas>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+       FLOATING GLYPH LAYER
+       ═══════════════════════════════════════════════════════════════════ -->
+    <div class="floating-claude-layer" aria-hidden="true">
+      <span class="float-glyph float-glyph--asterisk float-glyph--xl" style="top:8%;right:6%;animation-duration:22s;animation-delay:-3s;">
+        <svg viewBox="0 0 100 100" fill="none">
+          <path d="M50 4 L54 46 L96 50 L54 54 L50 96 L46 54 L4 50 L46 46 Z" fill="currentColor"/>
+          <path d="M50 14 L52 48 L86 50 L52 52 L50 86 L48 52 L14 50 L48 48 Z" fill="currentColor" opacity="0.55" transform="rotate(45 50 50)"/>
+        </svg>
+      </span>
+      <span class="float-glyph float-glyph--asterisk float-glyph--md" style="top:18%;left:7%;animation-duration:28s;animation-delay:-9s;">
+        <svg viewBox="0 0 100 100" fill="none">
+          <path d="M50 4 L54 46 L96 50 L54 54 L50 96 L46 54 L4 50 L46 46 Z" fill="currentColor"/>
+          <path d="M50 14 L52 48 L86 50 L52 52 L50 86 L48 52 L14 50 L48 48 Z" fill="currentColor" opacity="0.55" transform="rotate(45 50 50)"/>
+        </svg>
+      </span>
+      <span class="float-glyph float-glyph--asterisk float-glyph--sm" style="top:46%;right:12%;animation-duration:18s;animation-delay:-5s;">
+        <svg viewBox="0 0 100 100" fill="none"><path d="M50 4 L54 46 L96 50 L54 54 L50 96 L46 54 L4 50 L46 46 Z" fill="currentColor"/></svg>
+      </span>
+      <span class="float-glyph float-glyph--asterisk float-glyph--xs" style="top:72%;left:14%;animation-duration:24s;animation-delay:-12s;">
+        <svg viewBox="0 0 100 100" fill="none"><path d="M50 4 L54 46 L96 50 L54 54 L50 96 L46 54 L4 50 L46 46 Z" fill="currentColor"/></svg>
+      </span>
+      <span class="float-glyph float-glyph--asterisk float-glyph--xs" style="top:88%;right:32%;animation-duration:20s;animation-delay:-7s;">
+        <svg viewBox="0 0 100 100" fill="none"><path d="M50 4 L54 46 L96 50 L54 54 L50 96 L46 54 L4 50 L46 46 Z" fill="currentColor"/></svg>
+      </span>
+      <span class="float-glyph float-glyph--asterisk float-glyph--lg" style="top:36%;left:24%;animation-duration:30s;animation-delay:-15s;">
+        <svg viewBox="0 0 100 100" fill="none">
+          <path d="M50 4 L54 46 L96 50 L54 54 L50 96 L46 54 L4 50 L46 46 Z" fill="currentColor"/>
+          <path d="M50 14 L52 48 L86 50 L52 52 L50 86 L48 52 L14 50 L48 48 Z" fill="currentColor" opacity="0.5" transform="rotate(45 50 50)"/>
+        </svg>
+      </span>
+      <span class="float-glyph float-glyph--asterisk float-glyph--md" style="top:64%;right:22%;animation-duration:26s;animation-delay:-6s;">
+        <svg viewBox="0 0 100 100" fill="none">
+          <path d="M50 4 L54 46 L96 50 L54 54 L50 96 L46 54 L4 50 L46 46 Z" fill="currentColor"/>
+          <path d="M50 14 L52 48 L86 50 L52 52 L50 86 L48 52 L14 50 L48 48 Z" fill="currentColor" opacity="0.5" transform="rotate(45 50 50)"/>
+        </svg>
+      </span>
+      <span class="float-glyph float-glyph--terminal" style="top:30%;left:4%;animation-duration:26s;animation-delay:-4s;">
+        <svg viewBox="0 0 64 44" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="4" width="60" height="36" rx="4" />
+          <line x1="2" y1="12" x2="62" y2="12" />
+          <circle cx="8" cy="8" r="1.2" fill="currentColor" stroke="none" />
+          <circle cx="13" cy="8" r="1.2" fill="currentColor" stroke="none" />
+          <circle cx="18" cy="8" r="1.2" fill="currentColor" stroke="none" />
+          <path d="M10 22 L16 27 L10 32" />
+          <line x1="20" y1="32" x2="32" y2="32" />
+        </svg>
+      </span>
+      <span class="float-glyph float-glyph--terminal" style="top:50%;right:36%;animation-duration:32s;animation-delay:-18s;">
+        <svg viewBox="0 0 64 44" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="4" width="60" height="36" rx="4" />
+          <line x1="2" y1="12" x2="62" y2="12" />
+          <path d="M10 22 L16 27 L10 32" />
+          <line x1="20" y1="32" x2="34" y2="32" />
+          <line x1="20" y1="26" x2="40" y2="26" />
+        </svg>
+      </span>
+      <span class="float-glyph float-glyph--brackets" style="top:62%;right:6%;animation-duration:30s;animation-delay:-11s;">
+        <svg viewBox="0 0 48 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 6 L4 14 L12 22" />
+          <path d="M36 6 L44 14 L36 22" />
+          <line x1="28" y1="4" x2="20" y2="24" />
+        </svg>
+      </span>
+      <span class="float-glyph float-glyph--braces" style="top:14%;right:38%;animation-duration:34s;animation-delay:-2s;">
+        <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 4 C9 4 9 12 9 18 C9 24 9 32 14 32" />
+          <path d="M22 4 C27 4 27 12 27 18 C27 24 27 32 22 32" />
+        </svg>
+      </span>
+      <span class="float-glyph float-glyph--spark" style="top:38%;left:42%;animation-duration:16s;animation-delay:-6s;">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 L14 10 L22 12 L14 14 L12 22 L10 14 L2 12 L10 10 Z" /></svg>
+      </span>
+      <span class="float-glyph float-glyph--spark float-glyph--xs" style="top:6%;left:30%;animation-duration:14s;animation-delay:-1s;">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 L14 10 L22 12 L14 14 L12 22 L10 14 L2 12 L10 10 Z" /></svg>
+      </span>
+      <span class="float-glyph float-glyph--spark float-glyph--xs" style="top:80%;right:18%;animation-duration:18s;animation-delay:-10s;">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 L14 10 L22 12 L14 14 L12 22 L10 14 L2 12 L10 10 Z" /></svg>
+      </span>
+      <span class="float-glyph float-glyph--word" style="top:54%;left:8%;animation-duration:32s;animation-delay:-8s;">
+        <span class="float-word">prompt</span>
+      </span>
+      <span class="float-glyph float-glyph--word" style="top:24%;right:10%;animation-duration:36s;animation-delay:-14s;">
+        <span class="float-word float-word--mono">context · window</span>
+      </span>
+      <span class="float-glyph float-glyph--word" style="top:40%;right:6%;animation-duration:38s;animation-delay:-16s;">
+        <span class="float-word">instruction · following</span>
+      </span>
+      <span class="float-glyph float-glyph--word" style="top:68%;left:50%;animation-duration:36s;animation-delay:-7s;">
+        <span class="float-word">prompt · engineering</span>
+      </span>
+      <span class="float-glyph float-glyph--word" style="top:6%;left:68%;animation-duration:34s;animation-delay:-19s;">
+        <span class="float-word float-word--mono">input → output</span>
+      </span>
+      <span class="float-glyph float-glyph--word" style="top:84%;right:48%;animation-duration:32s;animation-delay:-11s;">
+        <span class="float-word float-word--mono">claude.respond(prompt)</span>
+      </span>
+      <span class="float-glyph float-glyph--word" style="top:32%;left:36%;animation-duration:36s;animation-delay:-4s;">
+        <span class="float-word float-word--mono">clarity · precision</span>
+      </span>
+      <span class="float-glyph float-glyph--prompt" style="top:76%;left:38%;animation-duration:20s;animation-delay:-13s;">
+        <span class="float-word float-word--mono">&gt;_</span>
+      </span>
+      <span class="float-glyph float-glyph--prompt float-glyph--xs" style="top:10%;left:42%;animation-duration:18s;animation-delay:-5s;">
+        <span class="float-word float-word--mono">v1.3</span>
+      </span>
+      <span class="float-glyph float-glyph--prompt float-glyph--xs" style="top:58%;right:14%;animation-duration:20s;animation-delay:-12s;">
+        <span class="float-word float-word--mono">// instruct</span>
+      </span>
+      <span class="float-glyph float-glyph--prompt float-glyph--xs" style="top:34%;right:20%;animation-duration:22s;animation-delay:-17s;">
+        <span class="float-word float-word--mono">context</span>
+      </span>
+      <span class="float-glyph float-glyph--prompt float-glyph--xs" style="top:78%;left:6%;animation-duration:24s;animation-delay:-9s;">
+        <span class="float-word float-word--mono">interpret()</span>
+      </span>
+      <span class="float-glyph float-glyph--prompt float-glyph--xs" style="top:48%;right:72%;animation-duration:20s;animation-delay:-14s;">
+        <span class="float-word float-word--mono">tone · style</span>
+      </span>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+       ROCKET-FLIGHT LAYER
+       ═══════════════════════════════════════════════════════════════════ -->
+    <div class="rocket-flight-layer" aria-hidden="true">
+      <span class="rocket-glyph rocket-glyph--path-a">
+        <svg viewBox="0 0 80 30" fill="none">
+          <path class="rocket-glyph__flame" d="M0 15 L10 8 L18 12 L24 9 L28 15 L24 21 L18 18 L10 22 Z" />
+          <path class="rocket-glyph__flame rocket-glyph__flame--inner" d="M6 15 L14 11 L20 14 L22 15 L20 16 L14 19 Z" />
+          <path class="rocket-glyph__body" d="M22 9 L60 9 Q72 9 78 15 Q72 21 60 21 L22 21 Z" />
+          <path class="rocket-glyph__fin" d="M30 9 L36 2 L42 9 Z" />
+          <path class="rocket-glyph__fin" d="M30 21 L36 28 L42 21 Z" />
+          <rect class="rocket-glyph__seam" x="46" y="9" width="2" height="12" />
+          <circle class="rocket-glyph__port" cx="68" cy="15" r="3" />
+        </svg>
+      </span>
+      <span class="rocket-glyph rocket-glyph--path-b">
+        <svg viewBox="0 0 80 30" fill="none">
+          <path class="rocket-glyph__flame" d="M0 15 L10 8 L18 12 L24 9 L28 15 L24 21 L18 18 L10 22 Z" />
+          <path class="rocket-glyph__flame rocket-glyph__flame--inner" d="M6 15 L14 11 L20 14 L22 15 L20 16 L14 19 Z" />
+          <path class="rocket-glyph__body" d="M22 9 L60 9 Q72 9 78 15 Q72 21 60 21 L22 21 Z" />
+          <path class="rocket-glyph__fin" d="M30 9 L36 2 L42 9 Z" />
+          <path class="rocket-glyph__fin" d="M30 21 L36 28 L42 21 Z" />
+          <rect class="rocket-glyph__seam" x="46" y="9" width="2" height="12" />
+          <circle class="rocket-glyph__port" cx="68" cy="15" r="3" />
+        </svg>
+      </span>
+      <span class="rocket-glyph rocket-glyph--path-c">
+        <svg viewBox="0 0 80 30" fill="none">
+          <path class="rocket-glyph__flame" d="M0 15 L10 8 L18 12 L24 9 L28 15 L24 21 L18 18 L10 22 Z" />
+          <path class="rocket-glyph__flame rocket-glyph__flame--inner" d="M6 15 L14 11 L20 14 L22 15 L20 16 L14 19 Z" />
+          <path class="rocket-glyph__body" d="M22 9 L60 9 Q72 9 78 15 Q72 21 60 21 L22 21 Z" />
+          <path class="rocket-glyph__fin" d="M30 9 L36 2 L42 9 Z" />
+          <path class="rocket-glyph__fin" d="M30 21 L36 28 L42 21 Z" />
+          <rect class="rocket-glyph__seam" x="46" y="9" width="2" height="12" />
+          <circle class="rocket-glyph__port" cx="68" cy="15" r="3" />
+        </svg>
+      </span>
+      <span class="rocket-glyph rocket-glyph--path-d">
+        <svg viewBox="0 0 80 30" fill="none">
+          <path class="rocket-glyph__flame" d="M0 15 L10 8 L18 12 L24 9 L28 15 L24 21 L18 18 L10 22 Z" />
+          <path class="rocket-glyph__flame rocket-glyph__flame--inner" d="M6 15 L14 11 L20 14 L22 15 L20 16 L14 19 Z" />
+          <path class="rocket-glyph__body" d="M22 9 L60 9 Q72 9 78 15 Q72 21 60 21 L22 21 Z" />
+          <path class="rocket-glyph__fin" d="M30 9 L36 2 L42 9 Z" />
+          <path class="rocket-glyph__fin" d="M30 21 L36 28 L42 21 Z" />
+          <rect class="rocket-glyph__seam" x="46" y="9" width="2" height="12" />
+          <circle class="rocket-glyph__port" cx="68" cy="15" r="3" />
+        </svg>
+      </span>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+       METEOR-SHOWER LAYER
+       ═══════════════════════════════════════════════════════════════════ -->
+    <div class="meteor-shower-layer" aria-hidden="true">
+      <span class="meteor meteor--1"></span>
+      <span class="meteor meteor--2"></span>
+      <span class="meteor meteor--3"></span>
+      <span class="meteor meteor--4"></span>
+      <span class="meteor meteor--5"></span>
+      <span class="meteor meteor--6"></span>
+      <span class="meteor meteor--7"></span>
+      <span class="meteor meteor--8"></span>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+       SPATIAL CURSOR
+       ═══════════════════════════════════════════════════════════════════ -->
+    <div class="spatial-cursor" aria-hidden="true">
+      <div class="cursor-halo"></div>
+      <div class="cursor-core"></div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+       CINEMATIC TOP HUD
+       ═══════════════════════════════════════════════════════════════════ -->
+    <header class="lesson-hud" data-hud-state="expanded" role="banner">
+      <div class="hud-sigil" aria-label="זהות שיעור">
+        <span class="hud-sigil__spark" aria-hidden="true"></span>
+        <span class="hud-sigil__id">1.3</span>
+        <span class="hud-sigil__course">Claude 101</span>
+      </div>
+
+      <nav class="hud-rail" aria-label="ניווט בין סצנות השיעור">
+        <div class="hud-rail__track">
+          <button class="hud-act" type="button" data-scene-act="0" data-state="current" aria-label="פתיחה — איך Claude עובד">
+            <span class="hud-act__beacon" aria-hidden="true"></span><span class="hud-act__label">פתיחה</span><span class="hud-act__underbeam" aria-hidden="true"></span>
+          </button>
+          <button class="hud-act" type="button" data-scene-act="1" data-state="future" aria-label="מבחוץ פשוט מבפנים עמוק">
+            <span class="hud-act__beacon" aria-hidden="true"></span><span class="hud-act__label">מבחוץ ומבפנים</span><span class="hud-act__underbeam" aria-hidden="true"></span>
+          </button>
+          <button class="hud-act" type="button" data-scene-act="2" data-state="future" aria-label="מה זה Prompt">
+            <span class="hud-act__beacon" aria-hidden="true"></span><span class="hud-act__label">Prompt</span><span class="hud-act__underbeam" aria-hidden="true"></span>
+          </button>
+          <button class="hud-act" type="button" data-scene-act="3" data-state="future" aria-label="ברור מול כללי">
+            <span class="hud-act__beacon" aria-hidden="true"></span><span class="hud-act__label">ברור מול כללי</span><span class="hud-act__underbeam" aria-hidden="true"></span>
+          </button>
+          <button class="hud-act" type="button" data-scene-act="4" data-state="future" aria-label="מה זה Context">
+            <span class="hud-act__beacon" aria-hidden="true"></span><span class="hud-act__label">Context</span><span class="hud-act__underbeam" aria-hidden="true"></span>
+          </button>
+          <button class="hud-act" type="button" data-scene-act="5" data-state="future" aria-label="דוגמת תוכנית אימונים">
+            <span class="hud-act__beacon" aria-hidden="true"></span><span class="hud-act__label">דוגמה</span><span class="hud-act__underbeam" aria-hidden="true"></span>
+          </button>
+          <button class="hud-act" type="button" data-scene-act="6" data-state="future" aria-label="Context בתוך השיחה">
+            <span class="hud-act__beacon" aria-hidden="true"></span><span class="hud-act__label">בתוך השיחה</span><span class="hud-act__underbeam" aria-hidden="true"></span>
+          </button>
+          <button class="hud-act" type="button" data-scene-act="7" data-state="future" aria-label="עוקב אחרי הוראות">
+            <span class="hud-act__beacon" aria-hidden="true"></span><span class="hud-act__label">הוראות</span><span class="hud-act__underbeam" aria-hidden="true"></span>
+          </button>
+          <button class="hud-act" type="button" data-scene-act="8" data-state="future" aria-label="לא תמיד מצליח בצורה מושלמת">
+            <span class="hud-act__beacon" aria-hidden="true"></span><span class="hud-act__label">מגבלות</span><span class="hud-act__underbeam" aria-hidden="true"></span>
+          </button>
+          <button class="hud-act" type="button" data-scene-act="9" data-state="future" aria-label="איכות הPrompt משפיעה על איכות התשובה">
+            <span class="hud-act__beacon" aria-hidden="true"></span><span class="hud-act__label">איכות</span><span class="hud-act__underbeam" aria-hidden="true"></span>
+          </button>
+          <button class="hud-act" type="button" data-scene-act="10" data-state="future" aria-label="Prompt Engineering">
+            <span class="hud-act__beacon" aria-hidden="true"></span><span class="hud-act__label">Engineering</span><span class="hud-act__underbeam" aria-hidden="true"></span>
+          </button>
+          <button class="hud-act" type="button" data-scene-act="11" data-state="future" aria-label="סיכום הפרק">
+            <span class="hud-act__beacon" aria-hidden="true"></span><span class="hud-act__label">סיכום</span><span class="hud-act__underbeam" aria-hidden="true"></span>
+          </button>
+          <button class="hud-act" type="button" data-scene-act="12" data-state="future" aria-label="חתימת בעלות">
+            <span class="hud-act__beacon" aria-hidden="true"></span><span class="hud-act__label">חתימה</span><span class="hud-act__underbeam" aria-hidden="true"></span>
+          </button>
+        </div>
+      </nav>
+
+      <div class="hud-progress-stream" aria-hidden="true"></div>
+
+      <a class="hud-signature" href="#ownership-chamber" aria-label="חתימת בעלות">
+        <span class="hud-signature__mark" aria-hidden="true">©</span>
+      </a>
+    </header>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+       PRESENTATION CONTAINER
+       ═══════════════════════════════════════════════════════════════════ -->
+    <main class="presentation-container">
+
+      <!-- ▓▓▓ ACT 0 · Hero Awakening ▓▓▓ -->
+      <section id="hero-scene" class="scene scene--hero" data-scene-mood="ember" data-scene-act="0">
+        <div class="hero-atmosphere" aria-hidden="true">
+          <div class="hero-glow hero-glow--ember"></div>
+          <div class="hero-glow hero-glow--violet"></div>
+          <div class="hero-orbital-ring"></div>
+          <svg class="neural-topology hero-neural" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <radialGradient id="heroNodeGlow13" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="var(--color-ember)" stop-opacity="0.85" />
+                <stop offset="60%" stop-color="var(--color-ember)" stop-opacity="0.18" />
+                <stop offset="100%" stop-color="var(--color-ember)" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <g class="edges">
+              <line class="edge" x1="160" y1="240" x2="380" y2="180" />
+              <line class="edge" x1="380" y1="180" x2="600" y2="320" />
+              <line class="edge" x1="600" y1="320" x2="820" y2="200" />
+              <line class="edge" x1="820" y1="200" x2="1060" y2="340" />
+              <line class="edge" x1="160" y1="240" x2="280" y2="460" />
+              <line class="edge" x1="280" y1="460" x2="600" y2="320" />
+              <line class="edge" x1="600" y1="320" x2="900" y2="500" />
+              <line class="edge" x1="1060" y1="340" x2="900" y2="500" />
+              <line class="edge" x1="280" y1="460" x2="540" y2="600" />
+              <line class="edge" x1="540" y1="600" x2="900" y2="500" />
+              <line class="edge" x1="120" y1="420" x2="280" y2="460" />
+              <line class="edge" x1="120" y1="420" x2="160" y2="240" />
+              <line class="edge" x1="380" y1="180" x2="280" y2="460" />
+              <line class="edge" x1="600" y1="320" x2="540" y2="600" />
+            </g>
+            <g class="nodes">
+              <circle class="node-halo" cx="160" cy="240" r="22" fill="url(#heroNodeGlow13)" />
+              <circle class="node" cx="160" cy="240" r="4" />
+              <circle class="node-halo" cx="380" cy="180" r="20" fill="url(#heroNodeGlow13)" />
+              <circle class="node" cx="380" cy="180" r="4" />
+              <circle class="node-halo" cx="280" cy="460" r="18" fill="url(#heroNodeGlow13)" />
+              <circle class="node" cx="280" cy="460" r="3.5" />
+              <circle class="node-halo" cx="600" cy="320" r="32" fill="url(#heroNodeGlow13)" />
+              <circle class="node node--center" cx="600" cy="320" r="6" />
+              <circle class="node-halo" cx="820" cy="200" r="20" fill="url(#heroNodeGlow13)" />
+              <circle class="node" cx="820" cy="200" r="4" />
+              <circle class="node-halo" cx="1060" cy="340" r="22" fill="url(#heroNodeGlow13)" />
+              <circle class="node" cx="1060" cy="340" r="4" />
+              <circle class="node-halo" cx="540" cy="600" r="18" fill="url(#heroNodeGlow13)" />
+              <circle class="node" cx="540" cy="600" r="3.5" />
+              <circle class="node-halo" cx="900" cy="500" r="20" fill="url(#heroNodeGlow13)" />
+              <circle class="node" cx="900" cy="500" r="4" />
+              <circle class="node-halo" cx="120" cy="420" r="16" fill="url(#heroNodeGlow13)" />
+              <circle class="node" cx="120" cy="420" r="3" />
+            </g>
+          </svg>
+        </div>
+
+        <div class="hero-meta">
+          <span class="meta-chip">Module 1 · Lesson 1.3</span>
+          <span class="meta-chip meta-chip--ember">Claude 101 · פרק 1.3 · איך Claude עובד</span>
+        </div>
+
+        <h1 class="hero-title">
+          <span class="word">פרק</span>
+          <span class="word">1.3</span>
+          <span class="word">—</span>
+          <span class="word">איך</span>
+          <span class="word">Claude</span>
+          <span class="word">עובד?</span>
+        </h1>
+
+        <p class="hero-subtitle">
+          עד עכשיו הבנו <strong>מה זה AI Assistant</strong>, את ההבדל בין Claude
+          לבין Google, ומה זה בכלל <em>Generative AI</em>. עכשיו מגיעה אחת
+          השאלות הכי חשובות: <strong>איך Claude באמת עובד מול המשתמש?</strong>
+          מה קורה ברגע שאתה כותב לו משהו, ואיך הוא מצליח לבנות תגובה <em>כל כך
+          מותאמת אישית</em> דווקא לך?
+        </p>
+
+        <div class="hero-actions">
+          <a class="portal portal--primary" href="#surface-vs-depth">
+            <span class="portal__label">להתחיל</span>
+            <span class="portal__edge" aria-hidden="true"></span>
+          </a>
+          <a class="portal portal--ghost" href="#summary-holographic">
+            <span class="portal__label">לסקור את התוכן</span>
+          </a>
+        </div>
+
+        <div class="scroll-hint" aria-hidden="true">
+          <span class="scroll-hint__label">גלול</span>
+          <div class="scroll-hint__line"></div>
+        </div>
+      </section>
+
+      <!-- ▓▓▓ ACT 1 · Surface vs Depth — KEYSTONE ▓▓▓ -->
+      <section
+        id="surface-vs-depth"
+        class="scene scene--concept scene--feature"
+        data-scene-mood="ember"
+        data-scene-act="1"
+        style="--feature-eyebrow:'הקדמה · OPENING SCENE';"
+      >
+        <div class="scene-bg-glow" aria-hidden="true"></div>
+
+        <header class="scene-header">
+          <span class="meta-chip">🌊 1.3 · ההקדמה</span>
+          <h2 class="scene-title">
+            מבחוץ — <em>פשוט מאוד.</em> מבפנים — <em>הרבה יותר עמוק.</em>
+          </h2>
+          <p class="scene-lede">
+            כשאנחנו פותחים את Claude וכותבים משהו, מבחוץ זה נראה פשוט: כותבים
+            שאלה, מקבלים תשובה. <strong>אבל מאחורי הפעולה הפשוטה הזאת, מתרחש
+            תהליך הרבה יותר עמוק.</strong>
+          </p>
+        </header>
+
+        <article class="surface surface--portal paradigm-frame">
+          <span class="meta-chip meta-chip--ember">🌊 Surface vs Depth · שתי שכבות</span>
+
+          <div
+            class="paradigm-diagram"
+            role="img"
+            aria-label="דיאגרמה דו־שכבתית: למעלה — שיחה פשוטה (אתה כותב, Claude עונה). למטה — שכבת העומק שבה הקלט שלך מפורק ל־Prompt, Context, Instructions, ועוצב לפי דפוסים שהמודל למד."
+          >
+            <svg class="paradigm-diagram__svg" viewBox="0 0 1000 460" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <linearGradient id="surface-grad-13" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%"   stop-color="rgba(168,164,176,0.10)" />
+                  <stop offset="100%" stop-color="rgba(168,164,176,0.04)" />
+                </linearGradient>
+                <linearGradient id="depth-grad-13" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%"   stop-color="rgba(255,166,107,0.20)" />
+                  <stop offset="100%" stop-color="rgba(255,122,61,0.05)" />
+                </linearGradient>
+                <marker id="surface-arrow-mute" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+                  <path d="M0,0 L10,5 L0,10 Z" fill="rgba(168,164,176,0.7)" />
+                </marker>
+                <marker id="surface-arrow-ember" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+                  <path d="M0,0 L10,5 L0,10 Z" fill="rgba(255,200,140,0.95)" />
+                </marker>
+              </defs>
+
+              <!-- ── TOP LAYER: SURFACE (what user sees) ── -->
+              <g>
+                <rect x="40" y="36" width="920" height="120" rx="14"
+                      fill="url(#surface-grad-13)"
+                      stroke="rgba(168,164,176,0.45)" stroke-width="1.4" stroke-dasharray="4 4" />
+                <text x="500" y="64" text-anchor="middle" class="paradigm-eyebrow paradigm-eyebrow--muted">SURFACE · מה שאתה רואה</text>
+
+                <!-- User → Claude → Answer (flat) -->
+                <circle cx="170" cy="106" r="22" fill="none" stroke="rgba(168,164,176,0.7)" stroke-width="1.6" />
+                <text x="170" y="112" text-anchor="middle" class="paradigm-icon paradigm-icon--muted">👤</text>
+                <text x="170" y="146" text-anchor="middle" class="paradigm-caption paradigm-caption--muted" direction="rtl">משתמש כותב</text>
+
+                <line x1="196" y1="106" x2="356" y2="106" stroke="rgba(168,164,176,0.6)" stroke-width="1.4" marker-end="url(#surface-arrow-mute)" />
+
+                <rect x="360" y="84" width="280" height="44" rx="22" fill="none" stroke="rgba(168,164,176,0.7)" stroke-width="1.4" />
+                <text x="500" y="110" text-anchor="middle" class="branch-prompt-text branch-prompt-text--muted" direction="rtl">"תסביר לי מה זה HTML"</text>
+                <text x="500" y="146" text-anchor="middle" class="paradigm-caption paradigm-caption--muted" direction="rtl">השאלה</text>
+
+                <line x1="644" y1="106" x2="804" y2="106" stroke="rgba(168,164,176,0.6)" stroke-width="1.4" marker-end="url(#surface-arrow-mute)" />
+
+                <circle cx="830" cy="106" r="22" fill="none" stroke="rgba(168,164,176,0.7)" stroke-width="1.6" />
+                <use href="#icon-sparkle" x="816" y="92" width="28" height="28" fill="rgba(168,164,176,0.85)" />
+                <text x="830" y="146" text-anchor="middle" class="paradigm-caption paradigm-caption--muted" direction="rtl">Claude עונה</text>
+              </g>
+
+              <!-- Vertical scrim → from surface to depth -->
+              <line x1="500" y1="170" x2="500" y2="208" stroke="rgba(255,200,140,0.85)" stroke-width="1.8" stroke-dasharray="3 3" marker-end="url(#surface-arrow-ember)" />
+              <text x="540" y="194" text-anchor="middle" class="paradigm-caption paradigm-caption--ember" direction="rtl">מתחת לפני השטח</text>
+
+              <!-- ── BOTTOM LAYER: DEPTH (what really happens) ── -->
+              <g>
+                <rect x="40" y="220" width="920" height="220" rx="16"
+                      fill="url(#depth-grad-13)"
+                      stroke="rgba(255,200,140,0.95)" stroke-width="1.8" />
+                <text x="500" y="252" text-anchor="middle" class="paradigm-eyebrow paradigm-eyebrow--ember">DEPTH · מה שבאמת קורה</text>
+
+                <!-- Three pillars of "what Claude really does" -->
+                <g>
+                  <rect x="92" y="282" width="240" height="120" rx="12" fill="rgba(255,166,107,0.10)" stroke="rgba(255,200,140,0.85)" stroke-width="1.4" />
+                  <use href="#icon-prompt" x="200" y="294" width="24" height="24" fill="rgba(255,232,204,0.95)" stroke="rgba(255,232,204,0.95)" />
+                  <text x="212" y="338" text-anchor="middle" class="paradigm-caption paradigm-caption--ember" direction="rtl">Prompt</text>
+                  <text x="212" y="362" text-anchor="middle" class="paradigm-foot paradigm-foot--ember" direction="rtl">הקלט שאתה נותן</text>
+                  <text x="212" y="382" text-anchor="middle" class="paradigm-foot paradigm-foot--ember" direction="rtl">למערכת — ההוראה</text>
+                </g>
+
+                <g>
+                  <rect x="380" y="282" width="240" height="120" rx="12" fill="rgba(255,166,107,0.10)" stroke="rgba(255,200,140,0.85)" stroke-width="1.4" />
+                  <use href="#icon-layers" x="488" y="294" width="24" height="24" fill="none" stroke="rgba(255,232,204,0.95)" />
+                  <text x="500" y="338" text-anchor="middle" class="paradigm-caption paradigm-caption--ember" direction="rtl">Context</text>
+                  <text x="500" y="362" text-anchor="middle" class="paradigm-foot paradigm-foot--ember" direction="rtl">מידע נוסף שעוזר</text>
+                  <text x="500" y="382" text-anchor="middle" class="paradigm-foot paradigm-foot--ember" direction="rtl">להבין את הסיטואציה</text>
+                </g>
+
+                <g>
+                  <rect x="668" y="282" width="240" height="120" rx="12" fill="rgba(255,166,107,0.10)" stroke="rgba(255,200,140,0.85)" stroke-width="1.4" />
+                  <use href="#icon-list" x="776" y="294" width="24" height="24" fill="none" stroke="rgba(255,232,204,0.95)" />
+                  <text x="788" y="338" text-anchor="middle" class="paradigm-caption paradigm-caption--ember" direction="rtl">Instructions</text>
+                  <text x="788" y="362" text-anchor="middle" class="paradigm-foot paradigm-foot--ember" direction="rtl">סגנון, מגבלות,</text>
+                  <text x="788" y="382" text-anchor="middle" class="paradigm-foot paradigm-foot--ember" direction="rtl">פורמט, קהל</text>
+                </g>
+
+                <text x="500" y="424" text-anchor="middle" class="paradigm-foot paradigm-foot--ember" direction="rtl">שלוש שכבות שמרכיבות כל שיחה אחת ויחידה איתו</text>
+              </g>
+            </svg>
+          </div>
+
+          <p class="paradigm-frame__caption">
+            <strong>למעלה — מה שאתה רואה. למטה — מה שבאמת קורה.</strong> כל שיחה
+            עם Claude בנויה משלוש שכבות: <em>Prompt · Context · Instructions.</em>
+            הפרק הזה יסביר את כל אחת מהן.
+          </p>
+        </article>
+      </section>
+
+      <!-- ▓▓▓ ACT 2 · What is a Prompt? ▓▓▓ -->
+      <section id="what-is-prompt" class="scene scene--concept" data-scene-mood="ember" data-scene-act="2">
+        <div class="scene-bg-glow" aria-hidden="true"></div>
+
+        <header class="scene-header">
+          <span class="meta-chip">🧠 Concept 01 · Prompt</span>
+          <h2 class="scene-title">
+            מה זה <em>Prompt?</em>
+          </h2>
+          <p class="scene-lede">
+            לפני כל דבר אחר — צריך להכיר את המושג שעומד בלב כל שיחה עם AI.
+            <strong>אם תבין אותו, תבין כמעט הכול.</strong>
+          </p>
+        </header>
+
+        <article class="surface surface--concept surface--neural">
+          <h3 class="concept-title">
+            <span class="meta-chip meta-chip--ember">KEY IDEA</span>
+            ההגדרה
+          </h3>
+
+          <div class="stratum" data-stratum="definition">
+            <span class="stratum__label">ההגדרה המדויקת</span>
+            <p>
+              <strong>Prompt הוא הקלט שאנחנו נותנים למערכת.</strong>
+            </p>
+          </div>
+
+          <div class="stratum" data-stratum="intuition">
+            <span class="stratum__label">בעברית פשוטה</span>
+            <p>
+              כל דבר שאנחנו כותבים ל־Claude — נקרא <strong>Prompt</strong>. בקשה,
+              שאלה, הוראה, רעיון, משפט אחד או מסמך שלם. <em>הכול Prompt.</em>
+            </p>
+          </div>
+
+          <div class="stratum" data-stratum="runtime">
+            <span class="stratum__label">🎬 שלוש דוגמאות — אותו מושג</span>
+            <p>
+              <strong>"תסביר לי מה זה HTML"</strong> — זה Prompt.
+              <strong>"כתוב לי אימייל מקצועי ללקוח"</strong> — גם זה Prompt.
+              <strong>"תבנה לי תוכנית לימוד ל־Python"</strong> — גם זה Prompt.
+              <em>הצורה משתנה. השם נשאר אותו.</em>
+            </p>
+          </div>
+        </article>
+
+        <article class="surface surface--portal gold-rule">
+          <span class="meta-chip meta-chip--ember">📌 REMEMBER</span>
+          <p>
+            <strong>Claude מגיב למה שאנחנו נותנים לו.</strong> הוא לא יודע מה
+            רצינו להגיד "בערך", למה באמת התכוונו, או מה יש לנו בראש. הוא רואה
+            <em>רק את ה־Prompt</em>. ולכן ה־Prompt הוא בעצם <strong>ההוראה
+            למערכת.</strong>
+          </p>
+        </article>
+      </section>
+
+      <!-- ▓▓▓ ACT 3 · Vague vs Specific — VISUAL MOMENT ▓▓▓ -->
+      <section id="vague-vs-specific" class="scene scene--concept" data-scene-mood="violet" data-scene-act="3">
+        <div class="scene-bg-glow" aria-hidden="true"></div>
+
+        <header class="scene-header">
+          <span class="meta-chip">🎬 VISUAL MOMENT · ברור מול כללי</span>
+          <h2 class="scene-title">
+            דוגמה פשוטה — <em>אבל מהפכנית.</em>
+          </h2>
+          <p class="scene-lede">
+            כדי להבין כמה Prompt משפיע, צריך לראות אותו דבר מנקודות מבט שונות.
+            <strong>אותה שאלה — בשני ניסוחים שונים — נותנת שתי תשובות שונות
+            לחלוטין.</strong>
+          </p>
+        </header>
+
+        <article class="surface surface--portal paradigm-frame">
+          <span class="meta-chip meta-chip--ember">⚖️ Same Question · Two Prompts</span>
+
+          <div
+            class="paradigm-diagram"
+            role="img"
+            aria-label="דיאגרמת השוואה: משמאל Prompt כללי 'תסביר לי JavaScript' שמייצר תשובה כללית. מימין Prompt מפורט 'תסביר לי JavaScript למתחיל שלא כתב קוד בחיים, עם דוגמאות פשוטות והשוואות מהחיים האמיתיים' שמייצר תשובה מותאמת אישית עם רמה, קהל, סגנון ודוגמאות."
+          >
+            <svg class="paradigm-diagram__svg" viewBox="0 0 1000 480" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <linearGradient id="vague-grad-13" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%"   stop-color="rgba(168,164,176,0.16)" />
+                  <stop offset="100%" stop-color="rgba(168,164,176,0.02)" />
+                </linearGradient>
+                <linearGradient id="specific-grad-13" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%"   stop-color="rgba(255,166,107,0.22)" />
+                  <stop offset="100%" stop-color="rgba(255,122,61,0.04)" />
+                </linearGradient>
+                <marker id="va-arrow-mute" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+                  <path d="M0,0 L10,5 L0,10 Z" fill="rgba(168,164,176,0.75)" />
+                </marker>
+                <marker id="va-arrow-ember" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+                  <path d="M0,0 L10,5 L0,10 Z" fill="rgba(255,200,140,0.95)" />
+                </marker>
+              </defs>
+
+              <!-- LEFT — VAGUE -->
+              <g>
+                <rect x="40" y="40" width="420" height="400" rx="16"
+                      fill="url(#vague-grad-13)"
+                      stroke="rgba(168,164,176,0.45)" stroke-width="1.6" />
+                <text x="250" y="74" text-anchor="middle" class="paradigm-eyebrow paradigm-eyebrow--muted">VAGUE PROMPT · ניסוח כללי</text>
+
+                <!-- Prompt bubble -->
+                <rect x="80" y="100" width="340" height="58" rx="14" fill="none" stroke="rgba(168,164,176,0.65)" stroke-width="1.4" stroke-dasharray="3 3" />
+                <text x="250" y="124" text-anchor="middle" class="paradigm-caption paradigm-caption--muted" direction="rtl">PROMPT</text>
+                <text x="250" y="148" text-anchor="middle" class="branch-prompt-text branch-prompt-text--muted" direction="rtl">"תסביר לי JavaScript"</text>
+
+                <!-- Arrow down -->
+                <line x1="250" y1="170" x2="250" y2="218" stroke="rgba(168,164,176,0.65)" stroke-width="1.4" marker-end="url(#va-arrow-mute)" />
+
+                <!-- Claude node -->
+                <circle cx="250" cy="244" r="26" fill="none" stroke="rgba(168,164,176,0.7)" stroke-width="1.6" />
+                <use href="#icon-sparkle" x="232" y="226" width="36" height="36" fill="rgba(168,164,176,0.85)" />
+
+                <!-- Arrow down to output -->
+                <line x1="250" y1="276" x2="250" y2="312" stroke="rgba(168,164,176,0.65)" stroke-width="1.4" marker-end="url(#va-arrow-mute)" />
+
+                <!-- Generic output panel -->
+                <rect x="80" y="316" width="340" height="100" rx="10" fill="rgba(168,164,176,0.06)" stroke="rgba(168,164,176,0.5)" stroke-width="1.3" />
+                <text x="250" y="338" text-anchor="middle" class="paradigm-caption paradigm-caption--muted" direction="rtl">תשובה כללית</text>
+                <line x1="100" y1="354" x2="400" y2="354" stroke="rgba(168,164,176,0.4)" stroke-width="1" />
+                <line x1="100" y1="368" x2="392" y2="368" stroke="rgba(168,164,176,0.35)" stroke-width="1" />
+                <line x1="100" y1="382" x2="380" y2="382" stroke="rgba(168,164,176,0.3)" stroke-width="1" />
+                <text x="250" y="408" text-anchor="middle" class="paradigm-foot paradigm-foot--muted" direction="rtl">לא ברור למי · לא ברור באיזו רמה</text>
+              </g>
+
+              <!-- RIGHT — SPECIFIC -->
+              <g>
+                <rect x="540" y="40" width="420" height="400" rx="16"
+                      fill="url(#specific-grad-13)"
+                      stroke="rgba(255,200,140,0.95)" stroke-width="1.8" />
+                <text x="750" y="74" text-anchor="middle" class="paradigm-eyebrow paradigm-eyebrow--ember">SPECIFIC PROMPT · ניסוח מפורט</text>
+
+                <!-- Prompt bubble -->
+                <rect x="572" y="92" width="356" height="92" rx="14" fill="rgba(255,166,107,0.10)" stroke="rgba(255,200,140,0.95)" stroke-width="1.6" />
+                <text x="750" y="114" text-anchor="middle" class="paradigm-caption paradigm-caption--ember" direction="rtl">PROMPT</text>
+                <text x="750" y="138" text-anchor="middle" class="branch-prompt-text branch-prompt-text--ember" direction="rtl">"תסביר לי JavaScript למתחיל שלא</text>
+                <text x="750" y="158" text-anchor="middle" class="branch-prompt-text branch-prompt-text--ember" direction="rtl">כתב קוד בחיים, עם דוגמאות פשוטות</text>
+                <text x="750" y="178" text-anchor="middle" class="branch-prompt-text branch-prompt-text--ember" direction="rtl">והשוואות מהחיים האמיתיים"</text>
+
+                <!-- Arrow down -->
+                <line x1="750" y1="194" x2="750" y2="220" stroke="rgba(255,200,140,0.95)" stroke-width="1.6" marker-end="url(#va-arrow-ember)" />
+
+                <!-- Claude node (brighter) -->
+                <circle cx="750" cy="246" r="26" fill="rgba(255,122,61,0.16)" stroke="rgba(255,200,140,0.95)" stroke-width="1.8" />
+                <use href="#icon-sparkle" x="732" y="228" width="36" height="36" fill="rgba(255,232,204,0.95)" />
+
+                <!-- Arrow down to output -->
+                <line x1="750" y1="278" x2="750" y2="304" stroke="rgba(255,200,140,0.95)" stroke-width="1.6" marker-end="url(#va-arrow-ember)" />
+
+                <!-- Tailored output panel — with 4 attribute chips -->
+                <rect x="572" y="308" width="356" height="116" rx="10" fill="rgba(255,166,107,0.10)" stroke="rgba(255,200,140,0.85)" stroke-width="1.4" />
+                <text x="750" y="328" text-anchor="middle" class="paradigm-caption paradigm-caption--ember" direction="rtl">תשובה מותאמת אישית</text>
+
+                <!-- 4 chips -->
+                <g>
+                  <rect x="588" y="344" width="80" height="22" rx="11" fill="rgba(255,166,107,0.18)" stroke="rgba(255,200,140,0.95)" stroke-width="1" />
+                  <text x="628" y="359" text-anchor="middle" class="paradigm-foot paradigm-foot--ember" direction="rtl">קהל</text>
+                </g>
+                <g>
+                  <rect x="676" y="344" width="80" height="22" rx="11" fill="rgba(255,166,107,0.18)" stroke="rgba(255,200,140,0.95)" stroke-width="1" />
+                  <text x="716" y="359" text-anchor="middle" class="paradigm-foot paradigm-foot--ember" direction="rtl">רמה</text>
+                </g>
+                <g>
+                  <rect x="764" y="344" width="80" height="22" rx="11" fill="rgba(255,166,107,0.18)" stroke="rgba(255,200,140,0.95)" stroke-width="1" />
+                  <text x="804" y="359" text-anchor="middle" class="paradigm-foot paradigm-foot--ember" direction="rtl">סגנון</text>
+                </g>
+                <g>
+                  <rect x="852" y="344" width="80" height="22" rx="11" fill="rgba(255,166,107,0.18)" stroke="rgba(255,200,140,0.95)" stroke-width="1" />
+                  <text x="892" y="359" text-anchor="middle" class="paradigm-foot paradigm-foot--ember" direction="rtl">דוגמאות</text>
+                </g>
+
+                <line x1="592" y1="380" x2="908" y2="380" stroke="rgba(255,200,140,0.55)" stroke-width="1" />
+                <line x1="592" y1="394" x2="900" y2="394" stroke="rgba(255,200,140,0.45)" stroke-width="1" />
+                <text x="750" y="416" text-anchor="middle" class="paradigm-foot paradigm-foot--ember" direction="rtl">המערכת מבינה: למי · באיזו רמה · איך</text>
+              </g>
+            </svg>
+          </div>
+
+          <p class="paradigm-frame__caption">
+            <strong>אותה שאלה. שני ניסוחים. שתי תשובות שונות לחלוטין.</strong> כי
+            עכשיו ה־Prompt יותר ברור — והמערכת מבינה <em>מי הקהל, מה רמת הידע,
+            איזה סגנון אנחנו רוצים, ואיך להסביר</em>. כלומר: <strong>Prompt טוב
+            = תוצאה טובה יותר.</strong>
+          </p>
+        </article>
+      </section>
+
+      <!-- ▓▓▓ ACT 4 · What is Context? ▓▓▓ -->
+      <section id="what-is-context" class="scene scene--concept" data-scene-mood="ember" data-scene-act="4">
+        <div class="scene-bg-glow" aria-hidden="true"></div>
+
+        <header class="scene-header">
+          <span class="meta-chip">🌍 Concept 02 · Context</span>
+          <h2 class="scene-title">
+            מה זה <em>Context?</em>
+          </h2>
+          <p class="scene-lede">
+            עכשיו שהבנו מה זה Prompt, מגיע מושג שני — שלם ומשלים. <strong>אם
+            Prompt הוא מה שאתה אומר, Context הוא הסיטואציה שבתוכה אתה אומר את
+            זה.</strong>
+          </p>
+        </header>
+
+        <article class="surface surface--concept surface--neural">
+          <h3 class="concept-title">
+            <span class="meta-chip meta-chip--ember">KEY IDEA</span>
+            ההגדרה
+          </h3>
+
+          <div class="stratum" data-stratum="definition">
+            <span class="stratum__label">ההגדרה המדויקת</span>
+            <p>
+              <strong>Context הוא מידע נוסף שעוזר ל־Claude להבין את הסיטואציה.</strong>
+            </p>
+          </div>
+
+          <div class="stratum" data-stratum="intuition">
+            <span class="stratum__label">דוגמה אנושית פשוטה</span>
+            <p>
+              תחשוב על זה ככה — אם מישהו פתאום אומר לך <strong>"תעזור לי"</strong>,
+              אין לך מספיק מידע. אבל אם הוא אומר: <em>"אני מתחיל ללמוד תכנות ואני
+              לא מבין לולאות"</em> — פתאום <strong>יש הקשר.</strong> וזה בדיוק
+              Context.
+            </p>
+          </div>
+
+          <div class="stratum" data-stratum="runtime">
+            <span class="stratum__label">🧠 איך Context עוזר ל־Claude</span>
+            <p>
+              Context מאפשר למערכת להבין: <strong>מי המשתמש · מה המטרה · מה הרקע
+              · מה כבר נאמר בשיחה · ואיך להתאים את התשובה.</strong> חמישה
+              היבטים שלא היו לה בלי המידע הזה.
+            </p>
+          </div>
+        </article>
+
+        <article class="surface surface--hologram tone-grid" aria-label="חמשת ההיבטים ש־Context חושף ל־Claude">
+          <header class="verb-matrix__header">
+            <span class="meta-chip meta-chip--ember">🎯 Five Aspects · חמישה היבטים</span>
+            <h3 class="verb-matrix__title">מה Context חושף ל־Claude</h3>
+          </header>
+          <ol class="tone-grid__items">
+            <li class="tone-card">
+              <span class="tone-card__icon" aria-hidden="true"><svg class="icon"><use href="#icon-target"/></svg></span>
+              <h4 class="tone-card__title">מי המשתמש</h4>
+              <p class="tone-card__effect">מתחיל? מומחה? בן 17 או בן 50? מתכנת או רופא? — כל זה משנה את התשובה.</p>
+            </li>
+            <li class="tone-card">
+              <span class="tone-card__icon" aria-hidden="true"><svg class="icon"><use href="#icon-precision"/></svg></span>
+              <h4 class="tone-card__title">מה המטרה</h4>
+              <p class="tone-card__effect">להבין מושג? לבנות מוצר? להתכונן למבחן? — לכל מטרה תשובה אחרת.</p>
+            </li>
+            <li class="tone-card">
+              <span class="tone-card__icon" aria-hidden="true"><svg class="icon"><use href="#icon-layers"/></svg></span>
+              <h4 class="tone-card__title">מה הרקע</h4>
+              <p class="tone-card__effect">מה כבר ידוע לך? מה אתה כבר יודע? — כדי לא לחזור על מה שמיותר.</p>
+            </li>
+            <li class="tone-card">
+              <span class="tone-card__icon" aria-hidden="true"><svg class="icon"><use href="#icon-thread"/></svg></span>
+              <h4 class="tone-card__title">מה כבר נאמר בשיחה</h4>
+              <p class="tone-card__effect">המודל זוכר את ההיסטוריה — לא מתחיל כל פעם מאפס.</p>
+            </li>
+            <li class="tone-card">
+              <span class="tone-card__icon" aria-hidden="true"><svg class="icon"><use href="#icon-cycle"/></svg></span>
+              <h4 class="tone-card__title">איך להתאים את התשובה</h4>
+              <p class="tone-card__effect">סגנון, אורך, רמת מורכבות — לפי הסיטואציה הספציפית שלך.</p>
+            </li>
+          </ol>
+        </article>
+      </section>
+
+      <!-- ▓▓▓ ACT 5 · Concrete Example — Workout Plan ▓▓▓ -->
+      <section
+        id="workout-example"
+        class="scene scene--concept scene--feature"
+        data-scene-mood="violet"
+        data-scene-act="5"
+        style="--feature-eyebrow:'דוגמה · CONCRETE EXAMPLE';"
+      >
+        <div class="scene-bg-glow" aria-hidden="true"></div>
+
+        <header class="scene-header">
+          <span class="meta-chip">📌 דוגמה · תכנית אימונים</span>
+          <h2 class="scene-title">
+            דוגמה אחת — שמראה <em>הכול.</em>
+          </h2>
+          <p class="scene-lede">
+            הקונספט של Context יכול להישמע מופשט. אז בואו ניקח דוגמה אחת
+            ונראה איך אותה בקשה — <strong>בלי וריבוי של Context</strong> —
+            מייצרת שתי תוצאות שונות לחלוטין.
+          </p>
+        </header>
+
+        <article class="surface surface--portal paradigm-frame">
+          <span class="meta-chip meta-chip--ember">🏋️ Without vs With Context</span>
+
+          <div
+            class="paradigm-diagram"
+            role="img"
+            aria-label="דיאגרמת ערימת Context: למעלה Prompt בסיסי 'תבנה לי תוכנית אימונים' שגורם ל־Claude לא לדעת ארבעה דברים. למטה אותו Prompt עם ארבע שכבות Context (גיל 17, מתחיל, רוצה להתחזק, מתאמן בבית) — שמייצרות תשובה מדויקת."
+          >
+            <svg class="paradigm-diagram__svg" viewBox="0 0 1000 540" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <linearGradient id="ctx-bare-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%"   stop-color="rgba(168,164,176,0.14)" />
+                  <stop offset="100%" stop-color="rgba(168,164,176,0.02)" />
+                </linearGradient>
+                <linearGradient id="ctx-rich-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%"   stop-color="rgba(255,166,107,0.22)" />
+                  <stop offset="100%" stop-color="rgba(255,122,61,0.04)" />
+                </linearGradient>
+                <marker id="ctx-arrow-mute" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+                  <path d="M0,0 L10,5 L0,10 Z" fill="rgba(168,164,176,0.7)" />
+                </marker>
+                <marker id="ctx-arrow-ember" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+                  <path d="M0,0 L10,5 L0,10 Z" fill="rgba(255,200,140,0.95)" />
+                </marker>
+              </defs>
+
+              <!-- ── TOP — bare prompt ── -->
+              <g>
+                <rect x="40" y="36" width="920" height="200" rx="16"
+                      fill="url(#ctx-bare-grad)"
+                      stroke="rgba(168,164,176,0.45)" stroke-width="1.4" />
+                <text x="500" y="64" text-anchor="middle" class="paradigm-eyebrow paradigm-eyebrow--muted">WITHOUT CONTEXT · בלי הקשר</text>
+
+                <!-- Prompt bubble -->
+                <rect x="80" y="86" width="280" height="50" rx="14" fill="none" stroke="rgba(168,164,176,0.7)" stroke-width="1.4" stroke-dasharray="3 3" />
+                <text x="220" y="116" text-anchor="middle" class="branch-prompt-text branch-prompt-text--muted" direction="rtl">"תבנה לי תוכנית אימונים"</text>
+
+                <!-- Arrow → Claude doesn't know -->
+                <line x1="364" y1="111" x2="430" y2="148" stroke="rgba(168,164,176,0.6)" stroke-width="1.4" marker-end="url(#ctx-arrow-mute)" />
+                <line x1="364" y1="111" x2="430" y2="180" stroke="rgba(168,164,176,0.6)" stroke-width="1.4" marker-end="url(#ctx-arrow-mute)" />
+                <line x1="364" y1="111" x2="430" y2="212" stroke="rgba(168,164,176,0.6)" stroke-width="1.4" marker-end="url(#ctx-arrow-mute)" />
+                <line x1="364" y1="111" x2="430" y2="84" stroke="rgba(168,164,176,0.6)" stroke-width="1.4" marker-end="url(#ctx-arrow-mute)" />
+
+                <!-- 4 question chips: things Claude doesn't know -->
+                <g>
+                  <rect x="438" y="76" width="200" height="22" rx="11" fill="rgba(168,164,176,0.06)" stroke="rgba(168,164,176,0.55)" stroke-width="1" stroke-dasharray="3 2" />
+                  <text x="538" y="91" text-anchor="middle" class="paradigm-foot paradigm-foot--muted" direction="rtl">? בן כמה אתה</text>
+                </g>
+                <g>
+                  <rect x="438" y="140" width="200" height="22" rx="11" fill="rgba(168,164,176,0.06)" stroke="rgba(168,164,176,0.55)" stroke-width="1" stroke-dasharray="3 2" />
+                  <text x="538" y="155" text-anchor="middle" class="paradigm-foot paradigm-foot--muted" direction="rtl">? מה הרמה שלך</text>
+                </g>
+                <g>
+                  <rect x="438" y="172" width="200" height="22" rx="11" fill="rgba(168,164,176,0.06)" stroke="rgba(168,164,176,0.55)" stroke-width="1" stroke-dasharray="3 2" />
+                  <text x="538" y="187" text-anchor="middle" class="paradigm-foot paradigm-foot--muted" direction="rtl">? מה המטרה שלך</text>
+                </g>
+                <g>
+                  <rect x="438" y="204" width="200" height="22" rx="11" fill="rgba(168,164,176,0.06)" stroke="rgba(168,164,176,0.55)" stroke-width="1" stroke-dasharray="3 2" />
+                  <text x="538" y="219" text-anchor="middle" class="paradigm-foot paradigm-foot--muted" direction="rtl">? אם יש מגבלות רפואיות</text>
+                </g>
+
+                <!-- Result -->
+                <line x1="660" y1="148" x2="720" y2="148" stroke="rgba(168,164,176,0.6)" stroke-width="1.4" marker-end="url(#ctx-arrow-mute)" />
+                <rect x="724" y="116" width="216" height="64" rx="10" fill="rgba(168,164,176,0.06)" stroke="rgba(168,164,176,0.5)" stroke-width="1.3" />
+                <text x="832" y="140" text-anchor="middle" class="paradigm-caption paradigm-caption--muted" direction="rtl">תוכנית כללית</text>
+                <text x="832" y="164" text-anchor="middle" class="paradigm-foot paradigm-foot--muted" direction="rtl">אולי מתאימה · אולי לא</text>
+              </g>
+
+              <!-- Divider -->
+              <line x1="80" y1="266" x2="920" y2="266" stroke="rgba(255,200,140,0.4)" stroke-width="1" stroke-dasharray="6 4" />
+
+              <!-- ── BOTTOM — with context ── -->
+              <g>
+                <rect x="40" y="296" width="920" height="220" rx="16"
+                      fill="url(#ctx-rich-grad)"
+                      stroke="rgba(255,200,140,0.95)" stroke-width="1.8" />
+                <text x="500" y="324" text-anchor="middle" class="paradigm-eyebrow paradigm-eyebrow--ember">WITH CONTEXT · עם הקשר</text>
+
+                <!-- Prompt bubble (same prompt) -->
+                <rect x="80" y="346" width="280" height="50" rx="14" fill="rgba(255,166,107,0.10)" stroke="rgba(255,200,140,0.95)" stroke-width="1.6" />
+                <text x="220" y="376" text-anchor="middle" class="branch-prompt-text branch-prompt-text--ember" direction="rtl">"תבנה לי תוכנית אימונים"</text>
+
+                <!-- 4 context layers stacking -->
+                <line x1="364" y1="371" x2="430" y2="344" stroke="rgba(255,200,140,0.95)" stroke-width="1.6" marker-end="url(#ctx-arrow-ember)" />
+                <line x1="364" y1="371" x2="430" y2="384" stroke="rgba(255,200,140,0.95)" stroke-width="1.6" marker-end="url(#ctx-arrow-ember)" />
+                <line x1="364" y1="371" x2="430" y2="424" stroke="rgba(255,200,140,0.95)" stroke-width="1.6" marker-end="url(#ctx-arrow-ember)" />
+                <line x1="364" y1="371" x2="430" y2="464" stroke="rgba(255,200,140,0.95)" stroke-width="1.6" marker-end="url(#ctx-arrow-ember)" />
+
+                <g>
+                  <rect x="438" y="336" width="200" height="22" rx="11" fill="rgba(255,166,107,0.18)" stroke="rgba(255,200,140,0.95)" stroke-width="1" />
+                  <text x="538" y="351" text-anchor="middle" class="paradigm-foot paradigm-foot--ember" direction="rtl">בן 17</text>
+                </g>
+                <g>
+                  <rect x="438" y="376" width="200" height="22" rx="11" fill="rgba(255,166,107,0.18)" stroke="rgba(255,200,140,0.95)" stroke-width="1" />
+                  <text x="538" y="391" text-anchor="middle" class="paradigm-foot paradigm-foot--ember" direction="rtl">מתחיל</text>
+                </g>
+                <g>
+                  <rect x="438" y="416" width="200" height="22" rx="11" fill="rgba(255,166,107,0.18)" stroke="rgba(255,200,140,0.95)" stroke-width="1" />
+                  <text x="538" y="431" text-anchor="middle" class="paradigm-foot paradigm-foot--ember" direction="rtl">רוצה להתחזק</text>
+                </g>
+                <g>
+                  <rect x="438" y="456" width="200" height="22" rx="11" fill="rgba(255,166,107,0.18)" stroke="rgba(255,200,140,0.95)" stroke-width="1" />
+                  <text x="538" y="471" text-anchor="middle" class="paradigm-foot paradigm-foot--ember" direction="rtl">מתאמן רק בבית</text>
+                </g>
+
+                <!-- Result — tailored -->
+                <line x1="660" y1="400" x2="720" y2="400" stroke="rgba(255,200,140,0.95)" stroke-width="1.6" marker-end="url(#ctx-arrow-ember)" />
+                <rect x="724" y="356" width="216" height="92" rx="10" fill="rgba(255,166,107,0.10)" stroke="rgba(255,200,140,0.85)" stroke-width="1.4" />
+                <text x="832" y="380" text-anchor="middle" class="paradigm-caption paradigm-caption--ember" direction="rtl">תוכנית מדויקת</text>
+                <line x1="744" y1="396" x2="920" y2="396" stroke="rgba(255,200,140,0.55)" stroke-width="1" />
+                <line x1="744" y1="408" x2="912" y2="408" stroke="rgba(255,200,140,0.45)" stroke-width="1" />
+                <line x1="744" y1="420" x2="900" y2="420" stroke="rgba(255,200,140,0.4)" stroke-width="1" />
+                <text x="832" y="440" text-anchor="middle" class="paradigm-foot paradigm-foot--ember" direction="rtl">בדיוק עבורך</text>
+              </g>
+            </svg>
+          </div>
+
+          <p class="paradigm-frame__caption">
+            <strong>אותו Prompt בדיוק. שני עולמות שונים.</strong> ארבעה פיסות
+            מידע נוסף — וכל התוכנית משתנה. <em>זה כוחו של Context.</em>
+          </p>
+        </article>
+      </section>
+
+      <!-- ▓▓▓ ACT 6 · Context Inside Conversation ▓▓▓ -->
+      <section id="context-conversation" class="scene scene--concept" data-scene-mood="ember" data-scene-act="6">
+        <div class="scene-bg-glow" aria-hidden="true"></div>
+
+        <header class="scene-header">
+          <span class="meta-chip">🔄 Concept 03 · Context בשיחה</span>
+          <h2 class="scene-title">
+            Context קיים גם <em>בתוך השיחה.</em>
+          </h2>
+          <p class="scene-lede">
+            עד עכשיו דיברנו על Context שאתה <strong>מספק במכוון</strong>. אבל יש
+            סוג שני של Context — שמצטבר <em>מעצמו</em>, פשוט כי אתה ממשיך לדבר
+            עם Claude.
+          </p>
+        </header>
+
+        <article class="surface surface--concept surface--neural">
+          <h3 class="concept-title">
+            <span class="meta-chip meta-chip--ember">KEY IDEA</span>
+            הזיכרון של השיחה
+          </h3>
+
+          <div class="stratum" data-stratum="definition">
+            <span class="stratum__label">העובדה</span>
+            <p>
+              <strong>Claude לא מסתכל רק על ההודעה האחרונה.</strong> הוא מנסה
+              להבין את <em>כל רצף השיחה.</em>
+            </p>
+          </div>
+
+          <div class="stratum" data-stratum="intuition">
+            <span class="stratum__label">🎬 דוגמה — שיחה ארוכה על Python</span>
+            <p>
+              נניח שבמשך 10 הודעות דיברתם על Python — שאלת על משתנים, על לולאות,
+              על פונקציות. ואז כתבת: <strong>"תסביר את זה שוב"</strong>. Claude
+              <em>מבין למה אתה מתכוון</em> — כי השיחה כולה היא Context.
+            </p>
+          </div>
+
+          <div class="stratum" data-stratum="runtime">
+            <span class="stratum__label">המשמעות</span>
+            <p>
+              ככל שאתה ממשיך לדבר, <strong>נבנה שכבה של Context</strong> שעוזרת
+              למודל להבין אותך טוב יותר. <em>זה הופך כל שיחה ל"אישית" לאורך
+              זמן.</em>
+            </p>
+          </div>
+        </article>
+      </section>
+
+      <!-- ▓▓▓ ACT 7 · Instruction Following ▓▓▓ -->
+      <section
+        id="instruction-following"
+        class="scene scene--concept scene--feature"
+        data-scene-mood="ember"
+        data-scene-act="7"
+        style="--feature-eyebrow:'מושג ליבה · CORE CONCEPT';"
+      >
+        <div class="scene-bg-glow" aria-hidden="true"></div>
+
+        <header class="scene-header">
+          <span class="meta-chip">🤖 Concept 04 · Instruction Following</span>
+          <h2 class="scene-title">
+            איך Claude עוקב אחרי <em>הוראות?</em>
+          </h2>
+          <p class="scene-lede">
+            אחד הדברים הכי מיוחדים במערכות כמו Claude הוא שהן מנסות
+            <strong>לציית להנחיות המשתמש.</strong> Claude לא רק "מייצר טקסט" —
+            הוא מנסה להבין <em>בדיוק מה ביקשת.</em>
+          </p>
+        </header>
+
+        <article class="surface surface--hologram tone-grid" aria-label="חמשת הדברים ש־Claude מנסה להבין מתוך כל Prompt">
+          <header class="verb-matrix__header">
+            <span class="meta-chip meta-chip--ember">⚡ Five Things · חמישה דברים</span>
+            <h3 class="verb-matrix__title">מה Claude מנסה להבין מתוך ההוראה שלך</h3>
+          </header>
+          <ol class="tone-grid__items">
+            <li class="tone-card">
+              <span class="tone-card__icon" aria-hidden="true"><svg class="icon"><use href="#icon-target"/></svg></span>
+              <h4 class="tone-card__title">מה ביקשת</h4>
+              <p class="tone-card__effect">המשימה עצמה — מה הפעולה שצריך לבצע, מה המטרה הסופית.</p>
+            </li>
+            <li class="tone-card">
+              <span class="tone-card__icon" aria-hidden="true"><svg class="icon"><use href="#icon-mic"/></svg></span>
+              <h4 class="tone-card__title">איזה סגנון רצית</h4>
+              <p class="tone-card__effect">פורמלי? קליל? טכני? פיוטי? — כל סגנון משנה את התוצאה.</p>
+            </li>
+            <li class="tone-card">
+              <span class="tone-card__icon" aria-hidden="true"><svg class="icon"><use href="#icon-window"/></svg></span>
+              <h4 class="tone-card__title">איזה פורמט רצית</h4>
+              <p class="tone-card__effect">רשימה? פסקה? טבלה? קוד? — מבנה התשובה הוא חלק מהבקשה.</p>
+            </li>
+            <li class="tone-card">
+              <span class="tone-card__icon" aria-hidden="true"><svg class="icon"><use href="#icon-shield"/></svg></span>
+              <h4 class="tone-card__title">אילו מגבלות נתת</h4>
+              <p class="tone-card__effect">אורך? מה לא לכתוב? איזה מילים להימנע? — גבולות שצריך לכבד.</p>
+            </li>
+            <li class="tone-card">
+              <span class="tone-card__icon" aria-hidden="true"><svg class="icon"><use href="#icon-precision"/></svg></span>
+              <h4 class="tone-card__title">מה המטרה שלך</h4>
+              <p class="tone-card__effect">מעבר למשימה — מה אתה מנסה להשיג? — כדי להתאים את העומק לצורך.</p>
+            </li>
+          </ol>
+        </article>
+
+        <article class="surface surface--portal paradigm-frame">
+          <span class="meta-chip meta-chip--ember">🎯 Three Instructions · Three Outputs</span>
+
+          <div
+            class="paradigm-diagram"
+            role="img"
+            aria-label="דיאגרמה של שלוש הוראות שונות שמייצרות שלוש תגובות שונות לחלוטין: 'תענה בקצרה' → תשובה קצרה. 'תסביר לעומק' → תשובה ארוכה. 'תכתוב כמו מורה למתחילים' → תשובה פשוטה ופדגוגית."
+          >
+            <svg class="paradigm-diagram__svg" viewBox="0 0 1000 380" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <linearGradient id="instr-grad-13" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%"   stop-color="rgba(255,166,107,0.14)" />
+                  <stop offset="100%" stop-color="rgba(255,122,61,0.04)" />
+                </linearGradient>
+                <marker id="instr-arrow-13" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+                  <path d="M0,0 L10,5 L0,10 Z" fill="rgba(255,200,140,0.95)" />
+                </marker>
+              </defs>
+
+              <!-- 3 stacked rows: Instruction → Claude (small) → Output style -->
+              <g>
+                <!-- Row 1: short -->
+                <rect x="40" y="40" width="280" height="74" rx="14" fill="url(#instr-grad-13)" stroke="rgba(255,200,140,0.85)" stroke-width="1.4" />
+                <text x="180" y="68" text-anchor="middle" class="paradigm-caption paradigm-caption--ember" direction="rtl">הוראה</text>
+                <text x="180" y="94" text-anchor="middle" class="branch-prompt-text branch-prompt-text--ember" direction="rtl">"תענה בקצרה"</text>
+                <line x1="324" y1="77" x2="380" y2="77" stroke="rgba(255,200,140,0.95)" stroke-width="1.6" marker-end="url(#instr-arrow-13)" />
+                <circle cx="402" cy="77" r="18" fill="rgba(255,122,61,0.16)" stroke="rgba(255,200,140,0.95)" stroke-width="1.6" />
+                <use href="#icon-sparkle" x="390" y="65" width="24" height="24" fill="rgba(255,232,204,0.95)" />
+                <line x1="424" y1="77" x2="480" y2="77" stroke="rgba(255,200,140,0.95)" stroke-width="1.6" marker-end="url(#instr-arrow-13)" />
+                <rect x="484" y="50" width="476" height="54" rx="10" fill="rgba(255,166,107,0.06)" stroke="rgba(255,200,140,0.7)" stroke-width="1.3" />
+                <text x="722" y="74" text-anchor="middle" class="paradigm-caption paradigm-caption--ember" direction="rtl">תשובה קצרה</text>
+                <line x1="510" y1="92" x2="600" y2="92" stroke="rgba(255,200,140,0.6)" stroke-width="1" />
+              </g>
+
+              <g>
+                <!-- Row 2: deep -->
+                <rect x="40" y="148" width="280" height="74" rx="14" fill="url(#instr-grad-13)" stroke="rgba(255,200,140,0.85)" stroke-width="1.4" />
+                <text x="180" y="176" text-anchor="middle" class="paradigm-caption paradigm-caption--ember" direction="rtl">הוראה</text>
+                <text x="180" y="202" text-anchor="middle" class="branch-prompt-text branch-prompt-text--ember" direction="rtl">"תסביר לעומק"</text>
+                <line x1="324" y1="185" x2="380" y2="185" stroke="rgba(255,200,140,0.95)" stroke-width="1.6" marker-end="url(#instr-arrow-13)" />
+                <circle cx="402" cy="185" r="18" fill="rgba(255,122,61,0.16)" stroke="rgba(255,200,140,0.95)" stroke-width="1.6" />
+                <use href="#icon-sparkle" x="390" y="173" width="24" height="24" fill="rgba(255,232,204,0.95)" />
+                <line x1="424" y1="185" x2="480" y2="185" stroke="rgba(255,200,140,0.95)" stroke-width="1.6" marker-end="url(#instr-arrow-13)" />
+                <rect x="484" y="148" width="476" height="74" rx="10" fill="rgba(255,166,107,0.06)" stroke="rgba(255,200,140,0.7)" stroke-width="1.3" />
+                <text x="722" y="172" text-anchor="middle" class="paradigm-caption paradigm-caption--ember" direction="rtl">תשובה ארוכה ומפורטת</text>
+                <line x1="510" y1="190" x2="930" y2="190" stroke="rgba(255,200,140,0.6)" stroke-width="1" />
+                <line x1="510" y1="204" x2="922" y2="204" stroke="rgba(255,200,140,0.5)" stroke-width="1" />
+              </g>
+
+              <g>
+                <!-- Row 3: teacher -->
+                <rect x="40" y="256" width="280" height="74" rx="14" fill="url(#instr-grad-13)" stroke="rgba(255,200,140,0.85)" stroke-width="1.4" />
+                <text x="180" y="284" text-anchor="middle" class="paradigm-caption paradigm-caption--ember" direction="rtl">הוראה</text>
+                <text x="180" y="310" text-anchor="middle" class="branch-prompt-text branch-prompt-text--ember" direction="rtl">"תכתוב כמו מורה למתחילים"</text>
+                <line x1="324" y1="293" x2="380" y2="293" stroke="rgba(255,200,140,0.95)" stroke-width="1.6" marker-end="url(#instr-arrow-13)" />
+                <circle cx="402" cy="293" r="18" fill="rgba(255,122,61,0.16)" stroke="rgba(255,200,140,0.95)" stroke-width="1.6" />
+                <use href="#icon-sparkle" x="390" y="281" width="24" height="24" fill="rgba(255,232,204,0.95)" />
+                <line x1="424" y1="293" x2="480" y2="293" stroke="rgba(255,200,140,0.95)" stroke-width="1.6" marker-end="url(#instr-arrow-13)" />
+                <rect x="484" y="262" width="476" height="62" rx="10" fill="rgba(255,166,107,0.06)" stroke="rgba(255,200,140,0.7)" stroke-width="1.3" />
+                <text x="722" y="286" text-anchor="middle" class="paradigm-caption paradigm-caption--ember" direction="rtl">תשובה פשוטה · פדגוגית · עם דוגמאות</text>
+                <line x1="510" y1="302" x2="800" y2="302" stroke="rgba(255,200,140,0.5)" stroke-width="1" />
+              </g>
+
+              <text x="500" y="362" text-anchor="middle" class="paradigm-foot paradigm-foot--ember" direction="rtl">אותו נושא · שלוש הוראות · שלוש תשובות שונות לחלוטין</text>
+            </svg>
+          </div>
+
+          <p class="paradigm-frame__caption">
+            <strong>Claude כל הזמן מנסה לעקוב אחרי ההוראות שבתוך ה־Prompt.</strong>
+            אם תכתוב <em>"תענה בקצרה"</em> — הוא ינסה לקצר. אם תכתוב <em>"תסביר
+            לעומק"</em> — הוא ינסה להרחיב. אם תכתוב <em>"תכתוב כמו מורה
+            למתחילים"</em> — הוא ינסה לדבר בצורה פשוטה יותר.
+          </p>
+        </article>
+      </section>
+
+      <!-- ▓▓▓ ACT 8 · Caveat — Not Always Perfect ▓▓▓ -->
+      <section id="not-always-perfect" class="scene scene--concept" data-scene-mood="teal" data-scene-act="8">
+        <div class="scene-bg-glow" aria-hidden="true"></div>
+
+        <header class="scene-header">
+          <span class="meta-chip">⚠️ IMPORTANT UNDERSTANDING · הבחנה חשובה</span>
+          <h2 class="scene-title">
+            אבל חשוב להבין משהו <em>חשוב.</em>
+          </h2>
+          <p class="scene-lede">
+            עד כה הצגנו את Claude במיטבו — מבין הקשר, עוקב אחר הוראות, מתאים
+            את הסגנון. <strong>אבל הוא לא תמיד מצליח בצורה מושלמת.</strong>
+          </p>
+        </header>
+
+        <article class="surface surface--portal mirror-statement">
+          <span class="mirror-statement__icon" aria-hidden="true">
+            <svg class="icon icon--xl" style="color:rgba(255,180,150,0.95);"><use href="#icon-warning"/></svg>
+          </span>
+          <h3 class="mirror-statement__title">לפעמים התוצאה פחות מדויקת — בגלל</h3>
+          <ul class="mirror-statement__list">
+            <li><strong>הוראה לא ברורה</strong></li>
+            <li><strong>כמה הוראות שמתנגשות</strong></li>
+            <li><strong>Prompt קצר מדי</strong></li>
+            <li><strong>אין מספיק Context</strong></li>
+          </ul>
+          <p class="mirror-statement__final">
+            <strong>במצבים כאלה התוצאה יכולה להיות פחות מדויקת.</strong> זה לא
+            פוגם בכלי — זה <em>פשוט מסביר איך הוא עובד.</em>
+          </p>
+        </article>
+
+        <article class="surface surface--portal gold-rule">
+          <span class="meta-chip meta-chip--warn">📌 REMEMBER</span>
+          <p>
+            <strong>איכות התוצאה תלויה בנו.</strong> ככל שה־Prompt וה־Context
+            ברורים יותר — כך פחות "תאונות הבנה" יקרו לאורך הדרך.
+          </p>
+        </article>
+      </section>
+
+      <!-- ▓▓▓ ACT 9 · Quality Multiplier — VISUAL MOMENT ▓▓▓ -->
+      <section id="quality-multiplier" class="scene scene--concept" data-scene-mood="ember" data-scene-act="9">
+        <div class="scene-bg-glow" aria-hidden="true"></div>
+
+        <header class="scene-header">
+          <span class="meta-chip">🎬 VISUAL MOMENT · עיקרון הליבה</span>
+          <h2 class="scene-title">
+            למה איכות ה־Prompt כל כך <em>חשובה?</em>
+          </h2>
+          <p class="scene-lede">
+            כי <strong>איכות השאלה משפיעה ישירות על איכות התשובה.</strong> זה
+            אחד העקרונות הכי חשובים בעולם ה־AI — ויש לו ייצוג חזותי ברור.
+          </p>
+        </header>
+
+        <article class="surface surface--portal paradigm-frame">
+          <span class="meta-chip meta-chip--ember">📊 Quality Multiplier · מכפיל האיכות</span>
+
+          <div
+            class="paradigm-diagram"
+            role="img"
+            aria-label="דיאגרמת מכפיל איכות: גרף שמראה שככל שה־Prompt עולה ברמה (חלש → בסיסי → טוב → מצוין), כך התשובה עולה גם — קשר ישיר בין שניהם."
+          >
+            <svg class="paradigm-diagram__svg" viewBox="0 0 1000 480" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <linearGradient id="qm-low-grad" x1="0%" y1="100%" x2="0%" y2="0%">
+                  <stop offset="0%" stop-color="rgba(168,164,176,0.45)" />
+                  <stop offset="100%" stop-color="rgba(168,164,176,0.10)" />
+                </linearGradient>
+                <linearGradient id="qm-mid-grad" x1="0%" y1="100%" x2="0%" y2="0%">
+                  <stop offset="0%" stop-color="rgba(255,166,107,0.32)" />
+                  <stop offset="100%" stop-color="rgba(255,166,107,0.10)" />
+                </linearGradient>
+                <linearGradient id="qm-high-grad" x1="0%" y1="100%" x2="0%" y2="0%">
+                  <stop offset="0%" stop-color="rgba(255,166,107,0.55)" />
+                  <stop offset="100%" stop-color="rgba(255,200,140,0.18)" />
+                </linearGradient>
+                <linearGradient id="qm-max-grad" x1="0%" y1="100%" x2="0%" y2="0%">
+                  <stop offset="0%" stop-color="rgba(255,200,140,0.85)" />
+                  <stop offset="100%" stop-color="rgba(255,232,204,0.30)" />
+                </linearGradient>
+              </defs>
+
+              <!-- Title labels -->
+              <text x="500" y="40" text-anchor="middle" class="paradigm-eyebrow paradigm-eyebrow--ember">PROMPT QUALITY → ANSWER QUALITY · יחס ישר</text>
+
+              <!-- Y axis labels (right side, RTL) -->
+              <text x="956" y="100" text-anchor="end" class="paradigm-foot paradigm-foot--ember" direction="rtl">איכות התשובה</text>
+              <line x1="940" y1="120" x2="940" y2="380" stroke="rgba(255,200,140,0.55)" stroke-width="1" />
+
+              <!-- 4 paired columns: Prompt + Answer -->
+              <!-- Column group 1: weak -->
+              <g>
+                <rect x="80" y="280" width="60" height="100" rx="6" fill="url(#qm-low-grad)" stroke="rgba(168,164,176,0.6)" stroke-width="1.2" />
+                <text x="110" y="270" text-anchor="middle" class="paradigm-foot paradigm-foot--muted" direction="rtl">Prompt</text>
+                <rect x="160" y="296" width="60" height="84" rx="6" fill="url(#qm-low-grad)" stroke="rgba(168,164,176,0.6)" stroke-width="1.2" />
+                <text x="190" y="270" text-anchor="middle" class="paradigm-foot paradigm-foot--muted" direction="rtl">תשובה</text>
+                <text x="150" y="406" text-anchor="middle" class="paradigm-caption paradigm-caption--muted" direction="rtl">חלש</text>
+                <text x="150" y="428" text-anchor="middle" class="paradigm-foot paradigm-foot--muted" direction="rtl">"תסביר לי תכנות"</text>
+              </g>
+
+              <!-- Column group 2: basic -->
+              <g>
+                <rect x="280" y="220" width="60" height="160" rx="6" fill="url(#qm-mid-grad)" stroke="rgba(255,200,140,0.7)" stroke-width="1.3" />
+                <text x="310" y="210" text-anchor="middle" class="paradigm-foot paradigm-foot--ember" direction="rtl">Prompt</text>
+                <rect x="360" y="232" width="60" height="148" rx="6" fill="url(#qm-mid-grad)" stroke="rgba(255,200,140,0.7)" stroke-width="1.3" />
+                <text x="390" y="210" text-anchor="middle" class="paradigm-foot paradigm-foot--ember" direction="rtl">תשובה</text>
+                <text x="350" y="406" text-anchor="middle" class="paradigm-caption paradigm-caption--ember" direction="rtl">בסיסי</text>
+                <text x="350" y="428" text-anchor="middle" class="paradigm-foot paradigm-foot--ember" direction="rtl">"תסביר לי משתנים"</text>
+              </g>
+
+              <!-- Column group 3: good -->
+              <g>
+                <rect x="480" y="170" width="60" height="210" rx="6" fill="url(#qm-high-grad)" stroke="rgba(255,200,140,0.85)" stroke-width="1.5" />
+                <text x="510" y="160" text-anchor="middle" class="paradigm-foot paradigm-foot--ember" direction="rtl">Prompt</text>
+                <rect x="560" y="180" width="60" height="200" rx="6" fill="url(#qm-high-grad)" stroke="rgba(255,200,140,0.85)" stroke-width="1.5" />
+                <text x="590" y="160" text-anchor="middle" class="paradigm-foot paradigm-foot--ember" direction="rtl">תשובה</text>
+                <text x="550" y="406" text-anchor="middle" class="paradigm-caption paradigm-caption--ember" direction="rtl">טוב</text>
+                <text x="550" y="428" text-anchor="middle" class="paradigm-foot paradigm-foot--ember" direction="rtl">"משתנים ב־JS למתחיל"</text>
+              </g>
+
+              <!-- Column group 4: excellent -->
+              <g>
+                <rect x="680" y="116" width="60" height="264" rx="6" fill="url(#qm-max-grad)" stroke="rgba(255,232,204,1)" stroke-width="1.8" />
+                <text x="710" y="106" text-anchor="middle" class="paradigm-foot paradigm-foot--ember" direction="rtl">Prompt</text>
+                <rect x="760" y="124" width="60" height="256" rx="6" fill="url(#qm-max-grad)" stroke="rgba(255,232,204,1)" stroke-width="1.8" />
+                <text x="790" y="106" text-anchor="middle" class="paradigm-foot paradigm-foot--ember" direction="rtl">תשובה</text>
+                <text x="750" y="406" text-anchor="middle" class="paradigm-caption paradigm-caption--ember" direction="rtl">מצוין</text>
+                <text x="750" y="428" text-anchor="middle" class="paradigm-foot paradigm-foot--ember" direction="rtl">"משתנים ב־JS · למתחיל · עם דוגמאות ותרגול"</text>
+              </g>
+
+              <!-- Floor line -->
+              <line x1="60" y1="380" x2="940" y2="380" stroke="rgba(255,200,140,0.7)" stroke-width="1.4" />
+
+              <!-- Diagonal trend line -->
+              <line x1="80" y1="290" x2="820" y2="120" stroke="rgba(255,232,204,0.65)" stroke-width="1.6" stroke-dasharray="4 4" />
+              <text x="500" y="468" text-anchor="middle" class="paradigm-foot paradigm-foot--ember" direction="rtl">קו המגמה: ככל ש־Prompt משתפר — התשובה משתפרת איתו</text>
+            </svg>
+          </div>
+
+          <p class="paradigm-frame__caption">
+            <strong>📌 Prompt חלש:</strong> <em>"תסביר לי תכנות"</em> — בקשה כללית
+            מאוד. <strong>📌 Prompt טוב:</strong> <em>"תסביר לי מה זה משתנים ב־JavaScript
+            למתחיל שלא כתב קוד מעולם, עם דוגמאות פשוטות ותרגול קטן"</em> — עכשיו
+            Claude יודע <strong>מה להסביר · למי להסביר · באיזו רמה · באיזה
+            סגנון · עם איזה דוגמאות.</strong>
+          </p>
+        </article>
+      </section>
+
+      <!-- ▓▓▓ ACT 10 · Prompt Engineering — The Discipline ▓▓▓ -->
+      <section id="prompt-engineering" class="scene scene--concept" data-scene-mood="violet" data-scene-act="10">
+        <div class="scene-bg-glow" aria-hidden="true"></div>
+
+        <header class="scene-header">
+          <span class="meta-chip">🧠 Concept 05 · Prompt Engineering</span>
+          <h2 class="scene-title">
+            ולכן — נולד <em>תחום שלם.</em>
+          </h2>
+          <p class="scene-lede">
+            כשעיקרון אחד הופך כל כך מרכזי, נבנה סביבו <strong>תחום מקצועי מלא.</strong>
+            ככה זה גם פה — היכולת לכתוב הוראות בצורה טובה למערכת AI הפכה
+            למיומנות בעלת שם משלה.
+          </p>
+        </header>
+
+        <article class="surface surface--concept surface--neural">
+          <h3 class="concept-title">
+            <span class="meta-chip meta-chip--ember">KEY IDEA</span>
+            Prompt Engineering
+          </h3>
+
+          <div class="stratum" data-stratum="definition">
+            <span class="stratum__label">ההגדרה</span>
+            <p>
+              <strong>Prompt Engineering הוא היכולת לכתוב הוראות בצורה טובה
+              למערכת AI.</strong>
+            </p>
+          </div>
+
+          <div class="stratum" data-stratum="intuition">
+            <span class="stratum__label">למה זה תחום שלם</span>
+            <p>
+              כי כשאיכות הקלט קובעת את איכות הפלט — <em>מי שיודע לנסח טוב, מקבל
+              תוצאות טובות יותר.</em> ובעולם שבו AI הופך לכלי מקצועי בכל מקום,
+              <strong>זאת מיומנות שמשנה תוצאות.</strong>
+            </p>
+          </div>
+        </article>
+
+        <article class="surface surface--hologram tone-grid" aria-label="חמש התכונות של Prompt טוב">
+          <header class="verb-matrix__header">
+            <span class="meta-chip meta-chip--violet">✨ Five Qualities · חמש תכונות</span>
+            <h3 class="verb-matrix__title">ככל שה־Prompt יותר —</h3>
+          </header>
+          <ol class="tone-grid__items">
+            <li class="tone-card">
+              <span class="tone-card__icon" aria-hidden="true"><svg class="icon"><use href="#icon-check"/></svg></span>
+              <h4 class="tone-card__title">ברור</h4>
+              <p class="tone-card__effect">בלי דו־משמעויות — המערכת לא צריכה לנחש מה רצית.</p>
+            </li>
+            <li class="tone-card">
+              <span class="tone-card__icon" aria-hidden="true"><svg class="icon"><use href="#icon-precision"/></svg></span>
+              <h4 class="tone-card__title">מדויק</h4>
+              <p class="tone-card__effect">מילים מדויקות → פלט מדויק. כל מילה נחשבת.</p>
+            </li>
+            <li class="tone-card">
+              <span class="tone-card__icon" aria-hidden="true"><svg class="icon"><use href="#icon-document"/></svg></span>
+              <h4 class="tone-card__title">מפורט</h4>
+              <p class="tone-card__effect">מספיק פרטים כדי להבין את הסיטואציה במלואה.</p>
+            </li>
+            <li class="tone-card">
+              <span class="tone-card__icon" aria-hidden="true"><svg class="icon"><use href="#icon-list"/></svg></span>
+              <h4 class="tone-card__title">מסודר</h4>
+              <p class="tone-card__effect">מבנה הגיוני — מה קודם, מה אחר כך, מה דרישה ומה דוגמה.</p>
+            </li>
+            <li class="tone-card">
+              <span class="tone-card__icon" aria-hidden="true"><svg class="icon"><use href="#icon-layers"/></svg></span>
+              <h4 class="tone-card__title">עם Context טוב</h4>
+              <p class="tone-card__effect">מי אתה, מה המטרה, מה הרקע — כל מה שעוזר להבין.</p>
+            </li>
+          </ol>
+        </article>
+
+        <article class="surface surface--portal iron-law">
+          <span class="meta-chip meta-chip--ember">📌 The Rule · הכלל</span>
+
+          <div class="iron-law__pair">
+            <div class="iron-law__cell iron-law__cell--bad">
+              <span class="iron-law__verdict">Prompt חלש</span>
+              <span class="iron-law__arrow" aria-hidden="true">→</span>
+              <span class="iron-law__result">תשובה כללית · לא מדויקת</span>
+            </div>
+            <div class="iron-law__cell iron-law__cell--good">
+              <span class="iron-law__verdict">Prompt טוב</span>
+              <span class="iron-law__arrow" aria-hidden="true">→</span>
+              <span class="iron-law__result">תשובה מדויקת · מותאמת אישית</span>
+            </div>
+          </div>
+
+          <p class="iron-law__caption">
+            <strong>📌 REMEMBER:</strong> ככל שה־Prompt יותר ברור, מדויק, מפורט,
+            מסודר ועם Context טוב — <em>כך בדרך כלל התוצאה תהיה טובה יותר.</em>
+          </p>
+        </article>
+      </section>
+
+      <!-- ▓▓▓ ACT 11 · Knowledge Constellation Summary ▓▓▓ -->
+      <section id="summary-holographic" class="scene scene--summary" data-scene-mood="ember" data-scene-act="11">
+        <div class="scene-bg-glow" aria-hidden="true"></div>
+
+        <header class="scene-header scene-header--centered">
+          <span class="meta-chip meta-chip--ember">🎓 Summary · סיכום הפרק</span>
+          <h2 class="scene-title">
+            מה שלמדנו <em>בפרק 1.3.</em>
+          </h2>
+          <p class="scene-lede">
+            ששת הקונספטים שלמדת בפרק הזה — סובבים סביב מרכז אחד: <strong>איך
+            Claude עובד מול המשתמש.</strong>
+          </p>
+        </header>
+
+        <article class="surface surface--portal constellation-frame">
+          <span class="meta-chip meta-chip--ember">🌌 Knowledge Constellation · קונסטלציית הידע</span>
+
+          <div
+            class="constellation"
+            role="img"
+            aria-label="קונסטלציה רדיאלית של 6 קונספטים שלמדת בפרק 1.3, סובבים סביב מרכז Prompt + Context."
+          >
+            <svg class="constellation-svg" viewBox="0 0 1000 800" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <radialGradient id="hub-glow-1-3" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%"   stop-color="rgba(255,200,140,0.55)" />
+                  <stop offset="55%"  stop-color="rgba(255,166,107,0.18)" />
+                  <stop offset="100%" stop-color="rgba(255,166,107,0)" />
+                </radialGradient>
+                <radialGradient id="node-glow-1-3" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%"   stop-color="rgba(255,200,140,0.5)" />
+                  <stop offset="100%" stop-color="rgba(255,166,107,0)" />
+                </radialGradient>
+              </defs>
+
+              <circle cx="500" cy="380" r="120" fill="url(#hub-glow-1-3)" />
+
+              <line class="constellation-line" x1="500" y1="380" x2="500" y2="100" />
+              <line class="constellation-line" x1="500" y1="380" x2="742" y2="240" />
+              <line class="constellation-line" x1="500" y1="380" x2="742" y2="520" />
+              <line class="constellation-line" x1="500" y1="380" x2="500" y2="660" />
+              <line class="constellation-line" x1="500" y1="380" x2="258" y2="520" />
+              <line class="constellation-line" x1="500" y1="380" x2="258" y2="240" />
+
+              <circle class="constellation-hub__ring" cx="500" cy="380" r="92" />
+
+              <g class="constellation-hub">
+                <circle class="constellation-hub__core" cx="500" cy="380" r="72" />
+                <text x="500" y="372" text-anchor="middle" class="constellation-hub__label">PROMPT · CONTEXT</text>
+                <text x="500" y="396" text-anchor="middle" class="constellation-hub__sublabel" direction="rtl">פרק 1.3 — איך הוא עובד</text>
+              </g>
+
+              <!-- Node 01 — top -->
+              <g class="constellation-node">
+                <circle class="constellation-node__halo" cx="500" cy="100" r="44" fill="url(#node-glow-1-3)" />
+                <circle class="constellation-node__circle" cx="500" cy="100" r="28" />
+                <text x="500" y="106" text-anchor="middle" class="constellation-node__num">01</text>
+                <text x="500" y="60" text-anchor="middle" class="constellation-node__label" direction="rtl">Prompt = הקלט</text>
+              </g>
+              <!-- Node 02 — top-right -->
+              <g class="constellation-node">
+                <circle class="constellation-node__halo" cx="742" cy="240" r="42" fill="url(#node-glow-1-3)" />
+                <circle class="constellation-node__circle" cx="742" cy="240" r="28" />
+                <text x="742" y="246" text-anchor="middle" class="constellation-node__num">02</text>
+                <text x="742" y="200" text-anchor="middle" class="constellation-node__label" direction="rtl">מגיב להוראות</text>
+              </g>
+              <!-- Node 03 — bottom-right -->
+              <g class="constellation-node">
+                <circle class="constellation-node__halo" cx="742" cy="520" r="42" fill="url(#node-glow-1-3)" />
+                <circle class="constellation-node__circle" cx="742" cy="520" r="28" />
+                <text x="742" y="526" text-anchor="middle" class="constellation-node__num">03</text>
+                <text x="742" y="578" text-anchor="middle" class="constellation-node__label" direction="rtl">Context = סיטואציה</text>
+              </g>
+              <!-- Node 04 — bottom -->
+              <g class="constellation-node">
+                <circle class="constellation-node__halo" cx="500" cy="660" r="42" fill="url(#node-glow-1-3)" />
+                <circle class="constellation-node__circle" cx="500" cy="660" r="28" />
+                <text x="500" y="666" text-anchor="middle" class="constellation-node__num">04</text>
+                <text x="500" y="718" text-anchor="middle" class="constellation-node__label" direction="rtl">סגנון · מגבלות · הוראות</text>
+              </g>
+              <!-- Node 05 — bottom-left -->
+              <g class="constellation-node">
+                <circle class="constellation-node__halo" cx="258" cy="520" r="42" fill="url(#node-glow-1-3)" />
+                <circle class="constellation-node__circle" cx="258" cy="520" r="28" />
+                <text x="258" y="526" text-anchor="middle" class="constellation-node__num">05</text>
+                <text x="258" y="578" text-anchor="middle" class="constellation-node__label" direction="rtl">איכות → איכות</text>
+              </g>
+              <!-- Node 06 — top-left -->
+              <g class="constellation-node">
+                <circle class="constellation-node__halo" cx="258" cy="240" r="42" fill="url(#node-glow-1-3)" />
+                <circle class="constellation-node__circle" cx="258" cy="240" r="28" />
+                <text x="258" y="246" text-anchor="middle" class="constellation-node__num">06</text>
+                <text x="258" y="200" text-anchor="middle" class="constellation-node__label" direction="rtl">ברור = מדויק</text>
+              </g>
+            </svg>
+          </div>
+
+          <ol class="constellation-list" aria-label="ששת הקונספטים — תיאור מלא">
+            <li class="constellation-list__item">
+              <span class="constellation-list__num">01</span>
+              <p class="constellation-list__text"><strong>Prompt הוא הקלט שאנחנו נותנים ל־Claude</strong> — כל דבר שאנחנו כותבים, מצורת בקשה ועד הוראה מורכבת. זה מה שהמערכת רואה.</p>
+            </li>
+            <li class="constellation-list__item">
+              <span class="constellation-list__num">02</span>
+              <p class="constellation-list__text"><strong>Claude מגיב לפי ההוראות שאנחנו כותבים</strong> — הוא לא יודע מה רצינו "בערך"; הוא רואה רק את ה־Prompt, ולכן ה־Prompt הוא ההוראה למערכת.</p>
+            </li>
+            <li class="constellation-list__item">
+              <span class="constellation-list__num">03</span>
+              <p class="constellation-list__text"><strong>Context הוא מידע נוסף שעוזר למערכת להבין את הסיטואציה</strong> — מי המשתמש, מה המטרה, מה הרקע, ומה כבר נאמר בשיחה.</p>
+            </li>
+            <li class="constellation-list__item">
+              <span class="constellation-list__num">04</span>
+              <p class="constellation-list__text"><strong>Claude מנסה לעקוב אחרי סגנון, מגבלות והוראות המשתמש</strong> — בקצרה, לעומק, כמורה למתחילים — ההוראה משנה את התוצאה.</p>
+            </li>
+            <li class="constellation-list__item">
+              <span class="constellation-list__num">05</span>
+              <p class="constellation-list__text"><strong>איכות ה־Prompt משפיעה ישירות על איכות התשובה</strong> — קשר ישר בין השניים: ככל שהקלט עולה, גם הפלט עולה איתו.</p>
+            </li>
+            <li class="constellation-list__item">
+              <span class="constellation-list__num">06</span>
+              <p class="constellation-list__text"><strong>ככל שהשאלה ברורה יותר — כך התשובה בדרך כלל מדויקת יותר</strong>. וזה התחום של Prompt Engineering: היכולת לכתוב הוראות בצורה טובה למערכת AI.</p>
+            </li>
+          </ol>
+        </article>
+
+        <article class="surface surface--hologram next-chapter-teaser">
+          <span class="meta-chip">What's Next · מה בפרק הבא</span>
+          <p>
+            עכשיו שאתה יודע <strong>איך Claude עובד מול המשתמש</strong> — מה זה
+            Prompt, מה זה Context, ואיך ההוראות שלך מעצבות את התשובה — בפרק
+            הבא נתחיל ללמוד <em>איך לדבר איתו בצורה נכונה.</em> איך לכתוב
+            <strong>Prompts הרבה יותר חכמים ומדויקים</strong> שמוציאים ממנו את
+            המקסימום.
+          </p>
+        </article>
+      </section>
+
+      <!-- ▓▓▓ ACT 12 · OWNERSHIP CHAMBER ▓▓▓ -->
+      <section
+        id="ownership-chamber"
+        class="scene scene--ownership ownership-chamber"
+        data-scene-mood="violet"
+        data-scene-act="12"
+      >
+        <div class="scene-bg-glow" aria-hidden="true"></div>
+
+        <div class="ownership-chamber__atmosphere" aria-hidden="true">
+          <div class="ownership-chamber__seal-ring ownership-chamber__seal-ring--outer"></div>
+          <div class="ownership-chamber__seal-ring ownership-chamber__seal-ring--mid"></div>
+          <div class="ownership-chamber__seal-ring ownership-chamber__seal-ring--inner"></div>
+          <div class="ownership-chamber__spark"></div>
+        </div>
+
+        <div class="completion-seal" role="status" aria-label="השיעור הושלם">
+          <div class="completion-seal__badge" aria-hidden="true">
+            <svg class="icon"><use href="#icon-check"/></svg>
+          </div>
+          <h3 class="completion-seal__title">סיימת את השיעור</h3>
+          <p class="completion-seal__subtitle">13 / 13 קונספטים נטענו · המסע הושלם</p>
+          <div class="completion-seal__divider" aria-hidden="true"></div>
+        </div>
+
+        <header class="scene-header scene-header--centered">
+          <span class="meta-chip">חתימת בעלות</span>
+          <h2 class="scene-title">המחבר של השיעור</h2>
+        </header>
+
+        <div class="signature-glyph" aria-label="חתימה הולוגרפית של היוצר">
+          <span class="signature-glyph__char">י</span>
+          <span class="signature-glyph__char">ו</span>
+          <span class="signature-glyph__char">ב</span>
+          <span class="signature-glyph__char">ל</span>
+          <span class="signature-glyph__space" aria-hidden="true"></span>
+          <span class="signature-glyph__char">ז</span>
+          <span class="signature-glyph__char">כ</span>
+          <span class="signature-glyph__char">א</span>
+          <span class="signature-glyph__char">י</span>
+        </div>
+
+        <p class="ownership-name">יובל זכאי</p>
+
+        <ul class="ownership-contact" aria-label="פרטי קשר של היוצר">
+          <li>
+            <a class="meta-chip meta-chip--ember ownership-contact__chip" href="mailto:yuvalzakay25@gmail.com">
+              yuvalzakay25@gmail.com
+            </a>
+          </li>
+          <li>
+            <a class="meta-chip meta-chip--ember ownership-contact__chip" href="tel:+972533339341">
+              053-3339341
+            </a>
+          </li>
+        </ul>
+
+        <article class="surface surface--hologram copyright-seal">
+          <p class="copyright-seal__year">© 2026</p>
+          <p class="copyright-seal__clause">
+            כל הזכויות שמורות ליובל זכאי. אסור לשכפל, להפיץ או ללמד מחומר זה
+            ללא רישיון בכתב מהיוצר.
+          </p>
+          <p class="copyright-seal__sub">
+            השיעור הוא חלק מהקורס "Claude 101" — Module 1 · Lesson 1.3 · איך Claude עובד.
+          </p>
+        </article>
+      </section>
+    </main>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+       SCROLL-RETURN BEACON
+       ═══════════════════════════════════════════════════════════════════ -->
+    <button class="scroll-return" type="button" data-state="hidden" aria-label="חזרה לראש השיעור" title="חזרה לראש השיעור">
+      <span class="scroll-return__ring" aria-hidden="true"></span>
+      <span class="scroll-return__halo" aria-hidden="true"></span>
+      <svg class="scroll-return__glyph" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 19 V6 M6 12 L12 6 L18 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </button>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+    <script src="./script.js" defer></script>
+  </body>
+</html>

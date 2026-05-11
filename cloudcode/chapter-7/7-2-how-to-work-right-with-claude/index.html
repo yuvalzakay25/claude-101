@@ -1,0 +1,1722 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta
+      name="description"
+      content="פרק 7.2 — איך לעבוד נכון עם Claude · Module 7 · Lesson 7.2 — Fact-Checking, AI כטיוטה ראשונה, וחשיבה ביקורתית מול תשובות AI."
+    />
+
+    <title>פרק 7.2 — איך לעבוד נכון עם Claude · Lesson 7.2 · Claude 101</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./print.css" media="print" />
+  </head>
+
+  <body data-mood="ember" data-hud-revealed="false">
+    <!-- ═══════════════════════════════════════════════════════════════════
+       SVG ICON SPRITE
+       ═══════════════════════════════════════════════════════════════════ -->
+    <svg class="icon-sprite" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden;">
+      <defs>
+        <symbol id="icon-brain" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"
+            d="M9 4a3 3 0 0 0-3 3v0a2.5 2.5 0 0 0-2 4 3 3 0 0 0 0 5 2.5 2.5 0 0 0 2 4 3 3 0 0 0 3 3v-15Z M15 4a3 3 0 0 1 3 3v0a2.5 2.5 0 0 1 2 4 3 3 0 0 1 0 5 2.5 2.5 0 0 1-2 4 3 3 0 0 1-3 3v-15Z M9 12h6 M11 8h2 M11 16h2"/>
+        </symbol>
+        <symbol id="icon-target" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <circle cx="12" cy="12" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <circle cx="12" cy="12" r="2" fill="currentColor"/>
+        </symbol>
+        <symbol id="icon-bolt" viewBox="0 0 24 24">
+          <path fill="currentColor" d="M14 2 L4 14 L10.5 14 L9 22 L20 9.5 L13 9.5 Z"/>
+        </symbol>
+        <symbol id="icon-cycle" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"
+            d="M3 12 A9 9 0 0 1 19 6 M19 3 V6 H16 M21 12 A9 9 0 0 1 5 18 M5 21 V18 H8"/>
+        </symbol>
+        <symbol id="icon-chat" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"
+            d="M4 5 H20 A1 1 0 0 1 21 6 V16 A1 1 0 0 1 20 17 H10 L6 21 V17 H4 A1 1 0 0 1 3 16 V6 A1 1 0 0 1 4 5 Z"/>
+          <line x1="7" y1="9.5" x2="17" y2="9.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          <line x1="7" y1="13" x2="14" y2="13" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        </symbol>
+        <symbol id="icon-document" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"
+            d="M6 3 H14 L18 7 V21 H6 Z M14 3 V7 H18"/>
+          <line x1="9" y1="11" x2="15" y2="11" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          <line x1="9" y1="14" x2="15" y2="14" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          <line x1="9" y1="17" x2="13" y2="17" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        </symbol>
+        <symbol id="icon-search" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <line x1="16" y1="16" x2="21" y2="21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </symbol>
+        <symbol id="icon-shield" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"
+            d="M12 3 L20 6 V12 C20 17 16 20 12 21 C8 20 4 17 4 12 V6 Z"/>
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M9 12 L11 14 L15 10"/>
+        </symbol>
+        <symbol id="icon-check" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+            d="M4 12.5 L9.5 18 L20 6"/>
+        </symbol>
+        <symbol id="icon-x" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            d="M6 6 L18 18 M18 6 L6 18"/>
+        </symbol>
+        <symbol id="icon-alert" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M12 3 L22 20 H2 Z"/>
+          <line x1="12" y1="10" x2="12" y2="14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="12" cy="17" r="1" fill="currentColor"/>
+        </symbol>
+        <symbol id="icon-warning" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <line x1="12" y1="7" x2="12" y2="13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="12" cy="16.5" r="1" fill="currentColor"/>
+        </symbol>
+        <symbol id="icon-medical" viewBox="0 0 24 24">
+          <rect x="4" y="6" width="16" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M9 3 H15 V6 H9 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          <line x1="12" y1="10" x2="12" y2="16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          <line x1="9" y1="13" x2="15" y2="13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </symbol>
+        <symbol id="icon-gavel" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"
+            d="M14 4 L20 10 L17 13 L11 7 Z M11 7 L7 11 M3 17 L7 13 L11 17 L7 21 Z M5 19 L19 19"/>
+        </symbol>
+        <symbol id="icon-coins" viewBox="0 0 24 24">
+          <ellipse cx="12" cy="6" rx="8" ry="3" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M4 6 V12 C4 13.6 7.6 15 12 15 C16.4 15 20 13.6 20 12 V6" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M4 12 V18 C4 19.6 7.6 21 12 21 C16.4 21 20 19.6 20 18 V12" fill="none" stroke="currentColor" stroke-width="1.6"/>
+        </symbol>
+        <symbol id="icon-code" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"
+            d="M8 6 L2 12 L8 18 M16 6 L22 12 L16 18 M14 4 L10 20"/>
+        </symbol>
+        <symbol id="icon-news" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"
+            d="M3 6 H21 V20 H3 Z M3 6 L3 4 H17 V6"/>
+          <line x1="6" y1="10" x2="13" y2="10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          <line x1="6" y1="13" x2="18" y2="13" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          <line x1="6" y1="16" x2="18" y2="16" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          <rect x="14" y="9" width="4" height="3" fill="currentColor" opacity="0.6"/>
+        </symbol>
+        <symbol id="icon-funnel" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"
+            d="M3 4 H21 L14 12 V20 L10 22 V12 Z"/>
+        </symbol>
+        <symbol id="icon-edit" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"
+            d="M4 20 H8 L19 9 L15 5 L4 16 Z M14 6 L18 10"/>
+        </symbol>
+        <symbol id="icon-question" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+            d="M9 9 a3 3 0 1 1 4 2.5 c-0.6 0.4 -1 1 -1 1.7 V14"/>
+          <circle cx="12" cy="17.5" r="1" fill="currentColor"/>
+        </symbol>
+        <symbol id="icon-eye" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"
+            d="M2 12 C5 6 8 4 12 4 C16 4 19 6 22 12 C19 18 16 20 12 20 C8 20 5 18 2 12 Z"/>
+          <circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.6"/>
+        </symbol>
+        <symbol id="icon-list" viewBox="0 0 24 24">
+          <line x1="8" y1="6" x2="21" y2="6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <line x1="8" y1="12" x2="21" y2="12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <line x1="8" y1="18" x2="21" y2="18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <circle cx="4" cy="6" r="1.4" fill="currentColor"/>
+          <circle cx="4" cy="12" r="1.4" fill="currentColor"/>
+          <circle cx="4" cy="18" r="1.4" fill="currentColor"/>
+        </symbol>
+        <symbol id="icon-balance" viewBox="0 0 24 24">
+          <line x1="12" y1="3" x2="12" y2="21" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <line x1="6" y1="20" x2="18" y2="20" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <line x1="4" y1="7" x2="20" y2="7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <path fill="none" stroke="currentColor" stroke-width="1.4" d="M4 7 L1 13 a3 3 0 0 0 6 0 Z"/>
+          <path fill="none" stroke="currentColor" stroke-width="1.4" d="M20 7 L17 13 a3 3 0 0 0 6 0 Z"/>
+        </symbol>
+        <symbol id="icon-grad" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"
+            d="M2 9 L12 4 L22 9 L12 14 Z M6 11 V16 C6 17.5 9 19 12 19 C15 19 18 17.5 18 16 V11"/>
+          <line x1="20" y1="9" x2="20" y2="14" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        </symbol>
+        <symbol id="icon-sparkle" viewBox="0 0 24 24">
+          <path fill="currentColor" d="M12 2 L14 10 L22 12 L14 14 L12 22 L10 14 L2 12 L10 10 Z"/>
+        </symbol>
+        <symbol id="icon-arrow-up" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+            d="M12 20 V4 M5 11 L12 4 L19 11"/>
+        </symbol>
+        <symbol id="icon-rocket" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"
+            d="M12 2 C16 6 17 10 17 14 V18 H7 V14 C7 10 8 6 12 2 Z M9 14 L5 18 L7 20 M15 14 L19 18 L17 20 M10 22 L12 19 L14 22"/>
+          <circle cx="12" cy="10" r="1.6" fill="currentColor"/>
+        </symbol>
+        <symbol id="icon-layers" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"
+            d="M12 3 L21 8 L12 13 L3 8 Z M3 13 L12 18 L21 13 M3 18 L12 23 L21 18"/>
+        </symbol>
+      </defs>
+    </svg>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+       ATMOSPHERE LAYER
+       ═══════════════════════════════════════════════════════════════════ -->
+    <div class="atmosphere-layer" aria-hidden="true">
+      <div class="deep-fog"></div>
+      <div class="ambient-fog"></div>
+      <svg class="neural-grid" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <pattern id="grid-cell" x="0" y="0" width="80" height="80" patternUnits="userSpaceOnUse">
+            <path d="M 80 0 L 0 0 0 80" fill="none" stroke="rgba(245,241,236,0.06)" stroke-width="0.5" />
+          </pattern>
+          <radialGradient id="grid-fade" cx="50%" cy="50%" r="55%">
+            <stop offset="0%" stop-color="rgba(245,241,236,0)" />
+            <stop offset="60%" stop-color="rgba(245,241,236,0.6)" />
+            <stop offset="100%" stop-color="rgba(245,241,236,0.95)" />
+          </radialGradient>
+          <mask id="grid-mask"><rect width="100%" height="100%" fill="url(#grid-fade)" /></mask>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#grid-cell)" mask="url(#grid-mask)" />
+      </svg>
+      <div class="light-beams">
+        <div class="beam beam--ember"></div>
+        <div class="beam beam--violet"></div>
+      </div>
+      <canvas class="particle-field"></canvas>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+       FLOATING GLYPH LAYER · 7.2-specific terminology
+       ═══════════════════════════════════════════════════════════════════ -->
+    <div class="floating-claude-layer" aria-hidden="true">
+      <span class="float-glyph float-glyph--asterisk float-glyph--xl" style="top:8%;right:6%;animation-duration:22s;animation-delay:-3s;">
+        <svg viewBox="0 0 100 100" fill="none">
+          <path d="M50 4 L54 46 L96 50 L54 54 L50 96 L46 54 L4 50 L46 46 Z" fill="currentColor"/>
+          <path d="M50 14 L52 48 L86 50 L52 52 L50 86 L48 52 L14 50 L48 48 Z" fill="currentColor" opacity="0.55" transform="rotate(45 50 50)"/>
+        </svg>
+      </span>
+      <span class="float-glyph float-glyph--asterisk float-glyph--md" style="top:18%;left:7%;animation-duration:28s;animation-delay:-9s;">
+        <svg viewBox="0 0 100 100" fill="none">
+          <path d="M50 4 L54 46 L96 50 L54 54 L50 96 L46 54 L4 50 L46 46 Z" fill="currentColor"/>
+          <path d="M50 14 L52 48 L86 50 L52 52 L50 86 L48 52 L14 50 L48 48 Z" fill="currentColor" opacity="0.55" transform="rotate(45 50 50)"/>
+        </svg>
+      </span>
+      <span class="float-glyph float-glyph--asterisk float-glyph--sm" style="top:46%;right:12%;animation-duration:18s;animation-delay:-5s;">
+        <svg viewBox="0 0 100 100" fill="none"><path d="M50 4 L54 46 L96 50 L54 54 L50 96 L46 54 L4 50 L46 46 Z" fill="currentColor"/></svg>
+      </span>
+      <span class="float-glyph float-glyph--asterisk float-glyph--xs" style="top:72%;left:14%;animation-duration:24s;animation-delay:-12s;">
+        <svg viewBox="0 0 100 100" fill="none"><path d="M50 4 L54 46 L96 50 L54 54 L50 96 L46 54 L4 50 L46 46 Z" fill="currentColor"/></svg>
+      </span>
+      <span class="float-glyph float-glyph--asterisk float-glyph--xs" style="top:88%;right:32%;animation-duration:20s;animation-delay:-7s;">
+        <svg viewBox="0 0 100 100" fill="none"><path d="M50 4 L54 46 L96 50 L54 54 L50 96 L46 54 L4 50 L46 46 Z" fill="currentColor"/></svg>
+      </span>
+      <span class="float-glyph float-glyph--asterisk float-glyph--lg" style="top:36%;left:24%;animation-duration:30s;animation-delay:-15s;">
+        <svg viewBox="0 0 100 100" fill="none">
+          <path d="M50 4 L54 46 L96 50 L54 54 L50 96 L46 54 L4 50 L46 46 Z" fill="currentColor"/>
+          <path d="M50 14 L52 48 L86 50 L52 52 L50 86 L48 52 L14 50 L48 48 Z" fill="currentColor" opacity="0.5" transform="rotate(45 50 50)"/>
+        </svg>
+      </span>
+      <span class="float-glyph float-glyph--asterisk float-glyph--md" style="top:64%;right:22%;animation-duration:26s;animation-delay:-6s;">
+        <svg viewBox="0 0 100 100" fill="none">
+          <path d="M50 4 L54 46 L96 50 L54 54 L50 96 L46 54 L4 50 L46 46 Z" fill="currentColor"/>
+          <path d="M50 14 L52 48 L86 50 L52 52 L50 86 L48 52 L14 50 L48 48 Z" fill="currentColor" opacity="0.5" transform="rotate(45 50 50)"/>
+        </svg>
+      </span>
+      <span class="float-glyph float-glyph--terminal" style="top:30%;left:4%;animation-duration:26s;animation-delay:-4s;">
+        <svg viewBox="0 0 64 44" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="4" width="60" height="36" rx="4" />
+          <line x1="2" y1="12" x2="62" y2="12" />
+          <circle cx="8" cy="8" r="1.2" fill="currentColor" stroke="none" />
+          <circle cx="13" cy="8" r="1.2" fill="currentColor" stroke="none" />
+          <circle cx="18" cy="8" r="1.2" fill="currentColor" stroke="none" />
+          <path d="M10 22 L16 27 L10 32" />
+          <line x1="20" y1="32" x2="32" y2="32" />
+        </svg>
+      </span>
+      <span class="float-glyph float-glyph--terminal" style="top:50%;right:36%;animation-duration:32s;animation-delay:-18s;">
+        <svg viewBox="0 0 64 44" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="4" width="60" height="36" rx="4" />
+          <line x1="2" y1="12" x2="62" y2="12" />
+          <path d="M10 22 L16 27 L10 32" />
+          <line x1="20" y1="32" x2="34" y2="32" />
+          <line x1="20" y1="26" x2="40" y2="26" />
+        </svg>
+      </span>
+      <span class="float-glyph float-glyph--brackets" style="top:62%;right:6%;animation-duration:30s;animation-delay:-11s;">
+        <svg viewBox="0 0 48 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 6 L4 14 L12 22" />
+          <path d="M36 6 L44 14 L36 22" />
+          <line x1="28" y1="4" x2="20" y2="24" />
+        </svg>
+      </span>
+      <span class="float-glyph float-glyph--braces" style="top:14%;right:38%;animation-duration:34s;animation-delay:-2s;">
+        <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 4 C9 4 9 12 9 18 C9 24 9 32 14 32" />
+          <path d="M22 4 C27 4 27 12 27 18 C27 24 27 32 22 32" />
+        </svg>
+      </span>
+      <span class="float-glyph float-glyph--spark" style="top:38%;left:42%;animation-duration:16s;animation-delay:-6s;">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 L14 10 L22 12 L14 14 L12 22 L10 14 L2 12 L10 10 Z" /></svg>
+      </span>
+      <span class="float-glyph float-glyph--spark float-glyph--xs" style="top:6%;left:30%;animation-duration:14s;animation-delay:-1s;">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 L14 10 L22 12 L14 14 L12 22 L10 14 L2 12 L10 10 Z" /></svg>
+      </span>
+      <span class="float-glyph float-glyph--spark float-glyph--xs" style="top:80%;right:18%;animation-duration:18s;animation-delay:-10s;">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 L14 10 L22 12 L14 14 L12 22 L10 14 L2 12 L10 10 Z" /></svg>
+      </span>
+
+      <!-- 7.2-specific terminology floating in atmosphere -->
+      <span class="float-glyph float-glyph--word" style="top:54%;left:8%;animation-duration:32s;animation-delay:-8s;">
+        <span class="float-word">fact · check</span>
+      </span>
+      <span class="float-glyph float-glyph--word" style="top:24%;right:10%;animation-duration:36s;animation-delay:-14s;">
+        <span class="float-word float-word--mono">verify · sources</span>
+      </span>
+      <span class="float-glyph float-glyph--word" style="top:40%;right:6%;animation-duration:38s;animation-delay:-16s;">
+        <span class="float-word">critical · thinking</span>
+      </span>
+      <span class="float-glyph float-glyph--word" style="top:68%;left:50%;animation-duration:36s;animation-delay:-7s;">
+        <span class="float-word">draft · review · improve</span>
+      </span>
+      <span class="float-glyph float-glyph--word" style="top:6%;left:68%;animation-duration:34s;animation-delay:-19s;">
+        <span class="float-word float-word--mono">confidence ≠ accuracy</span>
+      </span>
+      <span class="float-glyph float-glyph--word" style="top:84%;right:48%;animation-duration:32s;animation-delay:-11s;">
+        <span class="float-word float-word--mono">human.verify(ai.output)</span>
+      </span>
+      <span class="float-glyph float-glyph--word" style="top:32%;left:36%;animation-duration:36s;animation-delay:-4s;">
+        <span class="float-word float-word--mono">ask · doubt · check</span>
+      </span>
+      <span class="float-glyph float-glyph--prompt" style="top:76%;left:38%;animation-duration:20s;animation-delay:-13s;">
+        <span class="float-word float-word--mono">// verify</span>
+      </span>
+      <span class="float-glyph float-glyph--prompt float-glyph--xs" style="top:10%;left:42%;animation-duration:18s;animation-delay:-5s;">
+        <span class="float-word float-word--mono">v7.2</span>
+      </span>
+      <span class="float-glyph float-glyph--prompt float-glyph--xs" style="top:58%;right:14%;animation-duration:20s;animation-delay:-12s;">
+        <span class="float-word float-word--mono">// review</span>
+      </span>
+      <span class="float-glyph float-glyph--prompt float-glyph--xs" style="top:34%;right:20%;animation-duration:22s;animation-delay:-17s;">
+        <span class="float-word float-word--mono">draft()</span>
+      </span>
+      <span class="float-glyph float-glyph--prompt float-glyph--xs" style="top:78%;left:6%;animation-duration:24s;animation-delay:-9s;">
+        <span class="float-word float-word--mono">trust(after_check)</span>
+      </span>
+      <span class="float-glyph float-glyph--prompt float-glyph--xs" style="top:48%;right:72%;animation-duration:20s;animation-delay:-14s;">
+        <span class="float-word float-word--mono">think · independently</span>
+      </span>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+       ROCKET-FLIGHT LAYER · cinematic ember rockets
+       ═══════════════════════════════════════════════════════════════════ -->
+    <div class="rocket-flight-layer" aria-hidden="true">
+      <span class="rocket-glyph rocket-glyph--path-a">
+        <svg viewBox="0 0 80 30" fill="none">
+          <path class="rocket-glyph__flame" d="M0 15 L10 8 L18 12 L24 9 L28 15 L24 21 L18 18 L10 22 Z" />
+          <path class="rocket-glyph__flame rocket-glyph__flame--inner" d="M6 15 L14 11 L20 14 L22 15 L20 16 L14 19 Z" />
+          <path class="rocket-glyph__body" d="M22 9 L60 9 Q72 9 78 15 Q72 21 60 21 L22 21 Z" />
+          <path class="rocket-glyph__fin" d="M30 9 L36 2 L42 9 Z" />
+          <path class="rocket-glyph__fin" d="M30 21 L36 28 L42 21 Z" />
+          <rect class="rocket-glyph__seam" x="46" y="9" width="2" height="12" />
+          <circle class="rocket-glyph__port" cx="68" cy="15" r="3" />
+        </svg>
+      </span>
+      <span class="rocket-glyph rocket-glyph--path-b">
+        <svg viewBox="0 0 80 30" fill="none">
+          <path class="rocket-glyph__flame" d="M0 15 L10 8 L18 12 L24 9 L28 15 L24 21 L18 18 L10 22 Z" />
+          <path class="rocket-glyph__flame rocket-glyph__flame--inner" d="M6 15 L14 11 L20 14 L22 15 L20 16 L14 19 Z" />
+          <path class="rocket-glyph__body" d="M22 9 L60 9 Q72 9 78 15 Q72 21 60 21 L22 21 Z" />
+          <path class="rocket-glyph__fin" d="M30 9 L36 2 L42 9 Z" />
+          <path class="rocket-glyph__fin" d="M30 21 L36 28 L42 21 Z" />
+          <rect class="rocket-glyph__seam" x="46" y="9" width="2" height="12" />
+          <circle class="rocket-glyph__port" cx="68" cy="15" r="3" />
+        </svg>
+      </span>
+      <span class="rocket-glyph rocket-glyph--path-c">
+        <svg viewBox="0 0 80 30" fill="none">
+          <path class="rocket-glyph__flame" d="M0 15 L10 8 L18 12 L24 9 L28 15 L24 21 L18 18 L10 22 Z" />
+          <path class="rocket-glyph__flame rocket-glyph__flame--inner" d="M6 15 L14 11 L20 14 L22 15 L20 16 L14 19 Z" />
+          <path class="rocket-glyph__body" d="M22 9 L60 9 Q72 9 78 15 Q72 21 60 21 L22 21 Z" />
+          <path class="rocket-glyph__fin" d="M30 9 L36 2 L42 9 Z" />
+          <path class="rocket-glyph__fin" d="M30 21 L36 28 L42 21 Z" />
+          <rect class="rocket-glyph__seam" x="46" y="9" width="2" height="12" />
+          <circle class="rocket-glyph__port" cx="68" cy="15" r="3" />
+        </svg>
+      </span>
+      <span class="rocket-glyph rocket-glyph--path-d">
+        <svg viewBox="0 0 80 30" fill="none">
+          <path class="rocket-glyph__flame" d="M0 15 L10 8 L18 12 L24 9 L28 15 L24 21 L18 18 L10 22 Z" />
+          <path class="rocket-glyph__flame rocket-glyph__flame--inner" d="M6 15 L14 11 L20 14 L22 15 L20 16 L14 19 Z" />
+          <path class="rocket-glyph__body" d="M22 9 L60 9 Q72 9 78 15 Q72 21 60 21 L22 21 Z" />
+          <path class="rocket-glyph__fin" d="M30 9 L36 2 L42 9 Z" />
+          <path class="rocket-glyph__fin" d="M30 21 L36 28 L42 21 Z" />
+          <rect class="rocket-glyph__seam" x="46" y="9" width="2" height="12" />
+          <circle class="rocket-glyph__port" cx="68" cy="15" r="3" />
+        </svg>
+      </span>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+       METEOR-SHOWER LAYER
+       ═══════════════════════════════════════════════════════════════════ -->
+    <div class="meteor-shower-layer" aria-hidden="true">
+      <span class="meteor meteor--1"></span>
+      <span class="meteor meteor--2"></span>
+      <span class="meteor meteor--3"></span>
+      <span class="meteor meteor--4"></span>
+      <span class="meteor meteor--5"></span>
+      <span class="meteor meteor--6"></span>
+      <span class="meteor meteor--7"></span>
+      <span class="meteor meteor--8"></span>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+       SPATIAL CURSOR
+       ═══════════════════════════════════════════════════════════════════ -->
+    <div class="spatial-cursor" aria-hidden="true">
+      <div class="cursor-halo"></div>
+      <div class="cursor-core"></div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+       CINEMATIC TOP HUD
+       ═══════════════════════════════════════════════════════════════════ -->
+    <header class="lesson-hud" data-hud-state="expanded" role="banner">
+      <div class="hud-sigil" aria-label="זהות שיעור">
+        <span class="hud-sigil__spark" aria-hidden="true"></span>
+        <span class="hud-sigil__id">7.2</span>
+        <span class="hud-sigil__course">Claude 101</span>
+      </div>
+
+      <nav class="hud-rail" aria-label="ניווט בין סצנות השיעור">
+        <div class="hud-rail__track">
+          <button class="hud-act" type="button" data-scene-act="0" data-state="current" aria-label="פתיחה — איך לעבוד נכון עם Claude">
+            <span class="hud-act__beacon" aria-hidden="true"></span><span class="hud-act__label">פתיחה</span><span class="hud-act__underbeam" aria-hidden="true"></span>
+          </button>
+          <button class="hud-act" type="button" data-scene-act="1" data-state="future" aria-label="האמת הגדולה של עולם ה־AI">
+            <span class="hud-act__beacon" aria-hidden="true"></span><span class="hud-act__label">האמת הגדולה</span><span class="hud-act__underbeam" aria-hidden="true"></span>
+          </button>
+          <button class="hud-act" type="button" data-scene-act="2" data-state="future" aria-label="שינוי בעולם הטכנולוגיה">
+            <span class="hud-act__beacon" aria-hidden="true"></span><span class="hud-act__label">שינוי במחשבים</span><span class="hud-act__underbeam" aria-hidden="true"></span>
+          </button>
+          <button class="hud-act" type="button" data-scene-act="3" data-state="future" aria-label="Fact-Checking — אימות מידע">
+            <span class="hud-act__beacon" aria-hidden="true"></span><span class="hud-act__label">Fact-Checking</span><span class="hud-act__underbeam" aria-hidden="true"></span>
+          </button>
+          <button class="hud-act" type="button" data-scene-act="4" data-state="future" aria-label="Confidence ≠ Accuracy">
+            <span class="hud-act__beacon" aria-hidden="true"></span><span class="hud-act__label">ביטחון ≠ דיוק</span><span class="hud-act__underbeam" aria-hidden="true"></span>
+          </button>
+          <button class="hud-act" type="button" data-scene-act="5" data-state="future" aria-label="מתי חייבים לעשות Fact-Checking">
+            <span class="hud-act__beacon" aria-hidden="true"></span><span class="hud-act__label">אזורי סיכון</span><span class="hud-act__underbeam" aria-hidden="true"></span>
+          </button>
+          <button class="hud-act" type="button" data-scene-act="6" data-state="future" aria-label="AI כטיוטה ראשונה">
+            <span class="hud-act__beacon" aria-hidden="true"></span><span class="hud-act__label">טיוטה ראשונה</span><span class="hud-act__underbeam" aria-hidden="true"></span>
+          </button>
+          <button class="hud-act" type="button" data-scene-act="7" data-state="future" aria-label="Workflow מקצועי עם AI">
+            <span class="hud-act__beacon" aria-hidden="true"></span><span class="hud-act__label">Workflow</span><span class="hud-act__underbeam" aria-hidden="true"></span>
+          </button>
+          <button class="hud-act" type="button" data-scene-act="8" data-state="future" aria-label="חשיבה ביקורתית מול AI">
+            <span class="hud-act__beacon" aria-hidden="true"></span><span class="hud-act__label">חשיבה ביקורתית</span><span class="hud-act__underbeam" aria-hidden="true"></span>
+          </button>
+          <button class="hud-act" type="button" data-scene-act="9" data-state="future" aria-label="לשאול שאלות חכמות">
+            <span class="hud-act__beacon" aria-hidden="true"></span><span class="hud-act__label">שאלות חכמות</span><span class="hud-act__underbeam" aria-hidden="true"></span>
+          </button>
+          <button class="hud-act" type="button" data-scene-act="10" data-state="future" aria-label="הפרדוקס של AI">
+            <span class="hud-act__beacon" aria-hidden="true"></span><span class="hud-act__label">הפרדוקס</span><span class="hud-act__underbeam" aria-hidden="true"></span>
+          </button>
+          <button class="hud-act" type="button" data-scene-act="11" data-state="future" aria-label="סיכום הפרק">
+            <span class="hud-act__beacon" aria-hidden="true"></span><span class="hud-act__label">סיכום</span><span class="hud-act__underbeam" aria-hidden="true"></span>
+          </button>
+          <button class="hud-act" type="button" data-scene-act="12" data-state="future" aria-label="חתימת בעלות">
+            <span class="hud-act__beacon" aria-hidden="true"></span><span class="hud-act__label">חתימה</span><span class="hud-act__underbeam" aria-hidden="true"></span>
+          </button>
+        </div>
+      </nav>
+
+      <div class="hud-progress-stream" aria-hidden="true"></div>
+
+      <a class="hud-signature" href="#ownership-chamber" aria-label="חתימת בעלות">
+        <span class="hud-signature__mark" aria-hidden="true">©</span>
+      </a>
+    </header>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+       PRESENTATION CONTAINER
+       ═══════════════════════════════════════════════════════════════════ -->
+    <main class="presentation-container">
+
+      <!-- ▓▓▓ ACT 0 · Hero Awakening ▓▓▓ -->
+      <section id="hero-scene" class="scene scene--hero" data-scene-mood="ember" data-scene-act="0">
+        <div class="hero-atmosphere" aria-hidden="true">
+          <div class="hero-glow hero-glow--ember"></div>
+          <div class="hero-glow hero-glow--violet"></div>
+          <div class="hero-orbital-ring"></div>
+          <svg class="neural-topology hero-neural" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <radialGradient id="heroNodeGlow72" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="var(--color-ember)" stop-opacity="0.85" />
+                <stop offset="60%" stop-color="var(--color-ember)" stop-opacity="0.18" />
+                <stop offset="100%" stop-color="var(--color-ember)" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <g class="edges">
+              <line class="edge" x1="160" y1="240" x2="380" y2="180" />
+              <line class="edge" x1="380" y1="180" x2="600" y2="320" />
+              <line class="edge" x1="600" y1="320" x2="820" y2="200" />
+              <line class="edge" x1="820" y1="200" x2="1060" y2="340" />
+              <line class="edge" x1="160" y1="240" x2="280" y2="460" />
+              <line class="edge" x1="280" y1="460" x2="600" y2="320" />
+              <line class="edge" x1="600" y1="320" x2="900" y2="500" />
+              <line class="edge" x1="1060" y1="340" x2="900" y2="500" />
+              <line class="edge" x1="280" y1="460" x2="540" y2="600" />
+              <line class="edge" x1="540" y1="600" x2="900" y2="500" />
+              <line class="edge" x1="120" y1="420" x2="280" y2="460" />
+              <line class="edge" x1="120" y1="420" x2="160" y2="240" />
+              <line class="edge" x1="380" y1="180" x2="280" y2="460" />
+              <line class="edge" x1="600" y1="320" x2="540" y2="600" />
+            </g>
+            <g class="nodes">
+              <circle class="node-halo" cx="160" cy="240" r="22" fill="url(#heroNodeGlow72)" />
+              <circle class="node" cx="160" cy="240" r="4" />
+              <circle class="node-halo" cx="380" cy="180" r="20" fill="url(#heroNodeGlow72)" />
+              <circle class="node" cx="380" cy="180" r="4" />
+              <circle class="node-halo" cx="280" cy="460" r="18" fill="url(#heroNodeGlow72)" />
+              <circle class="node" cx="280" cy="460" r="3.5" />
+              <circle class="node-halo" cx="600" cy="320" r="32" fill="url(#heroNodeGlow72)" />
+              <circle class="node node--center" cx="600" cy="320" r="6" />
+              <circle class="node-halo" cx="820" cy="200" r="20" fill="url(#heroNodeGlow72)" />
+              <circle class="node" cx="820" cy="200" r="4" />
+              <circle class="node-halo" cx="1060" cy="340" r="22" fill="url(#heroNodeGlow72)" />
+              <circle class="node" cx="1060" cy="340" r="4" />
+              <circle class="node-halo" cx="540" cy="600" r="18" fill="url(#heroNodeGlow72)" />
+              <circle class="node" cx="540" cy="600" r="3.5" />
+              <circle class="node-halo" cx="900" cy="500" r="20" fill="url(#heroNodeGlow72)" />
+              <circle class="node" cx="900" cy="500" r="4" />
+              <circle class="node-halo" cx="120" cy="420" r="16" fill="url(#heroNodeGlow72)" />
+              <circle class="node" cx="120" cy="420" r="3" />
+            </g>
+          </svg>
+        </div>
+
+        <div class="hero-meta">
+          <span class="meta-chip">Module 7 · Lesson 7.2</span>
+          <span class="meta-chip meta-chip--ember">Claude 101 · פרק 7.2 · איך לעבוד נכון עם Claude</span>
+        </div>
+
+        <h1 class="hero-title">
+          <span class="word">פרק</span>
+          <span class="word">7.2</span>
+          <span class="word">—</span>
+          <span class="word">איך</span>
+          <span class="word">לעבוד</span>
+          <span class="word">נכון</span>
+          <span class="word">עם</span>
+          <span class="word">Claude?</span>
+        </h1>
+
+        <p class="hero-subtitle">
+          בפרק הקודם הבנו ש־Claude יכול להיות <strong>חכם, מהיר ומשכנע</strong> —
+          אבל גם <em>לטעות, להמציא, ולהישמע בטוח כשהוא שגוי</em>. עכשיו מגיעה
+          השאלה האמיתית: <strong>אז איך עובדים נכון עם AI?</strong> וזה אולי
+          אחד הפרקים הכי חשובים בכל הקורס — כי הוא לא מלמד טכניקה, הוא מלמד
+          <em>גישה.</em>
+        </p>
+
+        <div class="hero-actions">
+          <a class="portal portal--primary" href="#big-truth">
+            <span class="portal__label">להתחיל</span>
+            <span class="portal__edge" aria-hidden="true"></span>
+          </a>
+          <a class="portal portal--ghost" href="#summary-holographic">
+            <span class="portal__label">לסקור את התוכן</span>
+          </a>
+        </div>
+
+        <div class="scroll-hint" aria-hidden="true">
+          <span class="scroll-hint__label">גלול</span>
+          <div class="scroll-hint__line"></div>
+        </div>
+      </section>
+
+      <!-- ▓▓▓ ACT 1 · The Big Truth — KEYSTONE ▓▓▓ -->
+      <section
+        id="big-truth"
+        class="scene scene--concept scene--feature"
+        data-scene-mood="ember"
+        data-scene-act="1"
+        style="--feature-eyebrow:'הקדמה · OPENING SCENE';"
+      >
+        <div class="scene-bg-glow" aria-hidden="true"></div>
+
+        <header class="scene-header">
+          <span class="meta-chip">🚨 7.2 · ההקדמה</span>
+          <h2 class="scene-title">
+            הסכנה האמיתית — <em>היא לא שה־AI טועה.</em>
+          </h2>
+          <p class="scene-lede">
+            כדי להבין למה הפרק הזה כל כך חשוב, צריך להפנים תובנה אחת — שמשנה
+            את כל הדרך שבה אנחנו ניגשים לעבודה עם AI.
+            <strong>הבעיה הכי מסוכנת היא לא שה־AI טועה — אלא שאנשים מפסיקים
+            לחשוב בעצמם.</strong>
+          </p>
+        </header>
+
+        <article class="surface surface--portal paradigm-frame">
+          <span class="meta-chip meta-chip--ember">⚖️ Two Mindsets · שתי גישות</span>
+
+          <div
+            class="paradigm-diagram"
+            role="img"
+            aria-label="דיאגרמה דו־שכבתית: למעלה — משתמש פסיבי שמקבל תשובת AI ומפרסם אותה ישר. למטה — משתמש מקצועי שמכניס את התשובה דרך מסנן ביקורתי לפני שהוא משתמש בה."
+          >
+            <svg class="paradigm-diagram__svg" viewBox="0 0 1000 460" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <linearGradient id="passive-grad-72" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%"   stop-color="rgba(168,164,176,0.10)" />
+                  <stop offset="100%" stop-color="rgba(168,164,176,0.04)" />
+                </linearGradient>
+                <linearGradient id="active-grad-72" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%"   stop-color="rgba(255,166,107,0.20)" />
+                  <stop offset="100%" stop-color="rgba(255,122,61,0.05)" />
+                </linearGradient>
+                <marker id="passive-arrow-mute" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+                  <path d="M0,0 L10,5 L0,10 Z" fill="rgba(168,164,176,0.7)" />
+                </marker>
+                <marker id="active-arrow-ember" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+                  <path d="M0,0 L10,5 L0,10 Z" fill="rgba(255,200,140,0.95)" />
+                </marker>
+              </defs>
+
+              <!-- ── TOP LAYER: PASSIVE FLOW ── -->
+              <g>
+                <rect x="40" y="36" width="920" height="120" rx="14"
+                      fill="url(#passive-grad-72)"
+                      stroke="rgba(168,164,176,0.45)" stroke-width="1.4" stroke-dasharray="4 4" />
+                <text x="500" y="64" text-anchor="middle" class="paradigm-eyebrow paradigm-eyebrow--muted">PASSIVE · המשתמש המתחיל</text>
+
+                <circle cx="170" cy="106" r="22" fill="none" stroke="rgba(168,164,176,0.7)" stroke-width="1.6" />
+                <text x="170" y="112" text-anchor="middle" class="paradigm-icon paradigm-icon--muted">👤</text>
+                <text x="170" y="146" text-anchor="middle" class="paradigm-caption paradigm-caption--muted" direction="rtl">משתמש שואל</text>
+
+                <line x1="196" y1="106" x2="356" y2="106" stroke="rgba(168,164,176,0.6)" stroke-width="1.4" marker-end="url(#passive-arrow-mute)" />
+
+                <rect x="360" y="84" width="280" height="44" rx="22" fill="none" stroke="rgba(168,164,176,0.7)" stroke-width="1.4" />
+                <text x="500" y="110" text-anchor="middle" class="branch-prompt-text branch-prompt-text--muted" direction="rtl">"Claude אמר — אז זה נכון"</text>
+                <text x="500" y="146" text-anchor="middle" class="paradigm-caption paradigm-caption--muted" direction="rtl">קבלה אוטומטית</text>
+
+                <line x1="644" y1="106" x2="804" y2="106" stroke="rgba(168,164,176,0.6)" stroke-width="1.4" marker-end="url(#passive-arrow-mute)" />
+
+                <circle cx="830" cy="106" r="22" fill="none" stroke="rgba(168,164,176,0.7)" stroke-width="1.6" />
+                <text x="830" y="112" text-anchor="middle" class="paradigm-icon paradigm-icon--muted">📤</text>
+                <text x="830" y="146" text-anchor="middle" class="paradigm-caption paradigm-caption--muted" direction="rtl">פרסום מיידי</text>
+              </g>
+
+              <line x1="500" y1="170" x2="500" y2="208" stroke="rgba(255,200,140,0.85)" stroke-width="1.8" stroke-dasharray="3 3" marker-end="url(#active-arrow-ember)" />
+              <text x="540" y="194" text-anchor="middle" class="paradigm-caption paradigm-caption--ember" direction="rtl">המעבר לגישה מקצועית</text>
+
+              <!-- ── BOTTOM LAYER: ACTIVE FLOW ── -->
+              <g>
+                <rect x="40" y="220" width="920" height="220" rx="16"
+                      fill="url(#active-grad-72)"
+                      stroke="rgba(255,200,140,0.95)" stroke-width="1.8" />
+                <text x="500" y="252" text-anchor="middle" class="paradigm-eyebrow paradigm-eyebrow--ember">ACTIVE · המשתמש המקצועי</text>
+
+                <g>
+                  <rect x="92" y="282" width="200" height="120" rx="12" fill="rgba(255,166,107,0.10)" stroke="rgba(255,200,140,0.85)" stroke-width="1.4" />
+                  <use href="#icon-chat" x="180" y="294" width="24" height="24" fill="none" stroke="rgba(255,232,204,0.95)" />
+                  <text x="192" y="338" text-anchor="middle" class="paradigm-caption paradigm-caption--ember" direction="rtl">תשובת AI</text>
+                  <text x="192" y="362" text-anchor="middle" class="paradigm-foot paradigm-foot--ember" direction="rtl">המקור — אבל</text>
+                  <text x="192" y="382" text-anchor="middle" class="paradigm-foot paradigm-foot--ember" direction="rtl">לא הסוף</text>
+                </g>
+
+                <line x1="296" y1="342" x2="378" y2="342" stroke="rgba(255,200,140,0.95)" stroke-width="1.6" marker-end="url(#active-arrow-ember)" />
+
+                <g>
+                  <rect x="382" y="282" width="236" height="120" rx="12" fill="rgba(255,166,107,0.16)" stroke="rgba(255,200,140,0.95)" stroke-width="1.8" />
+                  <use href="#icon-funnel" x="490" y="294" width="24" height="24" fill="none" stroke="rgba(255,232,204,0.95)" />
+                  <text x="500" y="338" text-anchor="middle" class="paradigm-caption paradigm-caption--ember" direction="rtl">מסנן ביקורתי</text>
+                  <text x="500" y="362" text-anchor="middle" class="paradigm-foot paradigm-foot--ember" direction="rtl">בודק · משווה · חושב ·</text>
+                  <text x="500" y="382" text-anchor="middle" class="paradigm-foot paradigm-foot--ember" direction="rtl">מאמת · משפר · מתאים</text>
+                </g>
+
+                <line x1="622" y1="342" x2="704" y2="342" stroke="rgba(255,200,140,0.95)" stroke-width="1.6" marker-end="url(#active-arrow-ember)" />
+
+                <g>
+                  <rect x="708" y="282" width="200" height="120" rx="12" fill="rgba(255,166,107,0.10)" stroke="rgba(255,200,140,0.85)" stroke-width="1.4" />
+                  <use href="#icon-shield" x="796" y="294" width="24" height="24" fill="none" stroke="rgba(255,232,204,0.95)" />
+                  <text x="808" y="338" text-anchor="middle" class="paradigm-caption paradigm-caption--ember" direction="rtl">תוצר אחראי</text>
+                  <text x="808" y="362" text-anchor="middle" class="paradigm-foot paradigm-foot--ember" direction="rtl">נכון · מאומת ·</text>
+                  <text x="808" y="382" text-anchor="middle" class="paradigm-foot paradigm-foot--ember" direction="rtl">בעל ערך</text>
+                </g>
+
+                <text x="500" y="424" text-anchor="middle" class="paradigm-foot paradigm-foot--ember" direction="rtl">לא Generate → Publish · אלא Generate → Filter → Trust</text>
+              </g>
+            </svg>
+          </div>
+
+          <p class="paradigm-frame__caption">
+            <strong>למעלה — מה שמתחיל עושה. למטה — מה שמקצוען עושה.</strong>
+            ההבדל הוא לא הכלי — אלא <em>המסנן הביקורתי</em> שעובר בין התשובה
+            לבין השימוש בה. <strong>שימוש נכון ב־AI הוא לא רק Skill טכני — זה
+            גם Skill מחשבתי.</strong>
+          </p>
+        </article>
+
+        <article class="surface surface--portal gold-rule">
+          <span class="meta-chip meta-chip--ember">📌 REMEMBER</span>
+          <p>
+            <strong>הבעיה הכי מסוכנת היא לא שה־AI טועה.</strong>
+            הבעיה היא שאנשים מפסיקים לחשוב בעצמם. AI טוב לא מבטל את החשיבה
+            האנושית — <em>הוא מאלץ אותה להיות חכמה יותר.</em>
+          </p>
+        </article>
+      </section>
+
+      <!-- ▓▓▓ ACT 2 · The Tech Shift ▓▓▓ -->
+      <section id="tech-shift" class="scene scene--concept" data-scene-mood="ember" data-scene-act="2">
+        <div class="scene-bg-glow" aria-hidden="true"></div>
+
+        <header class="scene-header">
+          <span class="meta-chip">🤯 Concept 01 · Tech Shift</span>
+          <h2 class="scene-title">
+            וזה שינוי <em>מאוד עמוק</em> בעולם הטכנולוגיה.
+          </h2>
+          <p class="scene-lede">
+            לפני שמדברים על איך לעבוד עם AI, צריך להבין מה השתנה. <strong>מודלי
+            שפה כמו Claude אינם עוד תוכנה — הם יוצרים אשליה של אינטליגנציה.</strong>
+            וזה משנה את כל המשמעות של "להשתמש בכלי".
+          </p>
+        </header>
+
+        <article class="surface surface--concept surface--neural">
+          <h3 class="concept-title">
+            <span class="meta-chip meta-chip--ember">KEY IDEA</span>
+            פעם · והיום
+          </h3>
+
+          <div class="stratum" data-stratum="definition">
+            <span class="stratum__label">פעם — מחשבים היו</span>
+            <p>
+              <strong>כלים. תוכנות. מערכות טכניות.</strong> הם לא נשמעו חכמים,
+              לא נשמעו בטוחים בעצמם, ולא נשמעו אנושיים. אף אחד לא חשב לרגע
+              שהמחווה של מקלדת או של דפדפן <em>"מבין"</em> אותו.
+            </p>
+          </div>
+
+          <div class="stratum" data-stratum="intuition">
+            <span class="stratum__label">היום — מודלי שפה כמו Claude</span>
+            <p>
+              יוצרים אשליה של <strong>"אינטליגנציה שמבינה הכול"</strong>. הם
+              מנסחים יפה, מדברים בביטחון, ועונים בטון אנושי. <em>זאת לא רק
+              קפיצה טכנולוגית — זאת קפיצה פסיכולוגית.</em>
+            </p>
+          </div>
+
+          <div class="stratum" data-stratum="runtime">
+            <span class="stratum__label">🧠 ולכן — שימוש נכון ב־AI</span>
+            <p>
+              הוא לא רק Skill טכני. <strong>זה גם Skill מחשבתי.</strong> אין
+              ספיקות ידיעת תפריטים, קיצורי דרך וטיפים — צריך לדעת
+              <em>איך להאמין נכון, איך להטיל ספק נכון, ואיך לבדוק</em>.
+              זה הפרק הזה.
+            </p>
+          </div>
+        </article>
+      </section>
+
+      <!-- ▓▓▓ ACT 3 · Fact-Checking · Information Verification ▓▓▓ -->
+      <section
+        id="fact-checking"
+        class="scene scene--concept scene--feature"
+        data-scene-mood="violet"
+        data-scene-act="3"
+        style="--feature-eyebrow:'הרגל #1 · FACT-CHECKING';"
+      >
+        <div class="scene-bg-glow" aria-hidden="true"></div>
+
+        <header class="scene-header">
+          <span class="meta-chip">🔍 Habit 01 · Fact-Checking</span>
+          <h2 class="scene-title">
+            Fact-Checking — <em>אימות מידע.</em>
+          </h2>
+          <p class="scene-lede">
+            וזה אחד ההרגלים הכי חשובים בעולם ה־AI. לפני שמשתמשים בתשובה — בודקים
+            אותה. <strong>תהליך של בדיקת אמינות המידע — באמצעות מקורות נוספים,
+            אתרים אמינים, תיעוד רשמי, ובדיקה עצמאית.</strong>
+          </p>
+        </header>
+
+        <article class="surface surface--concept surface--neural">
+          <h3 class="concept-title">
+            <span class="meta-chip meta-chip--ember">KEY IDEA</span>
+            ההגדרה
+          </h3>
+
+          <div class="stratum" data-stratum="definition">
+            <span class="stratum__label">מה זה Fact-Checking?</span>
+            <p>
+              <strong>תהליך של בדיקת אמינות המידע.</strong> באמצעות
+              <em>מקורות נוספים, אתרים אמינים, תיעוד רשמי, ובדיקה עצמאית.</em>
+            </p>
+          </div>
+
+          <div class="stratum" data-stratum="intuition">
+            <span class="stratum__label">ולמה זה כל כך חשוב?</span>
+            <p>
+              כי Claude יכול <strong>להישמע מקצועי, לנסח מדהים, ולדבר בביטחון
+              — גם כשהוא טועה לחלוטין.</strong> הביטחון בקול לא מעיד על האמת
+              שמאחוריו. <em>וזה פסיכולוגית מאוד מסוכן.</em>
+            </p>
+          </div>
+
+          <div class="stratum" data-stratum="runtime">
+            <span class="stratum__label">📚 דוגמה אמיתית</span>
+            <p>
+              נניח ש־Claude אומר: <strong>"הספרייה הזאת מומלצת ורשמית"</strong>.
+              משתמש פסיבי מקבל את זה כעובדה. משתמש מקצועי <em>לא ישר מאמין</em>
+              — הוא נכנס לתיעוד הרשמי, בודק GitHub, מחפש Reviews, וקורא מקורות
+              נוספים. <strong>זה ההבדל בין צריכה פסיבית לעבודה ביקורתית.</strong>
+            </p>
+          </div>
+        </article>
+
+        <article class="surface surface--portal paradigm-frame">
+          <span class="meta-chip meta-chip--ember">🛡️ Verification Pipeline · צינור האימות</span>
+
+          <div
+            class="paradigm-diagram"
+            role="img"
+            aria-label="דיאגרמת צינור אימות: טענה של Claude נכנסת מצד ימין, עוברת דרך 4 נקודות בדיקה — תיעוד רשמי, GitHub, Reviews, ומקורות נוספים — ויוצאת מצד שמאל כמידע מאומת."
+          >
+            <svg class="paradigm-diagram__svg" viewBox="0 0 1000 380" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <linearGradient id="claim-grad-72" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%"   stop-color="rgba(168,164,176,0.18)" />
+                  <stop offset="100%" stop-color="rgba(168,164,176,0.04)" />
+                </linearGradient>
+                <linearGradient id="verified-grad-72" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%"   stop-color="rgba(107,212,160,0.22)" />
+                  <stop offset="100%" stop-color="rgba(107,212,160,0.04)" />
+                </linearGradient>
+                <marker id="pipe-arrow-72" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+                  <path d="M0,0 L10,5 L0,10 Z" fill="rgba(255,200,140,0.95)" />
+                </marker>
+                <marker id="pipe-arrow-final-72" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+                  <path d="M0,0 L10,5 L0,10 Z" fill="rgba(160,232,200,0.95)" />
+                </marker>
+              </defs>
+
+              <!-- INPUT — Claude's claim -->
+              <g>
+                <rect x="40" y="140" width="170" height="100" rx="14" fill="url(#claim-grad-72)" stroke="rgba(168,164,176,0.65)" stroke-width="1.4" stroke-dasharray="4 4" />
+                <use href="#icon-sparkle" x="111" y="158" width="28" height="28" fill="rgba(168,164,176,0.85)" />
+                <text x="125" y="208" text-anchor="middle" class="paradigm-caption paradigm-caption--muted" direction="rtl">טענה של Claude</text>
+                <text x="125" y="228" text-anchor="middle" class="paradigm-foot paradigm-foot--muted" direction="rtl">"זה נכון, מומלץ, רשמי"</text>
+              </g>
+
+              <line x1="216" y1="190" x2="266" y2="190" stroke="rgba(255,200,140,0.95)" stroke-width="1.6" marker-end="url(#pipe-arrow-72)" />
+
+              <!-- 4 Verification Checkpoints -->
+              <g>
+                <!-- Checkpoint 1 -->
+                <rect x="270" y="60" width="160" height="78" rx="12" fill="rgba(255,166,107,0.10)" stroke="rgba(255,200,140,0.95)" stroke-width="1.6" />
+                <use href="#icon-document" x="342" y="74" width="22" height="22" fill="none" stroke="rgba(255,232,204,0.95)" />
+                <text x="350" y="116" text-anchor="middle" class="paradigm-caption paradigm-caption--ember" direction="rtl">תיעוד רשמי</text>
+                <text x="350" y="132" text-anchor="middle" class="paradigm-foot paradigm-foot--ember" direction="rtl">Documentation</text>
+
+                <!-- Checkpoint 2 -->
+                <rect x="270" y="148" width="160" height="78" rx="12" fill="rgba(255,166,107,0.10)" stroke="rgba(255,200,140,0.95)" stroke-width="1.6" />
+                <use href="#icon-code" x="342" y="162" width="22" height="22" fill="none" stroke="rgba(255,232,204,0.95)" />
+                <text x="350" y="204" text-anchor="middle" class="paradigm-caption paradigm-caption--ember" direction="rtl">GitHub</text>
+                <text x="350" y="220" text-anchor="middle" class="paradigm-foot paradigm-foot--ember" direction="rtl">Repository · Issues</text>
+
+                <!-- Checkpoint 3 -->
+                <rect x="450" y="60" width="160" height="78" rx="12" fill="rgba(255,166,107,0.10)" stroke="rgba(255,200,140,0.95)" stroke-width="1.6" />
+                <use href="#icon-chat" x="522" y="74" width="22" height="22" fill="none" stroke="rgba(255,232,204,0.95)" />
+                <text x="530" y="116" text-anchor="middle" class="paradigm-caption paradigm-caption--ember" direction="rtl">Reviews</text>
+                <text x="530" y="132" text-anchor="middle" class="paradigm-foot paradigm-foot--ember" direction="rtl">דעות משתמשים</text>
+
+                <!-- Checkpoint 4 -->
+                <rect x="450" y="148" width="160" height="78" rx="12" fill="rgba(255,166,107,0.10)" stroke="rgba(255,200,140,0.95)" stroke-width="1.6" />
+                <use href="#icon-search" x="522" y="162" width="22" height="22" fill="none" stroke="rgba(255,232,204,0.95)" />
+                <text x="530" y="204" text-anchor="middle" class="paradigm-caption paradigm-caption--ember" direction="rtl">מקורות נוספים</text>
+                <text x="530" y="220" text-anchor="middle" class="paradigm-foot paradigm-foot--ember" direction="rtl">חיפוש עצמאי</text>
+              </g>
+
+              <!-- Funnel converging to verified output -->
+              <line x1="610" y1="100" x2="700" y2="180" stroke="rgba(160,232,200,0.85)" stroke-width="1.4" />
+              <line x1="610" y1="188" x2="700" y2="188" stroke="rgba(160,232,200,0.85)" stroke-width="1.4" />
+              <line x1="610" y1="118" x2="700" y2="196" stroke="rgba(160,232,200,0.85)" stroke-width="1.4" />
+              <line x1="610" y1="187" x2="700" y2="190" stroke="rgba(160,232,200,0.85)" stroke-width="1.4" />
+
+              <line x1="700" y1="190" x2="754" y2="190" stroke="rgba(160,232,200,0.95)" stroke-width="1.8" marker-end="url(#pipe-arrow-final-72)" />
+
+              <!-- OUTPUT — Verified -->
+              <g>
+                <rect x="758" y="140" width="200" height="100" rx="14" fill="url(#verified-grad-72)" stroke="rgba(160,232,200,0.95)" stroke-width="1.8" />
+                <use href="#icon-shield" x="844" y="158" width="28" height="28" fill="none" stroke="rgba(180,250,220,0.95)" />
+                <text x="858" y="208" text-anchor="middle" class="paradigm-caption" direction="rtl" style="fill:rgba(180,250,220,0.95);">מידע מאומת</text>
+                <text x="858" y="228" text-anchor="middle" class="paradigm-foot" direction="rtl" style="fill:rgba(160,232,200,0.85);">בטוח לשימוש</text>
+              </g>
+
+              <!-- Bottom caption -->
+              <text x="500" y="280" text-anchor="middle" class="paradigm-eyebrow paradigm-eyebrow--ember">4 CHECKPOINTS · ארבע נקודות בדיקה לפני שמסתמכים</text>
+              <text x="500" y="316" text-anchor="middle" class="paradigm-foot paradigm-foot--ember" direction="rtl">משתמש פסיבי קופץ ישר ל"בטוח לשימוש". משתמש מקצועי עובר דרך השכבות.</text>
+              <text x="500" y="346" text-anchor="middle" class="paradigm-foot paradigm-foot--ember" direction="rtl">זה ההבדל בין צריכה לאמת.</text>
+            </svg>
+          </div>
+
+          <p class="paradigm-frame__caption">
+            <strong>תשובת AI היא נקודת התחלה — לא נקודת סיום.</strong> כל טענה
+            שעוברת דרך ארבע נקודות הבדיקה האלה — <em>מקבלת מעמד אחר לגמרי.</em>
+            וזה לא טריק; זה ההרגל היחיד שמפריד בין מתמש פסיבי לבין מקצוען.
+          </p>
+        </article>
+      </section>
+
+      <!-- ▓▓▓ ACT 4 · Confidence ≠ Accuracy — VISUAL MOMENT ▓▓▓ -->
+      <section id="confidence-vs-accuracy" class="scene scene--concept" data-scene-mood="violet" data-scene-act="4">
+        <div class="scene-bg-glow" aria-hidden="true"></div>
+
+        <header class="scene-header">
+          <span class="meta-chip">🎬 VISUAL MOMENT · המלכודת הפסיכולוגית</span>
+          <h2 class="scene-title">
+            המוח האנושי חושב: <em>"אם זה נשמע בטוח — זה כנראה נכון."</em>
+          </h2>
+          <p class="scene-lede">
+            וזה ההיסק הכי מסוכן בעולם ה־AI. כי בעולם המודלים — <strong>ביטחון
+            וטון מקצועי לא קשורים לאמת.</strong> מודל יכול להישמע 100% בטוח
+            ולטעות לחלוטין. הוא יכול להישמע מהוסס ולהיות מדויק לגמרי.
+          </p>
+        </header>
+
+        <article class="surface surface--portal paradigm-frame">
+          <span class="meta-chip meta-chip--ember">⚖️ Confidence vs Accuracy · משוואה לא מקבילה</span>
+
+          <div
+            class="paradigm-diagram"
+            role="img"
+            aria-label="דיאגרמת השוואה: מדד הביטחון של Claude כמעט תמיד גבוה — לא משנה אם הוא צודק או טועה. מדד הדיוק האמיתי משתנה. שתי הסקאלות הללו אינן מקבילות."
+          >
+            <svg class="paradigm-diagram__svg" viewBox="0 0 1000 480" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <linearGradient id="conf-grad-72" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%"   stop-color="rgba(168,164,176,0.18)" />
+                  <stop offset="100%" stop-color="rgba(168,164,176,0.02)" />
+                </linearGradient>
+                <linearGradient id="acc-grad-72" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%"   stop-color="rgba(255,166,107,0.22)" />
+                  <stop offset="100%" stop-color="rgba(255,122,61,0.04)" />
+                </linearGradient>
+              </defs>
+
+              <!-- LEFT — CONFIDENCE BAR (always near max) -->
+              <g>
+                <rect x="40" y="40" width="420" height="400" rx="16"
+                      fill="url(#conf-grad-72)"
+                      stroke="rgba(168,164,176,0.45)" stroke-width="1.6" />
+                <text x="250" y="74" text-anchor="middle" class="paradigm-eyebrow paradigm-eyebrow--muted">CONFIDENCE · רמת הביטחון של Claude</text>
+
+                <!-- Vertical scale -->
+                <line x1="120" y1="120" x2="120" y2="380" stroke="rgba(168,164,176,0.4)" stroke-width="1.2" />
+                <line x1="116" y1="120" x2="124" y2="120" stroke="rgba(168,164,176,0.5)" stroke-width="1.2" />
+                <line x1="116" y1="380" x2="124" y2="380" stroke="rgba(168,164,176,0.5)" stroke-width="1.2" />
+                <text x="100" y="124" text-anchor="end" class="paradigm-foot paradigm-foot--muted">100%</text>
+                <text x="100" y="384" text-anchor="end" class="paradigm-foot paradigm-foot--muted">0%</text>
+
+                <!-- Bars (always tall) -->
+                <rect x="160" y="140" width="50" height="240" fill="rgba(168,164,176,0.55)" stroke="rgba(168,164,176,0.85)" stroke-width="1.2" />
+                <text x="185" y="408" text-anchor="middle" class="paradigm-foot paradigm-foot--muted" direction="rtl">תשובה 1</text>
+
+                <rect x="240" y="148" width="50" height="232" fill="rgba(168,164,176,0.55)" stroke="rgba(168,164,176,0.85)" stroke-width="1.2" />
+                <text x="265" y="408" text-anchor="middle" class="paradigm-foot paradigm-foot--muted" direction="rtl">תשובה 2</text>
+
+                <rect x="320" y="132" width="50" height="248" fill="rgba(168,164,176,0.55)" stroke="rgba(168,164,176,0.85)" stroke-width="1.2" />
+                <text x="345" y="408" text-anchor="middle" class="paradigm-foot paradigm-foot--muted" direction="rtl">תשובה 3</text>
+
+                <rect x="400" y="142" width="50" height="238" fill="rgba(168,164,176,0.55)" stroke="rgba(168,164,176,0.85)" stroke-width="1.2" />
+
+                <text x="250" y="430" text-anchor="middle" class="paradigm-foot paradigm-foot--muted" direction="rtl">הביטחון בקול — תמיד גבוה. ללא קשר לאמת.</text>
+              </g>
+
+              <!-- ≠ symbol -->
+              <text x="500" y="244" text-anchor="middle" class="paradigm-eyebrow paradigm-eyebrow--ember" style="font-size:64px;">≠</text>
+              <text x="500" y="280" text-anchor="middle" class="paradigm-foot paradigm-foot--ember" direction="rtl">לא מקביל</text>
+
+              <!-- RIGHT — ACCURACY BAR (varies wildly) -->
+              <g>
+                <rect x="540" y="40" width="420" height="400" rx="16"
+                      fill="url(#acc-grad-72)"
+                      stroke="rgba(255,200,140,0.95)" stroke-width="1.8" />
+                <text x="750" y="74" text-anchor="middle" class="paradigm-eyebrow paradigm-eyebrow--ember">ACCURACY · רמת הדיוק האמיתית</text>
+
+                <line x1="620" y1="120" x2="620" y2="380" stroke="rgba(255,200,140,0.6)" stroke-width="1.2" />
+                <line x1="616" y1="120" x2="624" y2="120" stroke="rgba(255,200,140,0.7)" stroke-width="1.2" />
+                <line x1="616" y1="380" x2="624" y2="380" stroke="rgba(255,200,140,0.7)" stroke-width="1.2" />
+                <text x="600" y="124" text-anchor="end" class="paradigm-foot paradigm-foot--ember">100%</text>
+                <text x="600" y="384" text-anchor="end" class="paradigm-foot paradigm-foot--ember">0%</text>
+
+                <!-- Bars vary wildly -->
+                <rect x="660" y="160" width="50" height="220" fill="rgba(107,212,160,0.55)" stroke="rgba(160,232,200,0.95)" stroke-width="1.4" />
+                <text x="685" y="408" text-anchor="middle" class="paradigm-foot paradigm-foot--ember" direction="rtl">תשובה 1</text>
+
+                <rect x="740" y="320" width="50" height="60" fill="rgba(255,90,115,0.55)" stroke="rgba(255,140,160,0.95)" stroke-width="1.4" />
+                <text x="765" y="408" text-anchor="middle" class="paradigm-foot paradigm-foot--ember" direction="rtl">תשובה 2</text>
+
+                <rect x="820" y="240" width="50" height="140" fill="rgba(255,194,77,0.55)" stroke="rgba(255,210,120,0.95)" stroke-width="1.4" />
+                <text x="845" y="408" text-anchor="middle" class="paradigm-foot paradigm-foot--ember" direction="rtl">תשובה 3</text>
+
+                <rect x="900" y="148" width="40" height="232" fill="rgba(107,212,160,0.55)" stroke="rgba(160,232,200,0.95)" stroke-width="1.4" />
+
+                <text x="750" y="430" text-anchor="middle" class="paradigm-foot paradigm-foot--ember" direction="rtl">הדיוק האמיתי — משתנה. לפעמים גבוה, לפעמים נמוך.</text>
+              </g>
+            </svg>
+          </div>
+
+          <p class="paradigm-frame__caption">
+            <strong>הביטחון של Claude לא מעיד על הדיוק שלו.</strong> שתי הסקאלות
+            האלה <em>אינן מקבילות.</em> ולכן — <strong>הטון של תשובה אף פעם לא
+            יכול להיות הקריטריון שלך.</strong> רק אימות חיצוני יכול להיות.
+          </p>
+        </article>
+      </section>
+
+      <!-- ▓▓▓ ACT 5 · High-Risk Zones ▓▓▓ -->
+      <section id="risk-zones" class="scene scene--concept" data-scene-mood="ember" data-scene-act="5">
+        <div class="scene-bg-glow" aria-hidden="true"></div>
+
+        <header class="scene-header">
+          <span class="meta-chip">⚠️ Concept 03 · אזורי סיכון גבוה</span>
+          <h2 class="scene-title">
+            מתי <em>חייבים</em> במיוחד לעשות Fact-Checking?
+          </h2>
+          <p class="scene-lede">
+            יש תחומים שבהם טעות לא נשארת בגדר טעות. <strong>היא הופכת לנזק
+            אמיתי — רפואי, משפטי, פיננסי, או טכני.</strong> בתחומים האלה,
+            אימות חיצוני הוא לא בחירה — הוא חובה.
+          </p>
+        </header>
+
+        <article class="surface surface--hologram tone-grid" aria-label="חמשת אזורי הסיכון הגבוה שבהם חייבים Fact-Checking">
+          <header class="verb-matrix__header">
+            <span class="meta-chip meta-chip--ember">🚨 Five Risk Zones · חמישה אזורים קריטיים</span>
+            <h3 class="verb-matrix__title">תחומים שבהם אסור להאמין בלי לבדוק</h3>
+          </header>
+          <ol class="tone-grid__items">
+            <li class="tone-card">
+              <span class="tone-card__icon" aria-hidden="true"><svg class="icon"><use href="#icon-medical"/></svg></span>
+              <h4 class="tone-card__title">🏥 מידע רפואי</h4>
+              <p class="tone-card__effect">כי טעות יכולה להיות מסוכנת — לבריאות, לטיפול, לחיים. תמיד מתייעצים עם איש מקצוע.</p>
+            </li>
+            <li class="tone-card">
+              <span class="tone-card__icon" aria-hidden="true"><svg class="icon"><use href="#icon-gavel"/></svg></span>
+              <h4 class="tone-card__title">⚖️ מידע משפטי</h4>
+              <p class="tone-card__effect">כי חוקים משתנים. מה שהיה נכון אתמול — יכול להיות לא רלוונטי היום, או שונה במדינה אחרת.</p>
+            </li>
+            <li class="tone-card">
+              <span class="tone-card__icon" aria-hidden="true"><svg class="icon"><use href="#icon-coins"/></svg></span>
+              <h4 class="tone-card__title">💰 מידע פיננסי</h4>
+              <p class="tone-card__effect">כי כסף אמיתי מעורב. החלטות השקעה, מיסוי, או תכנון — דורשות מקור אמין ומעודכן.</p>
+            </li>
+            <li class="tone-card">
+              <span class="tone-card__icon" aria-hidden="true"><svg class="icon"><use href="#icon-code"/></svg></span>
+              <h4 class="tone-card__title">💻 קוד ותכנות</h4>
+              <p class="tone-card__effect">כי קוד לא בדוק יכול לקרוס, להיות לא מאובטח, או לגרום Bugs בפרודקשן. תמיד בודקים ומריצים.</p>
+            </li>
+            <li class="tone-card">
+              <span class="tone-card__icon" aria-hidden="true"><svg class="icon"><use href="#icon-news"/></svg></span>
+              <h4 class="tone-card__title">📰 חדשות ומידע עדכני</h4>
+              <p class="tone-card__effect">כי AI לא תמיד מעודכן בזמן אמת. אירועים אחרונים, נתונים חיים — תמיד דורשים מקור חי.</p>
+            </li>
+          </ol>
+        </article>
+
+        <article class="surface surface--portal gold-rule">
+          <span class="meta-chip meta-chip--ember">🧠 תובנה מקצועית עמוקה</span>
+          <p>
+            <strong>AI טוב מאוד ב: להאיץ גישה למידע.</strong>
+            אבל בני אדם עדיין אחראים על: <em>אימות האמת.</em>
+            זאת חלוקת עבודה בריאה — והיא לא הולכת להעלם בעתיד הקרוב.
+          </p>
+        </article>
+      </section>
+
+      <!-- ▓▓▓ ACT 6 · AI as Draft — not final ▓▓▓ -->
+      <section id="ai-as-draft" class="scene scene--concept" data-scene-mood="ember" data-scene-act="6">
+        <div class="scene-bg-glow" aria-hidden="true"></div>
+
+        <header class="scene-header">
+          <span class="meta-chip">📝 Habit 02 · Draft Generator</span>
+          <h2 class="scene-title">
+            AI כטיוטה ראשונה — <em>לא כתוצר סופי.</em>
+          </h2>
+          <p class="scene-lede">
+            וזה אחד ה־Mindsets הכי חשובים בעולם העבודה עם AI. <strong>מתחילים
+            חושבים: "Claude ייצור בשבילי את התוצאה הסופית".</strong>
+            <em>מקצוענים חושבים אחרת לגמרי.</em>
+          </p>
+        </header>
+
+        <article class="surface surface--concept surface--neural">
+          <h3 class="concept-title">
+            <span class="meta-chip meta-chip--ember">KEY IDEA</span>
+            הגישה המקצועית
+          </h3>
+
+          <div class="stratum" data-stratum="definition">
+            <span class="stratum__label">איך מקצוענים משתמשים ב־Claude</span>
+            <p>
+              הם משתמשים בו כ־<strong>Draft Generator</strong> — כלומר:
+              <em>יוצר טיוטה ראשונית.</em> לא תוצר סופי. נקודת התחלה — לא נקודת
+              סיום.
+            </p>
+          </div>
+
+          <div class="stratum" data-stratum="intuition">
+            <span class="stratum__label">🎬 למה זה כל כך חזק?</span>
+            <p>
+              כי <strong>להתחיל מאפס זה קשה.</strong> Claude יכול לייצר בסיס,
+              להציע מבנה, לפתוח כיוון, ולתת התחלה מהירה. <em>וזה הזמן הכי יקר
+              בעבודה — הזמן של הדף הריק.</em>
+            </p>
+          </div>
+
+          <div class="stratum" data-stratum="runtime">
+            <span class="stratum__label">🤖 ואז האדם נכנס לפעולה</span>
+            <p>
+              <strong>✅ עורך · ✅ משפר · ✅ בודק · ✅ מוסיף חשיבה · ✅ מוסיף ניסיון
+              אישי · ✅ מחליט מה נכון.</strong> שש פעולות שהמכונה לא עושה ולא
+              יכולה לעשות במקומו.
+            </p>
+          </div>
+        </article>
+
+        <article class="surface surface--portal gold-rule">
+          <span class="meta-chip meta-chip--ember">📚 דוגמה אמיתית</span>
+          <p>
+            Claude כותב <strong>מייל · פוסט · קוד · תוכנית עבודה.</strong>
+            משתמש מקצועי <em>לא ישר שולח.</em> הוא קורא, משנה, מתאים, בודק,
+            משפר. <strong>זה לא הססנות — זה Workflow.</strong>
+          </p>
+        </article>
+      </section>
+
+      <!-- ▓▓▓ ACT 7 · Pro Workflow — VISUAL MOMENT ▓▓▓ -->
+      <section
+        id="pro-workflow"
+        class="scene scene--concept scene--feature"
+        data-scene-mood="violet"
+        data-scene-act="7"
+        style="--feature-eyebrow:'Workflow מקצועי · PRO PIPELINE';"
+      >
+        <div class="scene-bg-glow" aria-hidden="true"></div>
+
+        <header class="scene-header">
+          <span class="meta-chip">🚀 VISUAL MOMENT · שני Workflow-ים</span>
+          <h2 class="scene-title">
+            לא <em>Generate → Publish.</em> אלא <em>Generate → Review → Improve → Finalize.</em>
+          </h2>
+          <p class="scene-lede">
+            וזה בדיוק איך עובדים מקצוענים בעולם האמיתי. <strong>שני שלבים מול
+            ארבעה. מעבר אחד מול ארבעה מעברים.</strong> ההבדל בתוצר — עצום.
+          </p>
+        </header>
+
+        <article class="surface surface--portal paradigm-frame">
+          <span class="meta-chip meta-chip--ember">🔁 Beginner vs Pro · השוואת תהליכי עבודה</span>
+
+          <div
+            class="paradigm-diagram"
+            role="img"
+            aria-label="דיאגרמת השוואה: למעלה תהליך מתחיל בן שני שלבים — Generate ואז Publish ישירות. למטה תהליך מקצועי בן ארבעה שלבים — Generate, Review, Improve, Finalize."
+          >
+            <svg class="paradigm-diagram__svg" viewBox="0 0 1000 460" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <linearGradient id="beginner-grad-72" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%"   stop-color="rgba(255,90,115,0.18)" />
+                  <stop offset="100%" stop-color="rgba(255,90,115,0.04)" />
+                </linearGradient>
+                <linearGradient id="pro-grad-72" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%"   stop-color="rgba(255,166,107,0.20)" />
+                  <stop offset="100%" stop-color="rgba(255,122,61,0.04)" />
+                </linearGradient>
+                <marker id="flow-arrow-bad-72" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+                  <path d="M0,0 L10,5 L0,10 Z" fill="rgba(255,140,160,0.95)" />
+                </marker>
+                <marker id="flow-arrow-pro-72" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+                  <path d="M0,0 L10,5 L0,10 Z" fill="rgba(255,200,140,0.95)" />
+                </marker>
+              </defs>
+
+              <!-- TOP — BEGINNER -->
+              <g>
+                <rect x="40" y="36" width="920" height="160" rx="14"
+                      fill="url(#beginner-grad-72)"
+                      stroke="rgba(255,140,160,0.7)" stroke-width="1.6" stroke-dasharray="4 4" />
+                <text x="500" y="68" text-anchor="middle" class="paradigm-eyebrow" style="fill:rgba(255,180,195,0.95);">BEGINNER · גישת המתחיל</text>
+
+                <!-- Step 1: Generate -->
+                <rect x="160" y="98" width="240" height="80" rx="14" fill="rgba(255,90,115,0.10)" stroke="rgba(255,140,160,0.95)" stroke-width="1.6" />
+                <use href="#icon-sparkle" x="270" y="112" width="20" height="20" fill="rgba(255,200,210,0.95)" />
+                <text x="280" y="148" text-anchor="middle" class="paradigm-caption" style="fill:rgba(255,200,210,0.95);" direction="rtl">Generate</text>
+                <text x="280" y="166" text-anchor="middle" class="paradigm-foot" style="fill:rgba(255,180,195,0.85);" direction="rtl">לוחצים Enter</text>
+
+                <line x1="406" y1="138" x2="596" y2="138" stroke="rgba(255,140,160,0.95)" stroke-width="2" marker-end="url(#flow-arrow-bad-72)" />
+                <text x="500" y="124" text-anchor="middle" class="paradigm-foot" style="fill:rgba(255,180,195,0.95);" direction="rtl">→ ישר →</text>
+
+                <!-- Step 2: Publish -->
+                <rect x="600" y="98" width="240" height="80" rx="14" fill="rgba(255,90,115,0.10)" stroke="rgba(255,140,160,0.95)" stroke-width="1.6" />
+                <text x="710" y="124" text-anchor="middle" class="paradigm-icon" style="fill:rgba(255,200,210,0.95);">📤</text>
+                <text x="720" y="148" text-anchor="middle" class="paradigm-caption" style="fill:rgba(255,200,210,0.95);" direction="rtl">Publish</text>
+                <text x="720" y="166" text-anchor="middle" class="paradigm-foot" style="fill:rgba(255,180,195,0.85);" direction="rtl">שולחים · מפרסמים · משתמשים</text>
+              </g>
+
+              <!-- Divider arrow -->
+              <line x1="500" y1="210" x2="500" y2="244" stroke="rgba(255,200,140,0.85)" stroke-width="1.8" stroke-dasharray="3 3" marker-end="url(#flow-arrow-pro-72)" />
+              <text x="540" y="232" text-anchor="middle" class="paradigm-caption paradigm-caption--ember" direction="rtl">המעבר לעבודה מקצועית</text>
+
+              <!-- BOTTOM — PRO (4 steps) -->
+              <g>
+                <rect x="40" y="256" width="920" height="180" rx="16"
+                      fill="url(#pro-grad-72)"
+                      stroke="rgba(255,200,140,0.95)" stroke-width="1.8" />
+                <text x="500" y="288" text-anchor="middle" class="paradigm-eyebrow paradigm-eyebrow--ember">PRO · גישת המקצוען</text>
+
+                <!-- Step 1 -->
+                <rect x="60" y="318" width="190" height="92" rx="12" fill="rgba(255,166,107,0.14)" stroke="rgba(255,200,140,0.95)" stroke-width="1.6" />
+                <use href="#icon-sparkle" x="146" y="330" width="20" height="20" fill="rgba(255,232,204,0.95)" />
+                <text x="155" y="368" text-anchor="middle" class="paradigm-caption paradigm-caption--ember" direction="rtl">Generate</text>
+                <text x="155" y="388" text-anchor="middle" class="paradigm-foot paradigm-foot--ember" direction="rtl">יצירת טיוטה</text>
+
+                <line x1="252" y1="364" x2="284" y2="364" stroke="rgba(255,200,140,0.95)" stroke-width="1.8" marker-end="url(#flow-arrow-pro-72)" />
+
+                <!-- Step 2 -->
+                <rect x="288" y="318" width="190" height="92" rx="12" fill="rgba(255,166,107,0.14)" stroke="rgba(255,200,140,0.95)" stroke-width="1.6" />
+                <use href="#icon-eye" x="374" y="330" width="20" height="20" fill="none" stroke="rgba(255,232,204,0.95)" />
+                <text x="383" y="368" text-anchor="middle" class="paradigm-caption paradigm-caption--ember" direction="rtl">Review</text>
+                <text x="383" y="388" text-anchor="middle" class="paradigm-foot paradigm-foot--ember" direction="rtl">קריאה · בדיקה</text>
+
+                <line x1="480" y1="364" x2="512" y2="364" stroke="rgba(255,200,140,0.95)" stroke-width="1.8" marker-end="url(#flow-arrow-pro-72)" />
+
+                <!-- Step 3 -->
+                <rect x="516" y="318" width="190" height="92" rx="12" fill="rgba(255,166,107,0.14)" stroke="rgba(255,200,140,0.95)" stroke-width="1.6" />
+                <use href="#icon-edit" x="602" y="330" width="20" height="20" fill="none" stroke="rgba(255,232,204,0.95)" />
+                <text x="611" y="368" text-anchor="middle" class="paradigm-caption paradigm-caption--ember" direction="rtl">Improve</text>
+                <text x="611" y="388" text-anchor="middle" class="paradigm-foot paradigm-foot--ember" direction="rtl">עריכה · התאמה אישית</text>
+
+                <line x1="708" y1="364" x2="740" y2="364" stroke="rgba(255,200,140,0.95)" stroke-width="1.8" marker-end="url(#flow-arrow-pro-72)" />
+
+                <!-- Step 4 -->
+                <rect x="744" y="318" width="196" height="92" rx="12" fill="rgba(255,166,107,0.18)" stroke="rgba(255,200,140,0.95)" stroke-width="1.8" />
+                <use href="#icon-shield" x="833" y="330" width="20" height="20" fill="none" stroke="rgba(255,232,204,0.95)" />
+                <text x="842" y="368" text-anchor="middle" class="paradigm-caption paradigm-caption--ember" direction="rtl">Finalize</text>
+                <text x="842" y="388" text-anchor="middle" class="paradigm-foot paradigm-foot--ember" direction="rtl">תוצר אחראי · מוכן</text>
+              </g>
+            </svg>
+          </div>
+
+          <p class="paradigm-frame__caption">
+            <strong>Generate → Review → Improve → Finalize.</strong> ארבעה שלבים
+            במקום שניים. <em>וזה בדיוק איך עובדים מקצוענים בעולם האמיתי.</em>
+            כל שלב מוסיף משהו שהמכונה לבדה לא יכולה להוסיף — שיקול דעת, ניסיון
+            אישי, ואחריות.
+          </p>
+        </article>
+      </section>
+
+      <!-- ▓▓▓ ACT 8 · Critical Thinking ▓▓▓ -->
+      <section id="critical-thinking" class="scene scene--concept" data-scene-mood="ember" data-scene-act="8">
+        <div class="scene-bg-glow" aria-hidden="true"></div>
+
+        <header class="scene-header">
+          <span class="meta-chip">🧠 Habit 03 · Critical Thinking</span>
+          <h2 class="scene-title">
+            פיתוח <em>חשיבה ביקורתית</em> מול תשובות AI.
+          </h2>
+          <p class="scene-lede">
+            וזה אולי החלק הכי חשוב בפרק כולו. <strong>היכולת לשאול שאלות, לבדוק
+            מידע, להטיל ספק, לחשוב עצמאית, ולא לקבל הכל אוטומטית.</strong>
+            וזה נהיה קריטי בעידן ה־AI — דווקא כי התשובות הפכו מהירות, מנוסחות
+            יפה, ומשכנעות מאוד.
+          </p>
+        </header>
+
+        <article class="surface surface--concept surface--neural">
+          <h3 class="concept-title">
+            <span class="meta-chip meta-chip--ember">⚠️ הסכנה</span>
+            שהמוח יפסיק לבדוק
+          </h3>
+
+          <div class="stratum" data-stratum="definition">
+            <span class="stratum__label">משתמש פסיבי אומר</span>
+            <p>
+              <strong>"Claude אמר — אז זה נכון."</strong> נקודה. בלי בדיקה,
+              בלי שאלה, בלי ספק. <em>זה הקיצור הכי מסוכן שיש.</em>
+            </p>
+          </div>
+
+          <div class="stratum" data-stratum="intuition">
+            <span class="stratum__label">משתמש מקצועי שואל</span>
+            <p>
+              <strong>✅ איך הוא הגיע לזה? ✅ האם זה הגיוני? ✅ האם יש מקור?
+              ✅ האם יש Exceptions? ✅ מה החסרונות? ✅ האם אפשר לבדוק את זה?</strong>
+              שש שאלות שמשנות את המעמד של כל תשובה.
+            </p>
+          </div>
+
+          <div class="stratum" data-stratum="runtime">
+            <span class="stratum__label">🧠 המטרה</span>
+            <p>
+              לא <strong>להחליף</strong> חשיבה אנושית. אלא
+              <strong>להעצים</strong> אותה. AI הוא לא מוח חלופי —
+              <em>הוא מערכת שמרחיבה ומאיצה את החשיבה האנושית.</em>
+            </p>
+          </div>
+        </article>
+      </section>
+
+      <!-- ▓▓▓ ACT 9 · Smart Questions Funnel — VISUAL MOMENT ▓▓▓ -->
+      <section
+        id="smart-questions"
+        class="scene scene--concept scene--feature"
+        data-scene-mood="violet"
+        data-scene-act="9"
+        style="--feature-eyebrow:'משפך החשיבה · CRITICAL FUNNEL';"
+      >
+        <div class="scene-bg-glow" aria-hidden="true"></div>
+
+        <header class="scene-header">
+          <span class="meta-chip">🎯 VISUAL MOMENT · שאלות שמחזקות חשיבה</span>
+          <h2 class="scene-title">
+            במקום <em>"מה הפתרון הכי טוב?"</em> — לשאול <em>"מה היתרונות והחסרונות של כל גישה?"</em>
+          </h2>
+          <p class="scene-lede">
+            <strong>זה ניסוח קטן שמאלץ ניתוח גדול.</strong> כי הוא דורש מהמודל
+            להציג חשיבה — ומאלץ אותך לקרוא, להשוות, ולנתח. <em>ניסוח חכם
+            מייצר תהליך חכם.</em>
+          </p>
+        </header>
+
+        <article class="surface surface--portal paradigm-frame">
+          <span class="meta-chip meta-chip--ember">🌪️ Critical Thinking Funnel · משפך השאלות</span>
+
+          <div
+            class="paradigm-diagram"
+            role="img"
+            aria-label="משפך חשיבה ביקורתית: תשובת AI נכנסת מלמעלה, עוברת דרך 6 שאלות סינון — איך הגעת לזה? האם זה הגיוני? יש מקור? יש Exceptions? מה החסרונות? אפשר לבדוק? — ויוצאת מלמטה כתובנה מאומתת."
+          >
+            <svg class="paradigm-diagram__svg" viewBox="0 0 1000 540" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <linearGradient id="funnel-grad-72" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%"   stop-color="rgba(255,166,107,0.22)" />
+                  <stop offset="100%" stop-color="rgba(255,122,61,0.04)" />
+                </linearGradient>
+                <marker id="funnel-arrow-72" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+                  <path d="M0,0 L10,5 L0,10 Z" fill="rgba(255,200,140,0.95)" />
+                </marker>
+                <marker id="funnel-arrow-final-72" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+                  <path d="M0,0 L10,5 L0,10 Z" fill="rgba(160,232,200,0.95)" />
+                </marker>
+              </defs>
+
+              <!-- INPUT — AI Answer (top, wide) -->
+              <rect x="240" y="30" width="520" height="68" rx="14" fill="rgba(168,164,176,0.10)" stroke="rgba(168,164,176,0.65)" stroke-width="1.4" stroke-dasharray="4 4" />
+              <use href="#icon-chat" x="488" y="42" width="22" height="22" fill="none" stroke="rgba(232,228,224,0.95)" />
+              <text x="500" y="86" text-anchor="middle" class="paradigm-caption paradigm-caption--muted" direction="rtl">תשובת AI · נכנסת למשפך</text>
+
+              <line x1="500" y1="106" x2="500" y2="138" stroke="rgba(255,200,140,0.95)" stroke-width="1.8" marker-end="url(#funnel-arrow-72)" />
+
+              <!-- Funnel container -->
+              <path d="M180 144 L820 144 L640 460 L360 460 Z" fill="url(#funnel-grad-72)" stroke="rgba(255,200,140,0.95)" stroke-width="1.8" />
+              <text x="500" y="172" text-anchor="middle" class="paradigm-eyebrow paradigm-eyebrow--ember">6 SHARP QUESTIONS · שש שאלות סינון</text>
+
+              <!-- 6 Questions inside funnel -->
+              <g>
+                <text x="280" y="208" text-anchor="middle" class="paradigm-caption paradigm-caption--ember" direction="rtl">1 · איך הוא הגיע לזה?</text>
+                <text x="720" y="208" text-anchor="middle" class="paradigm-caption paradigm-caption--ember" direction="rtl">2 · האם זה הגיוני?</text>
+
+                <text x="305" y="258" text-anchor="middle" class="paradigm-caption paradigm-caption--ember" direction="rtl">3 · האם יש מקור?</text>
+                <text x="695" y="258" text-anchor="middle" class="paradigm-caption paradigm-caption--ember" direction="rtl">4 · יש Exceptions?</text>
+
+                <text x="335" y="308" text-anchor="middle" class="paradigm-caption paradigm-caption--ember" direction="rtl">5 · מה החסרונות?</text>
+                <text x="665" y="308" text-anchor="middle" class="paradigm-caption paradigm-caption--ember" direction="rtl">6 · אפשר לבדוק?</text>
+
+                <line x1="220" y1="358" x2="780" y2="358" stroke="rgba(255,200,140,0.45)" stroke-width="1" stroke-dasharray="2 4" />
+                <text x="500" y="382" text-anchor="middle" class="paradigm-foot paradigm-foot--ember" direction="rtl">השאלות הללו מאלצות את המוח שלך לחזור להיות פעיל</text>
+                <text x="500" y="406" text-anchor="middle" class="paradigm-foot paradigm-foot--ember" direction="rtl">לא צרכן של תשובות — אלא בודק שלהן</text>
+                <text x="500" y="436" text-anchor="middle" class="paradigm-foot paradigm-foot--ember" direction="rtl">תוך כדי בדיקה — אתה לומד טוב יותר</text>
+              </g>
+
+              <line x1="500" y1="466" x2="500" y2="488" stroke="rgba(160,232,200,0.95)" stroke-width="1.8" marker-end="url(#funnel-arrow-final-72)" />
+
+              <!-- OUTPUT — Verified Insight -->
+              <rect x="320" y="492" width="360" height="40" rx="14" fill="rgba(107,212,160,0.18)" stroke="rgba(160,232,200,0.95)" stroke-width="1.8" />
+              <use href="#icon-shield" x="490" y="500" width="20" height="20" fill="none" stroke="rgba(180,250,220,0.95)" />
+              <text x="500" y="520" text-anchor="middle" class="paradigm-caption" style="fill:rgba(180,250,220,0.95);" direction="rtl">תובנה מאומתת · עברה ביקורת</text>
+            </svg>
+          </div>
+
+          <p class="paradigm-frame__caption">
+            <strong>שש שאלות חדות מספיקות כדי לסנן כל תשובה.</strong>
+            <em>הן לא מאטות אותך — הן הופכות אותך לעובד טוב יותר.</em>
+            וזה הבסיס של כל שיחת AI מקצועית: לא לקבל ישר — אלא לעבור דרך
+            המשפך.
+          </p>
+        </article>
+
+        <article class="surface surface--portal iron-law">
+          <span class="meta-chip meta-chip--ember">📌 The Question Flip · הכלל</span>
+
+          <div class="iron-law__pair">
+            <div class="iron-law__cell iron-law__cell--bad">
+              <span class="iron-law__verdict">"מה הפתרון הכי טוב?"</span>
+              <span class="iron-law__arrow" aria-hidden="true">→</span>
+              <span class="iron-law__result">תשובה אחת · ללא ניתוח</span>
+            </div>
+            <div class="iron-law__cell iron-law__cell--good">
+              <span class="iron-law__verdict">"מה היתרונות והחסרונות של כל גישה?"</span>
+              <span class="iron-law__arrow" aria-hidden="true">→</span>
+              <span class="iron-law__result">השוואה · ניתוח · הבנה עמוקה</span>
+            </div>
+          </div>
+
+          <p class="iron-law__caption">
+            <strong>📌 REMEMBER:</strong> ניסוח חכם של שאלה — מאלץ חשיבה, השוואה,
+            ניתוח, והבנה עמוקה יותר. <em>לא כל ניסוח מוביל לאותה איכות תשובה.</em>
+          </p>
+        </article>
+      </section>
+
+      <!-- ▓▓▓ ACT 10 · The AI Paradox ▓▓▓ -->
+      <section id="ai-paradox" class="scene scene--concept" data-scene-mood="ember" data-scene-act="10">
+        <div class="scene-bg-glow" aria-hidden="true"></div>
+
+        <header class="scene-header">
+          <span class="meta-chip">🎬 Concept 04 · The Paradox</span>
+          <h2 class="scene-title">
+            ככל שה־AI נהיה <em>חכם יותר</em> — כך החשיבה הביקורתית האנושית
+            <em>נהיית חשובה יותר.</em>
+          </h2>
+          <p class="scene-lede">
+            וזה פרדוקס מעניין שעומד בלב הפרק. <strong>אינטואיטיבית — חשבנו
+            שהמכונות החכמות יחליפו את המוח האנושי.</strong>
+            <em>בפועל — הן מאלצות אותו להיות חד יותר מאי פעם.</em>
+          </p>
+        </header>
+
+        <article class="surface surface--portal paradigm-frame">
+          <span class="meta-chip meta-chip--ember">↗ The Paradox · שני קווים שעולים יחד</span>
+
+          <div
+            class="paradigm-diagram"
+            role="img"
+            aria-label="גרף הפרדוקס: ציר X — הזמן/יכולת AI. ציר Y — חשיבות. שני קווים עולים יחד — קו AI Capability עולה תלול, וקו Critical Thinking Importance עולה איתו במקביל."
+          >
+            <svg class="paradigm-diagram__svg" viewBox="0 0 1000 460" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <linearGradient id="ai-line-grad-72" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%"   stop-color="rgba(168,164,176,0.6)" />
+                  <stop offset="100%" stop-color="rgba(255,166,107,0.95)" />
+                </linearGradient>
+                <linearGradient id="ct-line-grad-72" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%"   stop-color="rgba(168,164,176,0.6)" />
+                  <stop offset="100%" stop-color="rgba(160,232,200,0.95)" />
+                </linearGradient>
+              </defs>
+
+              <!-- Plot frame -->
+              <rect x="80" y="60" width="840" height="320" rx="14" fill="rgba(28,28,38,0.35)" stroke="rgba(255,200,140,0.4)" stroke-width="1.2" />
+
+              <!-- Y-axis -->
+              <line x1="120" y1="80" x2="120" y2="360" stroke="rgba(245,241,236,0.4)" stroke-width="1.2" />
+              <text x="100" y="86" text-anchor="end" class="paradigm-foot paradigm-foot--ember">חשיבות</text>
+              <text x="100" y="364" text-anchor="end" class="paradigm-foot paradigm-foot--ember">0</text>
+
+              <!-- X-axis -->
+              <line x1="120" y1="360" x2="880" y2="360" stroke="rgba(245,241,236,0.4)" stroke-width="1.2" />
+              <text x="500" y="394" text-anchor="middle" class="paradigm-foot paradigm-foot--ember">→ זמן · יכולת AI גוברת</text>
+
+              <!-- AI Capability line (rises) -->
+              <path d="M 120 320 Q 300 280 460 200 T 880 90" fill="none" stroke="url(#ai-line-grad-72)" stroke-width="3.2" stroke-linecap="round" />
+              <circle cx="880" cy="90" r="6" fill="rgba(255,200,140,0.95)" />
+              <text x="900" y="84" text-anchor="start" class="paradigm-caption paradigm-caption--ember" direction="rtl">יכולת AI</text>
+              <text x="900" y="100" text-anchor="start" class="paradigm-foot paradigm-foot--ember" direction="rtl">↗ עולה תלול</text>
+
+              <!-- Critical Thinking line (also rises) -->
+              <path d="M 120 330 Q 300 310 460 240 T 880 130" fill="none" stroke="url(#ct-line-grad-72)" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="6 4" />
+              <circle cx="880" cy="130" r="6" fill="rgba(160,232,200,0.95)" />
+              <text x="900" y="124" text-anchor="start" class="paradigm-caption" style="fill:rgba(180,250,220,0.95);" direction="rtl">חשיבה ביקורתית</text>
+              <text x="900" y="140" text-anchor="start" class="paradigm-foot" style="fill:rgba(160,232,200,0.85);" direction="rtl">↗ עולה יחד איתה</text>
+
+              <!-- Annotations — past/present/future -->
+              <line x1="200" y1="80" x2="200" y2="360" stroke="rgba(245,241,236,0.18)" stroke-width="1" stroke-dasharray="2 4" />
+              <text x="200" y="78" text-anchor="middle" class="paradigm-foot paradigm-foot--muted" direction="rtl">פעם</text>
+              <text x="200" y="378" text-anchor="middle" class="paradigm-foot paradigm-foot--muted" direction="rtl">מחשבים פשוטים</text>
+
+              <line x1="500" y1="80" x2="500" y2="360" stroke="rgba(245,241,236,0.22)" stroke-width="1" stroke-dasharray="2 4" />
+              <text x="500" y="78" text-anchor="middle" class="paradigm-foot paradigm-foot--ember" direction="rtl">היום</text>
+              <text x="500" y="378" text-anchor="middle" class="paradigm-foot paradigm-foot--ember" direction="rtl">LLMs כמו Claude</text>
+
+              <line x1="800" y1="80" x2="800" y2="360" stroke="rgba(245,241,236,0.18)" stroke-width="1" stroke-dasharray="2 4" />
+              <text x="800" y="78" text-anchor="middle" class="paradigm-foot paradigm-foot--muted" direction="rtl">בעתיד</text>
+              <text x="800" y="378" text-anchor="middle" class="paradigm-foot paradigm-foot--muted" direction="rtl">מערכות עוד יותר חכמות</text>
+
+              <!-- Caption -->
+              <text x="500" y="430" text-anchor="middle" class="paradigm-foot paradigm-foot--ember" direction="rtl">שני הקווים עולים יחד · הם לא תחליף — הם פרטנרים</text>
+            </svg>
+          </div>
+
+          <p class="paradigm-frame__caption">
+            <strong>זה הפרדוקס:</strong> ככל שמודלי AI נעשים חכמים, משכנעים, וטבעיים
+            יותר — <em>החשיבה הביקורתית של בני אדם הופכת חיונית יותר.</em>
+            כי המחיר של "להפסיק לחשוב" — עולה גם הוא.
+          </p>
+        </article>
+
+        <article class="surface surface--portal gold-rule">
+          <span class="meta-chip meta-chip--ember">🚀 התובנה הגדולה של הפרק</span>
+          <p>
+            <strong>Claude הוא לא "מוח חלופי".</strong>
+            הוא <em>מערכת שמרחיבה ומאיצה את החשיבה האנושית.</em>
+            כאשר עובדים איתו <strong>בצורה ביקורתית, אחראית, ומקצועית.</strong>
+            האנשים שיפיקו הכי הרבה ערך מ־AI בעתיד — לא יהיו אלה שלוחצים הכי
+            מהר על Generate, אלא אלה שיודעים <em>לבדוק, לחשוב, לנתח, לשפר,
+            ולהפעיל שיקול דעת.</em>
+          </p>
+        </article>
+      </section>
+
+      <!-- ▓▓▓ ACT 11 · Knowledge Constellation Summary ▓▓▓ -->
+      <section id="summary-holographic" class="scene scene--summary" data-scene-mood="ember" data-scene-act="11">
+        <div class="scene-bg-glow" aria-hidden="true"></div>
+
+        <header class="scene-header scene-header--centered">
+          <span class="meta-chip meta-chip--ember">🎓 Summary · סיכום הפרק</span>
+          <h2 class="scene-title">
+            מה שלמדנו <em>בפרק 7.2.</em>
+          </h2>
+          <p class="scene-lede">
+            ששת הקונספטים שלמדת בפרק הזה — סובבים סביב מרכז אחד:
+            <strong>איך לעבוד נכון, אחראי, ומקצועי עם AI.</strong>
+          </p>
+        </header>
+
+        <article class="surface surface--portal constellation-frame">
+          <span class="meta-chip meta-chip--ember">🌌 Knowledge Constellation · קונסטלציית הידע</span>
+
+          <div
+            class="constellation"
+            role="img"
+            aria-label="קונסטלציה רדיאלית של 6 קונספטים שלמדת בפרק 7.2, סובבים סביב מרכז 'עבודה אחראית עם AI'."
+          >
+            <svg class="constellation-svg" viewBox="0 0 1000 800" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <radialGradient id="hub-glow-7-2" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%"   stop-color="rgba(255,200,140,0.55)" />
+                  <stop offset="55%"  stop-color="rgba(255,166,107,0.18)" />
+                  <stop offset="100%" stop-color="rgba(255,166,107,0)" />
+                </radialGradient>
+                <radialGradient id="node-glow-7-2" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%"   stop-color="rgba(255,200,140,0.5)" />
+                  <stop offset="100%" stop-color="rgba(255,166,107,0)" />
+                </radialGradient>
+              </defs>
+
+              <circle cx="500" cy="380" r="120" fill="url(#hub-glow-7-2)" />
+
+              <line class="constellation-line" x1="500" y1="380" x2="500" y2="100" />
+              <line class="constellation-line" x1="500" y1="380" x2="742" y2="240" />
+              <line class="constellation-line" x1="500" y1="380" x2="742" y2="520" />
+              <line class="constellation-line" x1="500" y1="380" x2="500" y2="660" />
+              <line class="constellation-line" x1="500" y1="380" x2="258" y2="520" />
+              <line class="constellation-line" x1="500" y1="380" x2="258" y2="240" />
+
+              <circle class="constellation-hub__ring" cx="500" cy="380" r="92" />
+
+              <g class="constellation-hub">
+                <circle class="constellation-hub__core" cx="500" cy="380" r="72" />
+                <text x="500" y="372" text-anchor="middle" class="constellation-hub__label">RESPONSIBLE · AI</text>
+                <text x="500" y="396" text-anchor="middle" class="constellation-hub__sublabel" direction="rtl">פרק 7.2 — עבודה נכונה</text>
+              </g>
+
+              <!-- Node 01 — top -->
+              <g class="constellation-node">
+                <circle class="constellation-node__halo" cx="500" cy="100" r="44" fill="url(#node-glow-7-2)" />
+                <circle class="constellation-node__circle" cx="500" cy="100" r="28" />
+                <text x="500" y="106" text-anchor="middle" class="constellation-node__num">01</text>
+                <text x="500" y="60" text-anchor="middle" class="constellation-node__label" direction="rtl">Fact-Checking · אימות</text>
+              </g>
+              <!-- Node 02 — top-right -->
+              <g class="constellation-node">
+                <circle class="constellation-node__halo" cx="742" cy="240" r="42" fill="url(#node-glow-7-2)" />
+                <circle class="constellation-node__circle" cx="742" cy="240" r="28" />
+                <text x="742" y="246" text-anchor="middle" class="constellation-node__num">02</text>
+                <text x="742" y="200" text-anchor="middle" class="constellation-node__label" direction="rtl">Confidence ≠ Accuracy</text>
+              </g>
+              <!-- Node 03 — bottom-right -->
+              <g class="constellation-node">
+                <circle class="constellation-node__halo" cx="742" cy="520" r="42" fill="url(#node-glow-7-2)" />
+                <circle class="constellation-node__circle" cx="742" cy="520" r="28" />
+                <text x="742" y="526" text-anchor="middle" class="constellation-node__num">03</text>
+                <text x="742" y="578" text-anchor="middle" class="constellation-node__label" direction="rtl">AI כטיוטה ראשונה</text>
+              </g>
+              <!-- Node 04 — bottom -->
+              <g class="constellation-node">
+                <circle class="constellation-node__halo" cx="500" cy="660" r="42" fill="url(#node-glow-7-2)" />
+                <circle class="constellation-node__circle" cx="500" cy="660" r="28" />
+                <text x="500" y="666" text-anchor="middle" class="constellation-node__num">04</text>
+                <text x="500" y="718" text-anchor="middle" class="constellation-node__label" direction="rtl">Generate→Review→Improve→Finalize</text>
+              </g>
+              <!-- Node 05 — bottom-left -->
+              <g class="constellation-node">
+                <circle class="constellation-node__halo" cx="258" cy="520" r="42" fill="url(#node-glow-7-2)" />
+                <circle class="constellation-node__circle" cx="258" cy="520" r="28" />
+                <text x="258" y="526" text-anchor="middle" class="constellation-node__num">05</text>
+                <text x="258" y="578" text-anchor="middle" class="constellation-node__label" direction="rtl">חשיבה ביקורתית</text>
+              </g>
+              <!-- Node 06 — top-left -->
+              <g class="constellation-node">
+                <circle class="constellation-node__halo" cx="258" cy="240" r="42" fill="url(#node-glow-7-2)" />
+                <circle class="constellation-node__circle" cx="258" cy="240" r="28" />
+                <text x="258" y="246" text-anchor="middle" class="constellation-node__num">06</text>
+                <text x="258" y="200" text-anchor="middle" class="constellation-node__label" direction="rtl">להעצים — לא להחליף</text>
+              </g>
+            </svg>
+          </div>
+
+          <ol class="constellation-list" aria-label="ששת הקונספטים — תיאור מלא">
+            <li class="constellation-list__item">
+              <span class="constellation-list__num">01</span>
+              <p class="constellation-list__text"><strong>Fact-Checking הוא תהליך של אימות מידע</strong> — באמצעות מקורות נוספים, תיעוד רשמי, GitHub, Reviews, ובדיקה עצמאית. זה ההרגל הכי חשוב בעולם ה־AI.</p>
+            </li>
+            <li class="constellation-list__item">
+              <span class="constellation-list__num">02</span>
+              <p class="constellation-list__text"><strong>Confidence ≠ Accuracy.</strong> הביטחון של Claude לא קשור לדיוק שלו. תשובה שנשמעת בטוחה — לא בהכרח נכונה. הטון אף פעם לא הקריטריון.</p>
+            </li>
+            <li class="constellation-list__item">
+              <span class="constellation-list__num">03</span>
+              <p class="constellation-list__text"><strong>AI כטיוטה ראשונה — לא כתוצר סופי.</strong> Claude הוא Draft Generator שמייצר נקודת התחלה. האדם עורך, משפר, בודק, מוסיף ניסיון, ומחליט.</p>
+            </li>
+            <li class="constellation-list__item">
+              <span class="constellation-list__num">04</span>
+              <p class="constellation-list__text"><strong>Workflow מקצועי: Generate → Review → Improve → Finalize.</strong> ארבעה שלבים במקום שניים. כל שלב מוסיף שיקול דעת אנושי שהמכונה לא יכולה להחליף.</p>
+            </li>
+            <li class="constellation-list__item">
+              <span class="constellation-list__num">05</span>
+              <p class="constellation-list__text"><strong>חשיבה ביקורתית — לשאול שאלות, לבדוק, להטיל ספק.</strong> שש שאלות חדות (איך הגעת? הגיוני? מקור? Exceptions? חסרונות? אפשר לבדוק?) הופכות צריכה ביקורת.</p>
+            </li>
+            <li class="constellation-list__item">
+              <span class="constellation-list__num">06</span>
+              <p class="constellation-list__text"><strong>AI לא מחליף חשיבה אנושית — הוא הופך אותה לחשובה יותר מאי פעם.</strong> הפרדוקס: ככל שהמודל חכם יותר, החשיבה הביקורתית של המשתמש קריטית יותר.</p>
+            </li>
+          </ol>
+        </article>
+
+        <article class="surface surface--hologram next-chapter-teaser">
+          <span class="meta-chip">🚀 The Big Insight · התובנה הגדולה</span>
+          <p>
+            עכשיו שאתה יודע <strong>איך לעבוד נכון, אחראי, ומקצועי עם AI</strong> —
+            זכור: AI לא מוריד את החשיבות של חשיבה אנושית. <em>הוא הופך אותה
+            לחשובה יותר מאי פעם.</em>
+          </p>
+        </article>
+      </section>
+
+      <!-- ▓▓▓ ACT 12 · OWNERSHIP CHAMBER ▓▓▓ -->
+      <section
+        id="ownership-chamber"
+        class="scene scene--ownership ownership-chamber"
+        data-scene-mood="violet"
+        data-scene-act="12"
+      >
+        <div class="scene-bg-glow" aria-hidden="true"></div>
+
+        <div class="ownership-chamber__atmosphere" aria-hidden="true">
+          <div class="ownership-chamber__seal-ring ownership-chamber__seal-ring--outer"></div>
+          <div class="ownership-chamber__seal-ring ownership-chamber__seal-ring--mid"></div>
+          <div class="ownership-chamber__seal-ring ownership-chamber__seal-ring--inner"></div>
+          <div class="ownership-chamber__spark"></div>
+        </div>
+
+        <div class="completion-seal" role="status" aria-label="השיעור הושלם">
+          <div class="completion-seal__badge" aria-hidden="true">
+            <svg class="icon"><use href="#icon-check"/></svg>
+          </div>
+          <h3 class="completion-seal__title">סיימת את השיעור</h3>
+          <p class="completion-seal__subtitle">13 / 13 קונספטים נטענו · המסע הושלם</p>
+          <div class="completion-seal__divider" aria-hidden="true"></div>
+        </div>
+
+        <header class="scene-header scene-header--centered">
+          <span class="meta-chip">חתימת בעלות</span>
+          <h2 class="scene-title">המחבר של השיעור</h2>
+        </header>
+
+        <div class="signature-glyph" aria-label="חתימה הולוגרפית של היוצר">
+          <span class="signature-glyph__char">י</span>
+          <span class="signature-glyph__char">ו</span>
+          <span class="signature-glyph__char">ב</span>
+          <span class="signature-glyph__char">ל</span>
+          <span class="signature-glyph__space" aria-hidden="true"></span>
+          <span class="signature-glyph__char">ז</span>
+          <span class="signature-glyph__char">כ</span>
+          <span class="signature-glyph__char">א</span>
+          <span class="signature-glyph__char">י</span>
+        </div>
+
+        <p class="ownership-name">יובל זכאי</p>
+
+        <ul class="ownership-contact" aria-label="פרטי קשר של היוצר">
+          <li>
+            <a class="meta-chip meta-chip--ember ownership-contact__chip" href="mailto:yuvalzakay25@gmail.com">
+              yuvalzakay25@gmail.com
+            </a>
+          </li>
+          <li>
+            <a class="meta-chip meta-chip--ember ownership-contact__chip" href="tel:+972533339341">
+              053-3339341
+            </a>
+          </li>
+        </ul>
+
+        <article class="surface surface--hologram copyright-seal">
+          <p class="copyright-seal__year">© 2026</p>
+          <p class="copyright-seal__clause">
+            כל הזכויות שמורות ליובל זכאי. אסור לשכפל, להפיץ או ללמד מחומר זה
+            ללא רישיון בכתב מהיוצר.
+          </p>
+          <p class="copyright-seal__sub">
+            השיעור הוא חלק מהקורס "Claude 101" — Module 7 · Lesson 7.2 · איך לעבוד נכון עם Claude.
+          </p>
+        </article>
+      </section>
+    </main>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+       SCROLL-RETURN BEACON
+       ═══════════════════════════════════════════════════════════════════ -->
+    <button class="scroll-return" type="button" data-state="hidden" aria-label="חזרה לראש השיעור" title="חזרה לראש השיעור">
+      <span class="scroll-return__ring" aria-hidden="true"></span>
+      <span class="scroll-return__halo" aria-hidden="true"></span>
+      <svg class="scroll-return__glyph" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 19 V6 M6 12 L12 6 L18 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </button>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+    <script src="./script.js" defer></script>
+  </body>
+</html>

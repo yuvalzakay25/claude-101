@@ -1,0 +1,1289 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta
+      name="description"
+      content="סילבוס Claude 101 · Course Syllabus — 8 פרקים · 24 שיעורים · מסע מלא מהמושג הבסיסי ועד החשיבה המתקדמת על AI."
+    />
+
+    <title>סילבוס · Claude 101 — Course Syllabus</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./print.css" media="print" />
+  </head>
+
+  <body data-mood="ember" data-hud-revealed="false">
+    <!-- ═══════════════════════════════════════════════════════════════════
+       SVG ICON SPRITE
+       ═══════════════════════════════════════════════════════════════════ -->
+    <svg class="icon-sprite" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden;">
+      <defs>
+        <symbol id="icon-brain" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"
+            d="M9 4a3 3 0 0 0-3 3v0a2.5 2.5 0 0 0-2 4 3 3 0 0 0 0 5 2.5 2.5 0 0 0 2 4 3 3 0 0 0 3 3v-15Z M15 4a3 3 0 0 1 3 3v0a2.5 2.5 0 0 1 2 4 3 3 0 0 1 0 5 2.5 2.5 0 0 1-2 4 3 3 0 0 1-3 3v-15Z M9 12h6 M11 8h2 M11 16h2"/>
+        </symbol>
+        <symbol id="icon-target" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <circle cx="12" cy="12" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <circle cx="12" cy="12" r="2" fill="currentColor"/>
+        </symbol>
+        <symbol id="icon-bolt" viewBox="0 0 24 24">
+          <path fill="currentColor" d="M14 2 L4 14 L10.5 14 L9 22 L20 9.5 L13 9.5 Z"/>
+        </symbol>
+        <symbol id="icon-cycle" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"
+            d="M3 12 A9 9 0 0 1 19 6 M19 3 V6 H16 M21 12 A9 9 0 0 1 5 18 M5 21 V18 H8"/>
+        </symbol>
+        <symbol id="icon-chat" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"
+            d="M4 5 H20 A1 1 0 0 1 21 6 V16 A1 1 0 0 1 20 17 H10 L6 21 V17 H4 A1 1 0 0 1 3 16 V6 A1 1 0 0 1 4 5 Z"/>
+          <line x1="7" y1="9.5" x2="17" y2="9.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          <line x1="7" y1="13" x2="14" y2="13" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        </symbol>
+        <symbol id="icon-document" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"
+            d="M6 3 H14 L18 7 V21 H6 Z M14 3 V7 H18"/>
+          <line x1="9" y1="11" x2="15" y2="11" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          <line x1="9" y1="14" x2="15" y2="14" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          <line x1="9" y1="17" x2="13" y2="17" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        </symbol>
+        <symbol id="icon-window" viewBox="0 0 24 24">
+          <rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <line x1="3" y1="9" x2="21" y2="9" stroke="currentColor" stroke-width="1.4"/>
+          <line x1="12" y1="9" x2="12" y2="20" stroke="currentColor" stroke-width="1.4"/>
+        </symbol>
+        <symbol id="icon-scope" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="6" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <line x1="15.5" y1="15.5" x2="20" y2="20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          <line x1="8" y1="11" x2="14" y2="11" stroke="currentColor" stroke-width="1.4"/>
+          <line x1="11" y1="8" x2="11" y2="14" stroke="currentColor" stroke-width="1.4"/>
+        </symbol>
+        <symbol id="icon-alert" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M12 3 L22 20 H2 Z"/>
+          <line x1="12" y1="10" x2="12" y2="14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="12" cy="17" r="1" fill="currentColor"/>
+        </symbol>
+        <symbol id="icon-warning" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <line x1="12" y1="7" x2="12" y2="13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="12" cy="16.5" r="1" fill="currentColor"/>
+        </symbol>
+        <symbol id="icon-robot" viewBox="0 0 24 24">
+          <rect x="5" y="7" width="14" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <line x1="12" y1="3" x2="12" y2="7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <circle cx="12" cy="3" r="1.2" fill="currentColor"/>
+          <circle cx="9" cy="12" r="1.2" fill="currentColor"/>
+          <circle cx="15" cy="12" r="1.2" fill="currentColor"/>
+          <line x1="9" y1="16" x2="15" y2="16" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        </symbol>
+        <symbol id="icon-sparkle" viewBox="0 0 24 24">
+          <path fill="currentColor" d="M12 2 L13 10 L22 12 L13 14 L12 22 L11 14 L2 12 L11 10 Z"/>
+        </symbol>
+        <symbol id="icon-globe" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <ellipse cx="12" cy="12" rx="4" ry="9" fill="none" stroke="currentColor" stroke-width="1.4"/>
+          <line x1="3" y1="12" x2="21" y2="12" stroke="currentColor" stroke-width="1.4"/>
+        </symbol>
+        <symbol id="icon-check" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+            d="M4 12.5 L9.5 18 L20 6"/>
+        </symbol>
+        <symbol id="icon-x" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            d="M6 6 L18 18 M18 6 L6 18"/>
+        </symbol>
+        <symbol id="icon-grad" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"
+            d="M2 9 L12 4 L22 9 L12 14 Z M6 11 V16 C6 17.5 9 19 12 19 C15 19 18 17.5 18 16 V11"/>
+          <line x1="20" y1="9" x2="20" y2="14" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        </symbol>
+        <symbol id="icon-burst" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <line x1="12" y1="2" x2="12" y2="5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <line x1="12" y1="19" x2="12" y2="22" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <line x1="2" y1="12" x2="5" y2="12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <line x1="19" y1="12" x2="22" y2="12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <line x1="5" y1="5" x2="7" y2="7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <line x1="17" y1="17" x2="19" y2="19" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <line x1="5" y1="19" x2="7" y2="17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <line x1="17" y1="7" x2="19" y2="5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </symbol>
+        <symbol id="icon-code" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"
+            d="M8 6 L2 12 L8 18 M16 6 L22 12 L16 18 M14 4 L10 20"/>
+        </symbol>
+        <symbol id="icon-link" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"
+            d="M10 14 a4 4 0 0 1 0-5.66 l3.5-3.5 a4 4 0 0 1 5.66 5.66 l-1.5 1.5 M14 10 a4 4 0 0 1 0 5.66 l-3.5 3.5 a4 4 0 0 1-5.66-5.66 l1.5-1.5"/>
+        </symbol>
+        <symbol id="icon-hand" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"
+            d="M9 11 V4 a1.5 1.5 0 0 1 3 0 V11 M12 11 V3 a1.5 1.5 0 0 1 3 0 V11 M15 11 V4 a1.5 1.5 0 0 1 3 0 V13 M9 11 V7 a1.5 1.5 0 0 0 -3 0 V15 c0 4 3 7 7 7 a7 7 0 0 0 5-2"/>
+        </symbol>
+        <symbol id="icon-shield" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"
+            d="M12 3 L20 6 V12 C20 17 16 20 12 21 C8 20 4 17 4 12 V6 Z"/>
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M9 12 L11 14 L15 10"/>
+        </symbol>
+        <symbol id="icon-balance" viewBox="0 0 24 24">
+          <line x1="12" y1="3" x2="12" y2="21" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <line x1="6" y1="20" x2="18" y2="20" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <line x1="4" y1="7" x2="20" y2="7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <path fill="none" stroke="currentColor" stroke-width="1.4" d="M4 7 L1 13 a3 3 0 0 0 6 0 Z"/>
+          <path fill="none" stroke="currentColor" stroke-width="1.4" d="M20 7 L17 13 a3 3 0 0 0 6 0 Z"/>
+        </symbol>
+        <symbol id="icon-search" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <line x1="16" y1="16" x2="21" y2="21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </symbol>
+        <symbol id="icon-prompt" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"
+            d="M4 6 L9 12 L4 18 M11 18 H20"/>
+        </symbol>
+        <symbol id="icon-layers" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"
+            d="M12 3 L21 8 L12 13 L3 8 Z M3 13 L12 18 L21 13 M3 18 L12 23 L21 18"/>
+        </symbol>
+        <symbol id="icon-thread" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+            d="M3 6 H10 A3 3 0 0 1 13 9 V12 A3 3 0 0 0 16 15 H21 M3 12 H7 A3 3 0 0 1 10 15 V18"/>
+          <circle cx="3" cy="6" r="1.4" fill="currentColor"/>
+          <circle cx="21" cy="15" r="1.4" fill="currentColor"/>
+        </symbol>
+        <symbol id="icon-precision" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <line x1="12" y1="2" x2="12" y2="22" stroke="currentColor" stroke-width="1.4" opacity="0.5"/>
+          <line x1="2" y1="12" x2="22" y2="12" stroke="currentColor" stroke-width="1.4" opacity="0.5"/>
+          <circle cx="12" cy="12" r="1.6" fill="currentColor"/>
+        </symbol>
+        <symbol id="icon-funnel" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"
+            d="M3 4 H21 L14 12 V20 L10 22 V12 Z"/>
+        </symbol>
+        <symbol id="icon-list" viewBox="0 0 24 24">
+          <line x1="8" y1="6" x2="21" y2="6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <line x1="8" y1="12" x2="21" y2="12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <line x1="8" y1="18" x2="21" y2="18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <circle cx="4" cy="6" r="1.4" fill="currentColor"/>
+          <circle cx="4" cy="12" r="1.4" fill="currentColor"/>
+          <circle cx="4" cy="18" r="1.4" fill="currentColor"/>
+        </symbol>
+        <symbol id="icon-mic" viewBox="0 0 24 24">
+          <rect x="9" y="3" width="6" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+            d="M5 11 V12 A7 7 0 0 0 19 12 V11 M12 19 V22 M8 22 H16"/>
+        </symbol>
+        <symbol id="icon-puzzle" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"
+            d="M4 4 H10 V6 a2 2 0 0 0 4 0 V4 H20 V10 H18 a2 2 0 0 0 0 4 H20 V20 H14 V18 a2 2 0 0 0 -4 0 V20 H4 V14 H6 a2 2 0 0 0 0 -4 H4 Z"/>
+        </symbol>
+        <symbol id="icon-rocket" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"
+            d="M5 19 C5 14 8 9 12 5 C16 9 19 14 19 19 C16 19 14 21 12 21 C10 21 8 19 5 19 Z M9 13 a3 3 0 0 1 6 0 a3 3 0 0 1 -6 0 Z"/>
+        </symbol>
+        <symbol id="icon-flag" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"
+            d="M5 21 V4 L18 4 L15 9 L18 14 H5"/>
+        </symbol>
+        <symbol id="icon-compass" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <path fill="currentColor" d="M12 7 L14 12 L12 17 L10 12 Z"/>
+        </symbol>
+        <symbol id="icon-map" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"
+            d="M3 5 L9 3 L15 5 L21 3 V19 L15 21 L9 19 L3 21 Z M9 3 V19 M15 5 V21"/>
+        </symbol>
+      </defs>
+    </svg>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+       ATMOSPHERE LAYER
+       ═══════════════════════════════════════════════════════════════════ -->
+    <div class="atmosphere-layer" aria-hidden="true">
+      <div class="deep-fog"></div>
+      <div class="ambient-fog"></div>
+      <svg class="neural-grid" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <pattern id="grid-cell" x="0" y="0" width="80" height="80" patternUnits="userSpaceOnUse">
+            <path d="M 80 0 L 0 0 0 80" fill="none" stroke="rgba(245,241,236,0.06)" stroke-width="0.5" />
+          </pattern>
+          <radialGradient id="grid-fade" cx="50%" cy="50%" r="55%">
+            <stop offset="0%" stop-color="rgba(245,241,236,0)" />
+            <stop offset="60%" stop-color="rgba(245,241,236,0.6)" />
+            <stop offset="100%" stop-color="rgba(245,241,236,0.95)" />
+          </radialGradient>
+          <mask id="grid-mask"><rect width="100%" height="100%" fill="url(#grid-fade)" /></mask>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#grid-cell)" mask="url(#grid-mask)" />
+      </svg>
+      <div class="light-beams">
+        <div class="beam beam--ember"></div>
+        <div class="beam beam--violet"></div>
+      </div>
+      <canvas class="particle-field"></canvas>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+       FLOATING GLYPH LAYER
+       ═══════════════════════════════════════════════════════════════════ -->
+    <div class="floating-claude-layer" aria-hidden="true">
+      <span class="float-glyph float-glyph--asterisk float-glyph--xl" style="top:8%;right:6%;animation-duration:22s;animation-delay:-3s;">
+        <svg viewBox="0 0 100 100" fill="none">
+          <path d="M50 4 L54 46 L96 50 L54 54 L50 96 L46 54 L4 50 L46 46 Z" fill="currentColor"/>
+          <path d="M50 14 L52 48 L86 50 L52 52 L50 86 L48 52 L14 50 L48 48 Z" fill="currentColor" opacity="0.55" transform="rotate(45 50 50)"/>
+        </svg>
+      </span>
+      <span class="float-glyph float-glyph--asterisk float-glyph--md" style="top:18%;left:7%;animation-duration:28s;animation-delay:-9s;">
+        <svg viewBox="0 0 100 100" fill="none">
+          <path d="M50 4 L54 46 L96 50 L54 54 L50 96 L46 54 L4 50 L46 46 Z" fill="currentColor"/>
+        </svg>
+      </span>
+      <span class="float-glyph float-glyph--asterisk float-glyph--sm" style="top:46%;right:12%;animation-duration:18s;animation-delay:-5s;">
+        <svg viewBox="0 0 100 100" fill="none"><path d="M50 4 L54 46 L96 50 L54 54 L50 96 L46 54 L4 50 L46 46 Z" fill="currentColor"/></svg>
+      </span>
+      <span class="float-glyph float-glyph--asterisk float-glyph--xs" style="top:72%;left:14%;animation-duration:24s;animation-delay:-12s;">
+        <svg viewBox="0 0 100 100" fill="none"><path d="M50 4 L54 46 L96 50 L54 54 L50 96 L46 54 L4 50 L46 46 Z" fill="currentColor"/></svg>
+      </span>
+      <span class="float-glyph float-glyph--asterisk float-glyph--lg" style="top:36%;left:24%;animation-duration:30s;animation-delay:-15s;">
+        <svg viewBox="0 0 100 100" fill="none">
+          <path d="M50 4 L54 46 L96 50 L54 54 L50 96 L46 54 L4 50 L46 46 Z" fill="currentColor"/>
+          <path d="M50 14 L52 48 L86 50 L52 52 L50 86 L48 52 L14 50 L48 48 Z" fill="currentColor" opacity="0.5" transform="rotate(45 50 50)"/>
+        </svg>
+      </span>
+      <span class="float-glyph float-glyph--spark" style="top:38%;left:42%;animation-duration:16s;animation-delay:-6s;">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 L14 10 L22 12 L14 14 L12 22 L10 14 L2 12 L10 10 Z" /></svg>
+      </span>
+      <span class="float-glyph float-glyph--spark float-glyph--xs" style="top:6%;left:30%;animation-duration:14s;animation-delay:-1s;">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 L14 10 L22 12 L14 14 L12 22 L10 14 L2 12 L10 10 Z" /></svg>
+      </span>
+      <span class="float-glyph float-glyph--spark float-glyph--xs" style="top:80%;right:18%;animation-duration:18s;animation-delay:-10s;">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 L14 10 L22 12 L14 14 L12 22 L10 14 L2 12 L10 10 Z" /></svg>
+      </span>
+      <span class="float-glyph float-glyph--word" style="top:54%;left:8%;animation-duration:32s;animation-delay:-8s;">
+        <span class="float-word">Claude · 101</span>
+      </span>
+      <span class="float-glyph float-glyph--word" style="top:24%;right:10%;animation-duration:36s;animation-delay:-14s;">
+        <span class="float-word float-word--mono">8 chapters · 24 lessons</span>
+      </span>
+      <span class="float-glyph float-glyph--word" style="top:40%;right:6%;animation-duration:38s;animation-delay:-16s;">
+        <span class="float-word">syllabus · המסע</span>
+      </span>
+      <span class="float-glyph float-glyph--word" style="top:68%;left:50%;animation-duration:36s;animation-delay:-7s;">
+        <span class="float-word">course · architecture</span>
+      </span>
+      <span class="float-glyph float-glyph--word" style="top:6%;left:68%;animation-duration:34s;animation-delay:-19s;">
+        <span class="float-word float-word--mono">module · 01 → 08</span>
+      </span>
+      <span class="float-glyph float-glyph--word" style="top:84%;right:48%;animation-duration:32s;animation-delay:-11s;">
+        <span class="float-word float-word--mono">prompt → context → mastery</span>
+      </span>
+      <span class="float-glyph float-glyph--prompt float-glyph--xs" style="top:10%;left:42%;animation-duration:18s;animation-delay:-5s;">
+        <span class="float-word float-word--mono">v1.0</span>
+      </span>
+      <span class="float-glyph float-glyph--prompt float-glyph--xs" style="top:58%;right:14%;animation-duration:20s;animation-delay:-12s;">
+        <span class="float-word float-word--mono">// 24 lessons</span>
+      </span>
+      <span class="float-glyph float-glyph--prompt float-glyph--xs" style="top:34%;right:20%;animation-duration:22s;animation-delay:-17s;">
+        <span class="float-word float-word--mono">curriculum</span>
+      </span>
+      <span class="float-glyph float-glyph--prompt float-glyph--xs" style="top:78%;left:6%;animation-duration:24s;animation-delay:-9s;">
+        <span class="float-word float-word--mono">map()</span>
+      </span>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+       METEOR-SHOWER LAYER
+       ═══════════════════════════════════════════════════════════════════ -->
+    <div class="meteor-shower-layer" aria-hidden="true">
+      <span class="meteor meteor--1"></span>
+      <span class="meteor meteor--2"></span>
+      <span class="meteor meteor--3"></span>
+      <span class="meteor meteor--4"></span>
+      <span class="meteor meteor--5"></span>
+      <span class="meteor meteor--6"></span>
+      <span class="meteor meteor--7"></span>
+      <span class="meteor meteor--8"></span>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+       SPATIAL CURSOR
+       ═══════════════════════════════════════════════════════════════════ -->
+    <div class="spatial-cursor" aria-hidden="true">
+      <div class="cursor-halo"></div>
+      <div class="cursor-core"></div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+       CINEMATIC TOP HUD
+       ═══════════════════════════════════════════════════════════════════ -->
+    <header class="lesson-hud" data-hud-state="expanded" role="banner">
+      <div class="hud-sigil" aria-label="זהות הסילבוס">
+        <span class="hud-sigil__spark" aria-hidden="true"></span>
+        <span class="hud-sigil__id">00</span>
+        <span class="hud-sigil__course">Claude 101</span>
+      </div>
+
+      <nav class="hud-rail" aria-label="ניווט בין סצנות הסילבוס">
+        <div class="hud-rail__track">
+          <button class="hud-act" type="button" data-scene-act="0" data-state="current" aria-label="פתיחה — סילבוס Claude 101">
+            <span class="hud-act__beacon" aria-hidden="true"></span><span class="hud-act__label">פתיחה</span><span class="hud-act__underbeam" aria-hidden="true"></span>
+          </button>
+          <button class="hud-act" type="button" data-scene-act="1" data-state="future" aria-label="מטרת הקורס">
+            <span class="hud-act__beacon" aria-hidden="true"></span><span class="hud-act__label">מטרה</span><span class="hud-act__underbeam" aria-hidden="true"></span>
+          </button>
+          <button class="hud-act" type="button" data-scene-act="2" data-state="future" aria-label="מפת הקורס">
+            <span class="hud-act__beacon" aria-hidden="true"></span><span class="hud-act__label">מפה</span><span class="hud-act__underbeam" aria-hidden="true"></span>
+          </button>
+          <button class="hud-act" type="button" data-scene-act="3" data-state="future" aria-label="פרק 1">
+            <span class="hud-act__beacon" aria-hidden="true"></span><span class="hud-act__label">פרק 1</span><span class="hud-act__underbeam" aria-hidden="true"></span>
+          </button>
+          <button class="hud-act" type="button" data-scene-act="4" data-state="future" aria-label="פרק 2">
+            <span class="hud-act__beacon" aria-hidden="true"></span><span class="hud-act__label">פרק 2</span><span class="hud-act__underbeam" aria-hidden="true"></span>
+          </button>
+          <button class="hud-act" type="button" data-scene-act="5" data-state="future" aria-label="פרק 3">
+            <span class="hud-act__beacon" aria-hidden="true"></span><span class="hud-act__label">פרק 3</span><span class="hud-act__underbeam" aria-hidden="true"></span>
+          </button>
+          <button class="hud-act" type="button" data-scene-act="6" data-state="future" aria-label="פרק 4">
+            <span class="hud-act__beacon" aria-hidden="true"></span><span class="hud-act__label">פרק 4</span><span class="hud-act__underbeam" aria-hidden="true"></span>
+          </button>
+          <button class="hud-act" type="button" data-scene-act="7" data-state="future" aria-label="פרק 5">
+            <span class="hud-act__beacon" aria-hidden="true"></span><span class="hud-act__label">פרק 5</span><span class="hud-act__underbeam" aria-hidden="true"></span>
+          </button>
+          <button class="hud-act" type="button" data-scene-act="8" data-state="future" aria-label="פרק 6">
+            <span class="hud-act__beacon" aria-hidden="true"></span><span class="hud-act__label">פרק 6</span><span class="hud-act__underbeam" aria-hidden="true"></span>
+          </button>
+          <button class="hud-act" type="button" data-scene-act="9" data-state="future" aria-label="פרק 7">
+            <span class="hud-act__beacon" aria-hidden="true"></span><span class="hud-act__label">פרק 7</span><span class="hud-act__underbeam" aria-hidden="true"></span>
+          </button>
+          <button class="hud-act" type="button" data-scene-act="10" data-state="future" aria-label="פרק 8">
+            <span class="hud-act__beacon" aria-hidden="true"></span><span class="hud-act__label">פרק 8</span><span class="hud-act__underbeam" aria-hidden="true"></span>
+          </button>
+          <button class="hud-act" type="button" data-scene-act="11" data-state="future" aria-label="תוצרי הקורס">
+            <span class="hud-act__beacon" aria-hidden="true"></span><span class="hud-act__label">תוצרים</span><span class="hud-act__underbeam" aria-hidden="true"></span>
+          </button>
+          <button class="hud-act" type="button" data-scene-act="12" data-state="future" aria-label="חתימת בעלות">
+            <span class="hud-act__beacon" aria-hidden="true"></span><span class="hud-act__label">חתימה</span><span class="hud-act__underbeam" aria-hidden="true"></span>
+          </button>
+        </div>
+      </nav>
+
+      <div class="hud-progress-stream" aria-hidden="true"></div>
+
+      <a class="hud-signature" href="#ownership-chamber" aria-label="חתימת בעלות">
+        <span class="hud-signature__mark" aria-hidden="true">©</span>
+      </a>
+    </header>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+       PRESENTATION CONTAINER
+       ═══════════════════════════════════════════════════════════════════ -->
+    <main class="presentation-container">
+
+      <!-- ▓▓▓ ACT 0 · HERO ▓▓▓ -->
+      <section id="hero-scene" class="scene scene--hero" data-scene-mood="ember" data-scene-act="0">
+        <div class="hero-atmosphere" aria-hidden="true">
+          <div class="hero-glow hero-glow--ember"></div>
+          <div class="hero-glow hero-glow--violet"></div>
+          <div class="hero-orbital-ring"></div>
+          <svg class="neural-topology hero-neural" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <radialGradient id="heroNodeGlowSyl" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="var(--color-ember)" stop-opacity="0.85" />
+                <stop offset="60%" stop-color="var(--color-ember)" stop-opacity="0.18" />
+                <stop offset="100%" stop-color="var(--color-ember)" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <g class="edges">
+              <line class="edge" x1="160" y1="240" x2="380" y2="180" />
+              <line class="edge" x1="380" y1="180" x2="600" y2="320" />
+              <line class="edge" x1="600" y1="320" x2="820" y2="200" />
+              <line class="edge" x1="820" y1="200" x2="1060" y2="340" />
+              <line class="edge" x1="160" y1="240" x2="280" y2="460" />
+              <line class="edge" x1="280" y1="460" x2="600" y2="320" />
+              <line class="edge" x1="600" y1="320" x2="900" y2="500" />
+              <line class="edge" x1="1060" y1="340" x2="900" y2="500" />
+              <line class="edge" x1="280" y1="460" x2="540" y2="600" />
+              <line class="edge" x1="540" y1="600" x2="900" y2="500" />
+              <line class="edge" x1="120" y1="420" x2="280" y2="460" />
+              <line class="edge" x1="120" y1="420" x2="160" y2="240" />
+              <line class="edge" x1="380" y1="180" x2="280" y2="460" />
+              <line class="edge" x1="600" y1="320" x2="540" y2="600" />
+            </g>
+            <g class="nodes">
+              <circle class="node-halo" cx="160" cy="240" r="22" fill="url(#heroNodeGlowSyl)" />
+              <circle class="node" cx="160" cy="240" r="4" />
+              <circle class="node-halo" cx="380" cy="180" r="20" fill="url(#heroNodeGlowSyl)" />
+              <circle class="node" cx="380" cy="180" r="4" />
+              <circle class="node-halo" cx="280" cy="460" r="18" fill="url(#heroNodeGlowSyl)" />
+              <circle class="node" cx="280" cy="460" r="3.5" />
+              <circle class="node-halo" cx="600" cy="320" r="32" fill="url(#heroNodeGlowSyl)" />
+              <circle class="node node--center" cx="600" cy="320" r="6" />
+              <circle class="node-halo" cx="820" cy="200" r="20" fill="url(#heroNodeGlowSyl)" />
+              <circle class="node" cx="820" cy="200" r="4" />
+              <circle class="node-halo" cx="1060" cy="340" r="22" fill="url(#heroNodeGlowSyl)" />
+              <circle class="node" cx="1060" cy="340" r="4" />
+              <circle class="node-halo" cx="540" cy="600" r="18" fill="url(#heroNodeGlowSyl)" />
+              <circle class="node" cx="540" cy="600" r="3.5" />
+              <circle class="node-halo" cx="900" cy="500" r="20" fill="url(#heroNodeGlowSyl)" />
+              <circle class="node" cx="900" cy="500" r="4" />
+              <circle class="node-halo" cx="120" cy="420" r="16" fill="url(#heroNodeGlowSyl)" />
+              <circle class="node" cx="120" cy="420" r="3" />
+            </g>
+          </svg>
+        </div>
+
+        <div class="hero-meta">
+          <span class="meta-chip">Course Syllabus · 00</span>
+          <span class="meta-chip meta-chip--ember">Claude 101 · המסע המלא · 8 פרקים · 24 שיעורים</span>
+        </div>
+
+        <h1 class="hero-title">
+          <span class="word">סילבוס</span>
+          <span class="word">·</span>
+          <span class="word">Claude</span>
+          <span class="word">101</span>
+        </h1>
+
+        <p class="hero-subtitle">
+          קורס שלם שלוקח אותך <strong>מהשאלה הבסיסית — "מה זה Claude?"</strong>
+          ועד <em>שליטה מקצועית</em> בכלי. שמונה פרקים, עשרים וארבעה שיעורים, מסע
+          אחד <strong>שמשנה את הדרך שבה אתה עובד.</strong>
+        </p>
+
+        <div class="hero-actions">
+          <a class="portal portal--primary" href="#course-mission">
+            <span class="portal__label">לצלול לסילבוס</span>
+            <span class="portal__edge" aria-hidden="true"></span>
+          </a>
+          <a class="portal portal--ghost" href="#course-outcomes">
+            <span class="portal__label">לראות את התוצרים</span>
+          </a>
+        </div>
+
+        <div class="scroll-hint" aria-hidden="true">
+          <span class="scroll-hint__label">גלול</span>
+          <div class="scroll-hint__line"></div>
+        </div>
+      </section>
+
+      <!-- ▓▓▓ ACT 1 · COURSE MISSION ▓▓▓ -->
+      <section
+        id="course-mission"
+        class="scene scene--concept scene--feature"
+        data-scene-mood="ember"
+        data-scene-act="1"
+        style="--feature-eyebrow:'מטרת הקורס · COURSE MISSION';"
+      >
+        <div class="scene-bg-glow" aria-hidden="true"></div>
+
+        <header class="scene-header">
+          <span class="meta-chip">🎬 הקדמה · OPENING</span>
+          <h2 class="scene-title">
+            למה <em>הקורס הזה?</em>
+          </h2>
+          <p class="scene-lede">
+            כל אחד יכול לפתוח Claude ולכתוב שאלה. אבל יש <strong>הבדל עצום
+            בין מי שמשתמש בכלי — לבין מי שיודע לדבר איתו.</strong> הקורס הזה
+            סוגר את הפער. <em>מהמושג הראשון ועד החשיבה המתקדמת על AI.</em>
+          </p>
+        </header>
+
+        <article class="surface surface--concept surface--neural">
+          <h3 class="concept-title">
+            <span class="meta-chip meta-chip--ember">KEY IDEA</span>
+            ההצהרה
+          </h3>
+
+          <div class="stratum" data-stratum="definition">
+            <span class="stratum__label">מה הקורס הזה מבטיח</span>
+            <p>
+              <strong>בסיום הקורס תצא עם ארגז כלים מלא:</strong> תבין את הלוגיקה
+              מאחורי התשובות של Claude, תדע לנהל דיאלוג מקצועי שמייצר תוצאות
+              איכותיות, ותחסוך זמן משמעותי במטלות יומיומיות, לימודיות
+              ומקצועיות.
+            </p>
+          </div>
+
+          <div class="stratum" data-stratum="intuition">
+            <span class="stratum__label">למי זה מיועד</span>
+            <p>
+              לכל מי שרוצה להפסיק <em>"לנחש"</em> עם AI ולהתחיל
+              <strong>להשתמש בו כמו מקצוען.</strong> אין צורך בידע מוקדם — רק
+              סקרנות וכשעה ביום ללמידה. אנחנו בונים את ההבנה <em>שכבה אחרי
+              שכבה.</em>
+            </p>
+          </div>
+
+          <div class="stratum" data-stratum="runtime">
+            <span class="stratum__label">🎯 איך הקורס בנוי</span>
+            <p>
+              <strong>3 חוקים פדגוגיים:</strong> כל פרק נשען על הפרק שלפניו ·
+              כל מושג מודגם בדוגמה אמיתית · כל שיעור נסגר בכלל זהב אחד שאפשר
+              לקחת לפועל מיד.
+            </p>
+          </div>
+        </article>
+
+        <article class="surface surface--portal gold-rule">
+          <span class="meta-chip meta-chip--ember">📌 OUR PROMISE</span>
+          <p>
+            <strong>קורס שלא רק "מלמד על AI" — אלא משנה את הדרך שבה אתה חושב.</strong>
+            כי הכלי כבר כאן. השאלה היחידה היא <em>אם תדע לרכוב עליו או שתישאר
+            מאחור.</em>
+          </p>
+        </article>
+      </section>
+
+      <!-- ▓▓▓ ACT 2 · COURSE MAP — CONSTELLATION ▓▓▓ -->
+      <section id="course-map" class="scene scene--concept" data-scene-mood="violet" data-scene-act="2">
+        <div class="scene-bg-glow" aria-hidden="true"></div>
+
+        <header class="scene-header">
+          <span class="meta-chip">🗺️ Course Map · מפת המסע</span>
+          <h2 class="scene-title">
+            שמונה פרקים. <em>מסע אחד.</em>
+          </h2>
+          <p class="scene-lede">
+            כל פרק הוא תחנה במסע. כל תחנה <strong>פותחת את הבאה.</strong> הסילבוס
+            הזה הוא לא רשימת נושאים — הוא <em>מסלול מתוכנן בקפידה</em> מהבסיס
+            ועד החשיבה האסטרטגית.
+          </p>
+        </header>
+
+        <article class="surface surface--portal constellation-frame">
+          <span class="meta-chip meta-chip--ember">🌌 Knowledge Constellation · קונסטלציית המסע</span>
+
+          <div
+            class="constellation"
+            role="img"
+            aria-label="קונסטלציה רדיאלית של 8 פרקי הקורס, סובבים סביב המרכז Claude 101."
+          >
+            <svg class="constellation-svg" viewBox="0 0 1000 900" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <radialGradient id="hub-glow-syl" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%"   stop-color="rgba(255,200,140,0.55)" />
+                  <stop offset="55%"  stop-color="rgba(255,166,107,0.18)" />
+                  <stop offset="100%" stop-color="rgba(255,166,107,0)" />
+                </radialGradient>
+                <radialGradient id="node-glow-syl" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%"   stop-color="rgba(255,200,140,0.5)" />
+                  <stop offset="100%" stop-color="rgba(255,166,107,0)" />
+                </radialGradient>
+              </defs>
+
+              <!-- center hub -->
+              <circle cx="500" cy="450" r="130" fill="url(#hub-glow-syl)" />
+
+              <!-- 8 radial lines -->
+              <line class="constellation-line" x1="500" y1="450" x2="500" y2="120" />
+              <line class="constellation-line" x1="500" y1="450" x2="733" y2="217" />
+              <line class="constellation-line" x1="500" y1="450" x2="830" y2="450" />
+              <line class="constellation-line" x1="500" y1="450" x2="733" y2="683" />
+              <line class="constellation-line" x1="500" y1="450" x2="500" y2="780" />
+              <line class="constellation-line" x1="500" y1="450" x2="267" y2="683" />
+              <line class="constellation-line" x1="500" y1="450" x2="170" y2="450" />
+              <line class="constellation-line" x1="500" y1="450" x2="267" y2="217" />
+
+              <circle class="constellation-hub__ring" cx="500" cy="450" r="100" />
+
+              <g class="constellation-hub">
+                <circle class="constellation-hub__core" cx="500" cy="450" r="80" />
+                <text x="500" y="442" text-anchor="middle" class="constellation-hub__label">CLAUDE · 101</text>
+                <text x="500" y="466" text-anchor="middle" class="constellation-hub__sublabel" direction="rtl">הקורס המלא · 8 פרקים</text>
+              </g>
+
+              <!-- Node 01 — top -->
+              <g class="constellation-node">
+                <circle class="constellation-node__halo" cx="500" cy="120" r="46" fill="url(#node-glow-syl)" />
+                <circle class="constellation-node__circle" cx="500" cy="120" r="30" />
+                <text x="500" y="126" text-anchor="middle" class="constellation-node__num">01</text>
+                <text x="500" y="76" text-anchor="middle" class="constellation-node__label" direction="rtl">מה זה Claude</text>
+              </g>
+              <!-- Node 02 — top-right -->
+              <g class="constellation-node">
+                <circle class="constellation-node__halo" cx="733" cy="217" r="44" fill="url(#node-glow-syl)" />
+                <circle class="constellation-node__circle" cx="733" cy="217" r="30" />
+                <text x="733" y="223" text-anchor="middle" class="constellation-node__num">02</text>
+                <text x="733" y="177" text-anchor="middle" class="constellation-node__label" direction="rtl">תחילת עבודה</text>
+              </g>
+              <!-- Node 03 — right -->
+              <g class="constellation-node">
+                <circle class="constellation-node__halo" cx="830" cy="450" r="44" fill="url(#node-glow-syl)" />
+                <circle class="constellation-node__circle" cx="830" cy="450" r="30" />
+                <text x="830" y="456" text-anchor="middle" class="constellation-node__num">03</text>
+                <text x="830" y="508" text-anchor="middle" class="constellation-node__label" direction="rtl">עבודה חכמה</text>
+              </g>
+              <!-- Node 04 — bottom-right -->
+              <g class="constellation-node">
+                <circle class="constellation-node__halo" cx="733" cy="683" r="44" fill="url(#node-glow-syl)" />
+                <circle class="constellation-node__circle" cx="733" cy="683" r="30" />
+                <text x="733" y="689" text-anchor="middle" class="constellation-node__num">04</text>
+                <text x="733" y="741" text-anchor="middle" class="constellation-node__label" direction="rtl">שימושים מעשיים</text>
+              </g>
+              <!-- Node 05 — bottom -->
+              <g class="constellation-node">
+                <circle class="constellation-node__halo" cx="500" cy="780" r="44" fill="url(#node-glow-syl)" />
+                <circle class="constellation-node__circle" cx="500" cy="780" r="30" />
+                <text x="500" y="786" text-anchor="middle" class="constellation-node__num">05</text>
+                <text x="500" y="838" text-anchor="middle" class="constellation-node__label" direction="rtl">Claude לתכנות</text>
+              </g>
+              <!-- Node 06 — bottom-left -->
+              <g class="constellation-node">
+                <circle class="constellation-node__halo" cx="267" cy="683" r="44" fill="url(#node-glow-syl)" />
+                <circle class="constellation-node__circle" cx="267" cy="683" r="30" />
+                <text x="267" y="689" text-anchor="middle" class="constellation-node__num">06</text>
+                <text x="267" y="741" text-anchor="middle" class="constellation-node__label" direction="rtl">קבצים ותוכן</text>
+              </g>
+              <!-- Node 07 — left -->
+              <g class="constellation-node">
+                <circle class="constellation-node__halo" cx="170" cy="450" r="44" fill="url(#node-glow-syl)" />
+                <circle class="constellation-node__circle" cx="170" cy="450" r="30" />
+                <text x="170" y="456" text-anchor="middle" class="constellation-node__num">07</text>
+                <text x="170" y="508" text-anchor="middle" class="constellation-node__label" direction="rtl">אמינות ובטיחות</text>
+              </g>
+              <!-- Node 08 — top-left -->
+              <g class="constellation-node">
+                <circle class="constellation-node__halo" cx="267" cy="217" r="44" fill="url(#node-glow-syl)" />
+                <circle class="constellation-node__circle" cx="267" cy="217" r="30" />
+                <text x="267" y="223" text-anchor="middle" class="constellation-node__num">08</text>
+                <text x="267" y="177" text-anchor="middle" class="constellation-node__label" direction="rtl">חשיבה מתקדמת</text>
+              </g>
+            </svg>
+          </div>
+
+          <p class="paradigm-frame__caption">
+            <strong>שמונה פרקים שמרכיבים תמונה אחת.</strong> מתחילים בשאלת
+            <em>"מה זה בכלל"</em>, עוברים דרך השימוש, השליטה, היישום, הגבולות —
+            וסוגרים ברמת החשיבה האסטרטגית. <strong>זה לא קו ישר — זה ספירלה
+            עולה.</strong>
+          </p>
+        </article>
+      </section>
+
+      <!-- ▓▓▓ ACT 3 · CHAPTER 1 — מה זה Claude? ▓▓▓ -->
+      <section
+        id="chapter-1"
+        class="scene scene--concept scene--feature"
+        data-scene-mood="ember"
+        data-scene-act="3"
+        style="--feature-eyebrow:'פרק 01 · CHAPTER ONE';"
+      >
+        <div class="scene-bg-glow" aria-hidden="true"></div>
+
+        <header class="scene-header">
+          <span class="meta-chip">🌌 פרק 01 · היסודות</span>
+          <h2 class="scene-title">
+            פרק 1 — <em>מה זה Claude?</em>
+          </h2>
+          <p class="scene-lede">
+            לפני שמשתמשים בכלי — חייבים להבין <strong>מה הוא בעצם.</strong>
+            פרק הפתיחה מניח את היסודות: מה זה AI Assistant, איך הוא שונה ממנוע
+            חיפוש, ואיך הוא עובד <em>מתחת לפני השטח.</em>
+          </p>
+        </header>
+
+        <article class="surface surface--hologram tone-grid" aria-label="שלושת השיעורים של פרק 1">
+          <header class="verb-matrix__header">
+            <span class="meta-chip meta-chip--ember">📚 3 שיעורים · 3 LESSONS</span>
+            <h3 class="verb-matrix__title">המסלול של הפרק</h3>
+          </header>
+          <ol class="tone-grid__items">
+            <li class="tone-card">
+              <span class="tone-card__icon" aria-hidden="true"><svg class="icon"><use href="#icon-brain"/></svg></span>
+              <h4 class="tone-card__title">1.1 · מה זה AI Assistant?</h4>
+              <p class="tone-card__effect">הגדרת עוזר דיגיטלי מבוסס LLM, מה Claude יודע לעשות ומה הוא <em>לא</em> יודע — והבדל יסודי בין AI Assistant לבין מנוע חיפוש.</p>
+            </li>
+            <li class="tone-card">
+              <span class="tone-card__icon" aria-hidden="true"><svg class="icon"><use href="#icon-balance"/></svg></span>
+              <h4 class="tone-card__title">1.2 · Claude מול Google</h4>
+              <p class="tone-card__effect">Information Retrieval מול Generated Responses — למה Claude הוא "מנוע יצירה" ולא רק "מנוע אחזור", ומה זה בכלל Generative AI.</p>
+            </li>
+            <li class="tone-card">
+              <span class="tone-card__icon" aria-hidden="true"><svg class="icon"><use href="#icon-prompt"/></svg></span>
+              <h4 class="tone-card__title">1.3 · איך Claude עובד?</h4>
+              <p class="tone-card__effect">Prompt · Context · Instruction Following — שלוש השכבות שבונות כל שיחה, ולמה איכות הקלט קובעת את איכות הפלט.</p>
+            </li>
+          </ol>
+        </article>
+
+        <article class="surface surface--portal gold-rule">
+          <span class="meta-chip meta-chip--ember">📌 התובנה של הפרק</span>
+          <p>
+            <strong>Claude לא מאחזר מידע — הוא יוצר אותו.</strong> ההבדל הזה משנה
+            את הכול: <em>איך אנחנו שואלים, מה אנחנו מצפים, ואיך אנחנו קוראים את
+            התשובה.</em>
+          </p>
+        </article>
+      </section>
+
+      <!-- ▓▓▓ ACT 4 · CHAPTER 2 — תחילת עבודה ▓▓▓ -->
+      <section
+        id="chapter-2"
+        class="scene scene--concept scene--feature"
+        data-scene-mood="violet"
+        data-scene-act="4"
+        style="--feature-eyebrow:'פרק 02 · CHAPTER TWO';"
+      >
+        <div class="scene-bg-glow" aria-hidden="true"></div>
+
+        <header class="scene-header">
+          <span class="meta-chip">🚀 פרק 02 · הצעדים הראשונים</span>
+          <h2 class="scene-title">
+            פרק 2 — <em>תחילת עבודה עם Claude.</em>
+          </h2>
+          <p class="scene-lede">
+            עכשיו שאנחנו מבינים מה הכלי — מתחילים לעבוד איתו. הפרק הזה לוקח
+            אותך <strong>מהפעם הראשונה שאתה פותח את Claude</strong> ועד היכולת
+            לנסח בקשות שמייצרות <em>תוצאות אמיתיות.</em>
+          </p>
+        </header>
+
+        <article class="surface surface--hologram tone-grid" aria-label="שלושת השיעורים של פרק 2">
+          <header class="verb-matrix__header">
+            <span class="meta-chip meta-chip--violet">📚 3 שיעורים · 3 LESSONS</span>
+            <h3 class="verb-matrix__title">המסלול של הפרק</h3>
+          </header>
+          <ol class="tone-grid__items">
+            <li class="tone-card">
+              <span class="tone-card__icon" aria-hidden="true"><svg class="icon"><use href="#icon-window"/></svg></span>
+              <h4 class="tone-card__title">2.1 · מבנה הממשק</h4>
+              <p class="tone-card__effect">חלון שיחה · Sidebar · Projects · Attachments · Chat History · מודלי Sonnet/Haiku/Opus — איפה הכול נמצא ולמה.</p>
+            </li>
+            <li class="tone-card">
+              <span class="tone-card__icon" aria-hidden="true"><svg class="icon"><use href="#icon-mic"/></svg></span>
+              <h4 class="tone-card__title">2.2 · איך לדבר עם Claude נכון</h4>
+              <p class="tone-card__effect">פעלים ברורים · הגדרת קהל יעד · בקשת פירוט ודוגמאות · הימנעות מטעויות מתחילים של בקשות כלליות מדי.</p>
+            </li>
+            <li class="tone-card">
+              <span class="tone-card__icon" aria-hidden="true"><svg class="icon"><use href="#icon-list"/></svg></span>
+              <h4 class="tone-card__title">2.3 · סוגי Prompts בסיסיים</h4>
+              <p class="tone-card__effect">שאלות · הוראות · יצירה · סיכום · השוואה — חמש קטגוריות של בקשות, ומתי כל אחת עובדת הכי טוב.</p>
+            </li>
+          </ol>
+        </article>
+
+        <article class="surface surface--portal gold-rule">
+          <span class="meta-chip meta-chip--violet">📌 התובנה של הפרק</span>
+          <p>
+            <strong>הצעד הראשון לתוצאה איכותית הוא הניסוח.</strong> אותו כלי
+            נותן תוצאות שונות לחלוטין — <em>תלוי מי יושב מולו ואיך הוא יודע
+            לבקש.</em>
+          </p>
+        </article>
+      </section>
+
+      <!-- ▓▓▓ ACT 5 · CHAPTER 3 — עבודה חכמה ▓▓▓ -->
+      <section
+        id="chapter-3"
+        class="scene scene--concept scene--feature"
+        data-scene-mood="ember"
+        data-scene-act="5"
+        style="--feature-eyebrow:'פרק 03 · CHAPTER THREE';"
+      >
+        <div class="scene-bg-glow" aria-hidden="true"></div>
+
+        <header class="scene-header">
+          <span class="meta-chip">⚡ פרק 03 · מהבסיס למיומנות</span>
+          <h2 class="scene-title">
+            פרק 3 — <em>עבודה חכמה עם Claude.</em>
+          </h2>
+          <p class="scene-lede">
+            כאן הופך כלי מהבסיס למקצועי. <strong>Prompt Engineering, שיפור
+            תשובות וניהול ה־Context.</strong> שלוש המיומנויות שמבדילות בין
+            <em>"שאלתי בערך משהו"</em> לבין <em>"קיבלתי בדיוק מה שרציתי".</em>
+          </p>
+        </header>
+
+        <article class="surface surface--hologram tone-grid" aria-label="שלושת השיעורים של פרק 3">
+          <header class="verb-matrix__header">
+            <span class="meta-chip meta-chip--ember">📚 3 שיעורים · 3 LESSONS</span>
+            <h3 class="verb-matrix__title">המסלול של הפרק</h3>
+          </header>
+          <ol class="tone-grid__items">
+            <li class="tone-card">
+              <span class="tone-card__icon" aria-hidden="true"><svg class="icon"><use href="#icon-puzzle"/></svg></span>
+              <h4 class="tone-card__title">3.1 · Prompt Engineering למתחילים</h4>
+              <p class="tone-card__effect">המבנה Context + Task + Constraints · Role / Goal / Format / Tone Prompting — חמשת המנופים שהופכים בקשה רגילה לתוצאה מהממת.</p>
+            </li>
+            <li class="tone-card">
+              <span class="tone-card__icon" aria-hidden="true"><svg class="icon"><use href="#icon-cycle"/></svg></span>
+              <h4 class="tone-card__title">3.2 · איך לשפר תשובות</h4>
+              <p class="tone-card__effect">Refinement · Follow-up Questions · בקשת שכתוב / פישוט / הרחבה · Iteration — להבין ש־AI הוא תהליך, לא לחיצת כפתור.</p>
+            </li>
+            <li class="tone-card">
+              <span class="tone-card__icon" aria-hidden="true"><svg class="icon"><use href="#icon-layers"/></svg></span>
+              <h4 class="tone-card__title">3.3 · עבודה עם Context</h4>
+              <p class="tone-card__effect">איך Claude זוכר שיחה · Context Window · מתי המודל "מאבד הקשר" · מתי כדאי להתחיל צ'אט חדש — וההיגיון מאחורי הזיכרון.</p>
+            </li>
+          </ol>
+        </article>
+
+        <article class="surface surface--portal iron-law">
+          <span class="meta-chip meta-chip--ember">📌 הכלל של הפרק</span>
+
+          <div class="iron-law__pair">
+            <div class="iron-law__cell iron-law__cell--bad">
+              <span class="iron-law__verdict">משתמש מתחיל</span>
+              <span class="iron-law__arrow" aria-hidden="true">→</span>
+              <span class="iron-law__result">"לא יוצא לי מה שרציתי"</span>
+            </div>
+            <div class="iron-law__cell iron-law__cell--good">
+              <span class="iron-law__verdict">משתמש מתקדם</span>
+              <span class="iron-law__arrow" aria-hidden="true">→</span>
+              <span class="iron-law__result">"בדיוק מה שביקשתי — ועוד טוב יותר"</span>
+            </div>
+          </div>
+
+          <p class="iron-law__caption">
+            <strong>📌 ההפרש לא בכלי — הוא במשתמש.</strong> פרק 3 הוא הפרק שבו
+            אתה <em>הופך לזה שיודע לדבר נכון.</em>
+          </p>
+        </article>
+      </section>
+
+      <!-- ▓▓▓ ACT 6 · CHAPTER 4 — שימושים מעשיים ▓▓▓ -->
+      <section
+        id="chapter-4"
+        class="scene scene--concept scene--feature"
+        data-scene-mood="violet"
+        data-scene-act="6"
+        style="--feature-eyebrow:'פרק 04 · CHAPTER FOUR';"
+      >
+        <div class="scene-bg-glow" aria-hidden="true"></div>
+
+        <header class="scene-header">
+          <span class="meta-chip">🌍 פרק 04 · יישום בעולם האמיתי</span>
+          <h2 class="scene-title">
+            פרק 4 — <em>שימושים מעשיים.</em>
+          </h2>
+          <p class="scene-lede">
+            עד עכשיו למדנו <strong>איך</strong> — עכשיו אנחנו עוברים ל
+            <em>איפה.</em> ארבעה תחומים שבהם Claude משנה את הכללים: לימוד,
+            כתיבה, עבודה, וחיים אישיים. <strong>כלי אחד · אינסוף הקשרים.</strong>
+          </p>
+        </header>
+
+        <article class="surface surface--hologram tone-grid" aria-label="ארבעת השיעורים של פרק 4">
+          <header class="verb-matrix__header">
+            <span class="meta-chip meta-chip--violet">📚 4 שיעורים · 4 LESSONS</span>
+            <h3 class="verb-matrix__title">ארבעת התחומים</h3>
+          </header>
+          <ol class="tone-grid__items">
+            <li class="tone-card">
+              <span class="tone-card__icon" aria-hidden="true"><svg class="icon"><use href="#icon-grad"/></svg></span>
+              <h4 class="tone-card__title">4.1 · Claude ללמידה</h4>
+              <p class="tone-card__effect">לימוד נושאים חדשים מאפס · הסברים פשוטים למושגים מורכבים · תוכניות לימוד אישיות · שאלוני תרגול עצמי.</p>
+            </li>
+            <li class="tone-card">
+              <span class="tone-card__icon" aria-hidden="true"><svg class="icon"><use href="#icon-document"/></svg></span>
+              <h4 class="tone-card__title">4.2 · Claude לכתיבה</h4>
+              <p class="tone-card__effect">מיילים מקצועיים · פוסטים לרשתות · סיכומי מאמרים · תסריטי וידאו · Brainstorming של רעיונות יצירתיים.</p>
+            </li>
+            <li class="tone-card">
+              <span class="tone-card__icon" aria-hidden="true"><svg class="icon"><use href="#icon-flag"/></svg></span>
+              <h4 class="tone-card__title">4.3 · Claude לעבודה ועסקים</h4>
+              <p class="tone-card__effect">הודעות רשמיות · ארגון רעיונות גולמיים · סיכומי פגישות · תעדוף משימות · מחקר ראשוני על שווקים ומתחרים.</p>
+            </li>
+            <li class="tone-card">
+              <span class="tone-card__icon" aria-hidden="true"><svg class="icon"><use href="#icon-compass"/></svg></span>
+              <h4 class="tone-card__title">4.4 · Claude לחיים האישיים</h4>
+              <p class="tone-card__effect">תכנון מסלולי טיולים · תוכניות כושר · מתכונים לפי מה שיש במקרר · ניהול זמן ותעדוף.</p>
+            </li>
+          </ol>
+        </article>
+
+        <article class="surface surface--portal gold-rule">
+          <span class="meta-chip meta-chip--violet">📌 התובנה של הפרק</span>
+          <p>
+            <strong>אותו כלי. ארבעה עולמות.</strong> זה הקסם של Claude — הוא לא
+            "מומחה לתחום אחד", הוא <em>שותף שיכול ללבוש כל תפקיד</em> ברגע
+            שתבקש.
+          </p>
+        </article>
+      </section>
+
+      <!-- ▓▓▓ ACT 7 · CHAPTER 5 — Claude לתכנות ▓▓▓ -->
+      <section
+        id="chapter-5"
+        class="scene scene--concept scene--feature"
+        data-scene-mood="ember"
+        data-scene-act="7"
+        style="--feature-eyebrow:'פרק 05 · CHAPTER FIVE';"
+      >
+        <div class="scene-bg-glow" aria-hidden="true"></div>
+
+        <header class="scene-header">
+          <span class="meta-chip">💻 פרק 05 · עוזר הפיתוח</span>
+          <h2 class="scene-title">
+            פרק 5 — <em>Claude לתכנות.</em>
+          </h2>
+          <p class="scene-lede">
+            אחד מיתרונותיו הגדולים של Claude. <strong>הוא לא רק כותב קוד — הוא
+            מסביר, מנפה, ומלמד.</strong> אבל יש חוקים. הפרק הזה לוקח אותך מהיכולת
+            לבקש קוד <em>ועד היכולת לקרוא ולסמוך עליו בחוכמה.</em>
+          </p>
+        </header>
+
+        <article class="surface surface--hologram tone-grid" aria-label="שלושת השיעורים של פרק 5">
+          <header class="verb-matrix__header">
+            <span class="meta-chip meta-chip--ember">📚 3 שיעורים · 3 LESSONS</span>
+            <h3 class="verb-matrix__title">המסלול של הפרק</h3>
+          </header>
+          <ol class="tone-grid__items">
+            <li class="tone-card">
+              <span class="tone-card__icon" aria-hidden="true"><svg class="icon"><use href="#icon-code"/></svg></span>
+              <h4 class="tone-card__title">5.1 · איך Claude עוזר למפתחים</h4>
+              <p class="tone-card__effect">הסבר קוד קיים · זיהוי שגיאות תחביר · כתיבת פונקציות שימושיות · Debugging בסיסי · לימוד שפות תכנות חדשות.</p>
+            </li>
+            <li class="tone-card">
+              <span class="tone-card__icon" aria-hidden="true"><svg class="icon"><use href="#icon-prompt"/></svg></span>
+              <h4 class="tone-card__title">5.2 · איך לבקש עזרה בקוד</h4>
+              <p class="tone-card__effect">הדבקת קוד ב־Code Blocks · תיאור מדויק של שגיאות Console · בקשת הערות (Comments) שיהפכו את הקוד לקריא.</p>
+            </li>
+            <li class="tone-card">
+              <span class="tone-card__icon" aria-hidden="true"><svg class="icon"><use href="#icon-warning"/></svg></span>
+              <h4 class="tone-card__title">5.3 · מגבלות Claude בתכנות</h4>
+              <p class="tone-card__effect">Hallucinations בקוד · המצאת ספריות שלא קיימות · למה תמיד צריך להריץ ולבדוק · הסכנה שבהעתקה עיוורת.</p>
+            </li>
+          </ol>
+        </article>
+
+        <article class="surface surface--portal mirror-statement">
+          <span class="mirror-statement__icon" aria-hidden="true">
+            <svg class="icon icon--xl" style="color:rgba(255,180,150,0.95);"><use href="#icon-shield"/></svg>
+          </span>
+          <h3 class="mirror-statement__title">הכלל הזהב לתכנות עם AI</h3>
+          <ul class="mirror-statement__list">
+            <li><strong>תמיד תריץ — לפני שתאמין</strong></li>
+            <li><strong>תמיד תבין — לפני שתעתיק</strong></li>
+            <li><strong>תמיד תבדוק — שהספרייה באמת קיימת</strong></li>
+            <li><strong>תמיד תזכור — אתה אחראי לקוד שלך</strong></li>
+          </ul>
+          <p class="mirror-statement__final">
+            <strong>Claude הוא עוזר פיתוח מצוין — לא מחליף מפתח.</strong> ההבדל
+            הזה הוא <em>כל ההבדל.</em>
+          </p>
+        </article>
+      </section>
+
+      <!-- ▓▓▓ ACT 8 · CHAPTER 6 — קבצים ותוכן ▓▓▓ -->
+      <section
+        id="chapter-6"
+        class="scene scene--concept scene--feature"
+        data-scene-mood="violet"
+        data-scene-act="8"
+        style="--feature-eyebrow:'פרק 06 · CHAPTER SIX';"
+      >
+        <div class="scene-bg-glow" aria-hidden="true"></div>
+
+        <header class="scene-header">
+          <span class="meta-chip">📄 פרק 06 · עבודה עם מסמכים</span>
+          <h2 class="scene-title">
+            פרק 6 — <em>עבודה עם קבצים ותוכן.</em>
+          </h2>
+          <p class="scene-lede">
+            יכולת שמשנה את הדרך שבה אתה צורך מידע. <strong>Claude יודע לקרוא
+            עשרות עמודים בשניות</strong> — ולחלץ את העיקר. הפרק הזה הופך אותך
+            ממי שקורא מסמכים, <em>למי שמנהל אותם.</em>
+          </p>
+        </header>
+
+        <article class="surface surface--hologram tone-grid" aria-label="שני השיעורים של פרק 6">
+          <header class="verb-matrix__header">
+            <span class="meta-chip meta-chip--violet">📚 2 שיעורים · 2 LESSONS</span>
+            <h3 class="verb-matrix__title">המסלול של הפרק</h3>
+          </header>
+          <ol class="tone-grid__items">
+            <li class="tone-card">
+              <span class="tone-card__icon" aria-hidden="true"><svg class="icon"><use href="#icon-link"/></svg></span>
+              <h4 class="tone-card__title">6.1 · העלאת קבצים ל־Claude</h4>
+              <p class="tone-card__effect">סוגי קבצים נתמכים — PDF · Word · TXT · קוד · תמונות — מה מותר, מה גודל מקסימלי, ומה הדרך הנכונה להעלות.</p>
+            </li>
+            <li class="tone-card">
+              <span class="tone-card__icon" aria-hidden="true"><svg class="icon"><use href="#icon-search"/></svg></span>
+              <h4 class="tone-card__title">6.2 · מה Claude יכול לעשות עם קבצים</h4>
+              <p class="tone-card__effect">סיכום מהיר של מסמכים ארוכים · חיפוש נתונים ספציפיים · חילוץ נקודות מפתח · עבודה עם טקסטים שלא רוצים לקרוא לבד.</p>
+            </li>
+          </ol>
+        </article>
+
+        <article class="surface surface--portal gold-rule">
+          <span class="meta-chip meta-chip--violet">📌 התובנה של הפרק</span>
+          <p>
+            <strong>הופכים שעות של קריאה — לדקות של תובנה.</strong> זה לא רק
+            "חיסכון בזמן" — זה <em>שינוי בעצם הדרך שבה אנחנו ניגשים למידע.</em>
+          </p>
+        </article>
+      </section>
+
+      <!-- ▓▓▓ ACT 9 · CHAPTER 7 — מגבלות ובטיחות ▓▓▓ -->
+      <section
+        id="chapter-7"
+        class="scene scene--concept scene--feature"
+        data-scene-mood="teal"
+        data-scene-act="9"
+        style="--feature-eyebrow:'פרק 07 · CHAPTER SEVEN';"
+      >
+        <div class="scene-bg-glow" aria-hidden="true"></div>
+
+        <header class="scene-header">
+          <span class="meta-chip">🛡️ פרק 07 · החוכמה שבזהירות</span>
+          <h2 class="scene-title">
+            פרק 7 — <em>מגבלות, אמינות ובטיחות.</em>
+          </h2>
+          <p class="scene-lede">
+            הפרק הכי חשוב לכל מי שרוצה להשתמש ב־AI כמו מבוגר. <strong>למה
+            המודל טועה לפעמים, איך לזהות "הזיות" ומה אסור לשתף איתו.</strong>
+            כי <em>אמון בלי ספקנות הוא מתכון לאסון.</em>
+          </p>
+        </header>
+
+        <article class="surface surface--hologram tone-grid" aria-label="שלושת השיעורים של פרק 7">
+          <header class="verb-matrix__header">
+            <span class="meta-chip">📚 3 שיעורים · 3 LESSONS</span>
+            <h3 class="verb-matrix__title">המסלול של הפרק</h3>
+          </header>
+          <ol class="tone-grid__items">
+            <li class="tone-card">
+              <span class="tone-card__icon" aria-hidden="true"><svg class="icon"><use href="#icon-alert"/></svg></span>
+              <h4 class="tone-card__title">7.1 · למה AI טועה לפעמים</h4>
+              <p class="tone-card__effect">מושג ה־Hallucinations · למה הוא נשמע בטוח כשהוא טועה · Knowledge Cutoff · חוסר בהבנה תרבותית מקומית.</p>
+            </li>
+            <li class="tone-card">
+              <span class="tone-card__icon" aria-hidden="true"><svg class="icon"><use href="#icon-scope"/></svg></span>
+              <h4 class="tone-card__title">7.2 · איך לעבוד נכון עם AI</h4>
+              <p class="tone-card__effect">Fact-checking · שימוש ב־AI כ"טיוטה ראשונה" ולא כתוצר סופי · פיתוח חשיבה ביקורתית מול התשובות.</p>
+            </li>
+            <li class="tone-card">
+              <span class="tone-card__icon" aria-hidden="true"><svg class="icon"><use href="#icon-shield"/></svg></span>
+              <h4 class="tone-card__title">7.3 · פרטיות ובטיחות</h4>
+              <p class="tone-card__effect">מה אסור לשתף — סיסמאות · פרטי בנק · מידע רפואי רגיש — והבנה איך המידע עשוי לשמש את המודלים.</p>
+            </li>
+          </ol>
+        </article>
+
+        <article class="surface surface--portal mirror-statement">
+          <span class="mirror-statement__icon" aria-hidden="true">
+            <svg class="icon icon--xl" style="color:rgba(140,220,200,0.95);"><use href="#icon-warning"/></svg>
+          </span>
+          <h3 class="mirror-statement__title">ארבעה כללי הזהב לעבודה בטוחה</h3>
+          <ul class="mirror-statement__list">
+            <li><strong>אמת מידע קריטי במקור חיצוני</strong></li>
+            <li><strong>אל תשתף סיסמאות / מידע רגיש</strong></li>
+            <li><strong>תפוס את AI כטיוטה — לא כתוצר</strong></li>
+            <li><strong>פתח חשיבה ביקורתית מול כל תשובה</strong></li>
+          </ul>
+          <p class="mirror-statement__final">
+            <strong>אמון — אבל עם עיניים פתוחות.</strong> זה <em>לא מצמצם את
+            הכלי — זה מנצל אותו נכון.</em>
+          </p>
+        </article>
+      </section>
+
+      <!-- ▓▓▓ ACT 10 · CHAPTER 8 — חשיבה מתקדמת ▓▓▓ -->
+      <section
+        id="chapter-8"
+        class="scene scene--concept scene--feature"
+        data-scene-mood="violet"
+        data-scene-act="10"
+        style="--feature-eyebrow:'פרק 08 · CHAPTER EIGHT';"
+      >
+        <div class="scene-bg-glow" aria-hidden="true"></div>
+
+        <header class="scene-header">
+          <span class="meta-chip">🚀 פרק 08 · המבט קדימה</span>
+          <h2 class="scene-title">
+            פרק 8 — <em>חשיבה מתקדמת על AI.</em>
+          </h2>
+          <p class="scene-lede">
+            אחרי שכל הכלים בידיים — מגיע <strong>הרגע להרים את הראש.</strong>
+            איך AI משנה את העולם, איפה הוא חזק יותר מאיתנו, איפה אנחנו חזקים
+            יותר ממנו, <em>ולאן זה הולך מכאן.</em>
+          </p>
+        </header>
+
+        <article class="surface surface--hologram tone-grid" aria-label="שלושת השיעורים של פרק 8">
+          <header class="verb-matrix__header">
+            <span class="meta-chip meta-chip--violet">📚 3 שיעורים · 3 LESSONS</span>
+            <h3 class="verb-matrix__title">המסלול של הפרק</h3>
+          </header>
+          <ol class="tone-grid__items">
+            <li class="tone-card">
+              <span class="tone-card__icon" aria-hidden="true"><svg class="icon"><use href="#icon-globe"/></svg></span>
+              <h4 class="tone-card__title">8.1 · איך AI משנה את העולם</h4>
+              <p class="tone-card__effect">השינוי בשוק העבודה · בלמידה האקדמית · איך יצירת תוכן הופכת לזמינה לכולם — והמשמעות התרבותית של הרגע הזה.</p>
+            </li>
+            <li class="tone-card">
+              <span class="tone-card__icon" aria-hidden="true"><svg class="icon"><use href="#icon-balance"/></svg></span>
+              <h4 class="tone-card__title">8.2 · AI מול בני אדם</h4>
+              <p class="tone-card__effect">חוזקות ה־AI (מהירות, ידע) מול חוזקות האדם (יצירתיות, אתיקה, רגש) · המודל המוצלח — שיתוף פעולה (Centaur) בין אדם למכונה.</p>
+            </li>
+            <li class="tone-card">
+              <span class="tone-card__icon" aria-hidden="true"><svg class="icon"><use href="#icon-rocket"/></svg></span>
+              <h4 class="tone-card__title">8.3 · העתיד של AI Assistants</h4>
+              <p class="tone-card__effect">מושג ה־Agents — עוזרים שגם מבצעים פעולות באופן עצמאי · איך ייראה יום עבודה בעולם של AI מותאם אישית.</p>
+            </li>
+          </ol>
+        </article>
+
+        <article class="surface surface--portal gold-rule">
+          <span class="meta-chip meta-chip--violet">📌 הסגירה של הקורס</span>
+          <p>
+            <strong>המהפכה לא בשאלה "אם" — אלא בשאלה "איך".</strong> אתה לא
+            יכול לעצור אותה, אבל אתה <em>יכול לבחור איך לרכוב עליה.</em> הקורס
+            הזה נותן לך את האוכף.
+          </p>
+        </article>
+      </section>
+
+      <!-- ▓▓▓ ACT 11 · LEARNING OUTCOMES ▓▓▓ -->
+      <section id="course-outcomes" class="scene scene--summary" data-scene-mood="ember" data-scene-act="11">
+        <div class="scene-bg-glow" aria-hidden="true"></div>
+
+        <header class="scene-header scene-header--centered">
+          <span class="meta-chip meta-chip--ember">🎓 Outcomes · תוצרי הקורס</span>
+          <h2 class="scene-title">
+            עם מה <em>תצא מהקורס?</em>
+          </h2>
+          <p class="scene-lede">
+            ארבעה תוצרים שנשארים איתך לכל החיים. <strong>לא רק "מה שלמדתי" —
+            אלא איך אני חושב.</strong>
+          </p>
+        </header>
+
+        <article class="surface surface--hologram tone-grid" aria-label="ארבעת התוצרים של הקורס">
+          <header class="verb-matrix__header">
+            <span class="meta-chip meta-chip--ember">🎯 Four Outcomes · ארבעה תוצרים</span>
+            <h3 class="verb-matrix__title">בסיום הקורס תדע —</h3>
+          </header>
+          <ol class="tone-grid__items">
+            <li class="tone-card">
+              <span class="tone-card__icon" aria-hidden="true"><svg class="icon"><use href="#icon-brain"/></svg></span>
+              <h4 class="tone-card__title">להבין את הלוגיקה</h4>
+              <p class="tone-card__effect">להבין את הלוגיקה שמאחורי התשובות של Claude — ולכן <em>לחזות מתי הוא יענה טוב ומתי הוא לא.</em></p>
+            </li>
+            <li class="tone-card">
+              <span class="tone-card__icon" aria-hidden="true"><svg class="icon"><use href="#icon-chat"/></svg></span>
+              <h4 class="tone-card__title">לנהל דיאלוג מקצועי</h4>
+              <p class="tone-card__effect">לנהל דיאלוג מדויק שמביא לתוצאות איכותיות — לא רק לבקש, אלא <em>לנווט שיחה לעבר תוצאה.</em></p>
+            </li>
+            <li class="tone-card">
+              <span class="tone-card__icon" aria-hidden="true"><svg class="icon"><use href="#icon-bolt"/></svg></span>
+              <h4 class="tone-card__title">לחסוך זמן משמעותי</h4>
+              <p class="tone-card__effect">לחסוך זמן במטלות יומיומיות, לימודיות ומקצועיות — <em>שעות שהופכות לדקות, ימים שהופכים לשעות.</em></p>
+            </li>
+            <li class="tone-card">
+              <span class="tone-card__icon" aria-hidden="true"><svg class="icon"><use href="#icon-shield"/></svg></span>
+              <h4 class="tone-card__title">להשתמש בחוכמה</h4>
+              <p class="tone-card__effect">להשתמש ב־AI בצורה בטוחה, אחראית וחכמה — לדעת איפה לסמוך, איפה לבדוק, <em>ומה לא לחצות.</em></p>
+            </li>
+          </ol>
+        </article>
+
+        <article class="surface surface--hologram next-chapter-teaser">
+          <span class="meta-chip">Final Word · המילה האחרונה</span>
+          <p>
+            <strong>AI כבר כאן. השאלה היחידה היא איך אתה ניגש אליו.</strong>
+            הקורס הזה לא הופך אותך ל"מומחה AI" — הוא הופך אותך <em>למי שיודע
+            לרכוב על המהפכה.</em> וזה, בסוף, ההבדל היחיד שיש בעידן הזה.
+          </p>
+        </article>
+      </section>
+
+      <!-- ▓▓▓ ACT 12 · OWNERSHIP CHAMBER ▓▓▓ -->
+      <section
+        id="ownership-chamber"
+        class="scene scene--ownership ownership-chamber"
+        data-scene-mood="violet"
+        data-scene-act="12"
+      >
+        <div class="scene-bg-glow" aria-hidden="true"></div>
+
+        <div class="ownership-chamber__atmosphere" aria-hidden="true">
+          <div class="ownership-chamber__seal-ring ownership-chamber__seal-ring--outer"></div>
+          <div class="ownership-chamber__seal-ring ownership-chamber__seal-ring--mid"></div>
+          <div class="ownership-chamber__seal-ring ownership-chamber__seal-ring--inner"></div>
+          <div class="ownership-chamber__spark"></div>
+        </div>
+
+        <div class="completion-seal" role="status" aria-label="הסילבוס הושלם">
+          <div class="completion-seal__badge" aria-hidden="true">
+            <svg class="icon"><use href="#icon-check"/></svg>
+          </div>
+          <h3 class="completion-seal__title">הסילבוס נחתם</h3>
+          <p class="completion-seal__subtitle">8 פרקים · 24 שיעורים · מסע אחד שלם</p>
+          <div class="completion-seal__divider" aria-hidden="true"></div>
+        </div>
+
+        <header class="scene-header scene-header--centered">
+          <span class="meta-chip">חתימת בעלות</span>
+          <h2 class="scene-title">המחבר של הקורס</h2>
+        </header>
+
+        <div class="signature-glyph" aria-label="חתימה הולוגרפית של היוצר">
+          <span class="signature-glyph__char">י</span>
+          <span class="signature-glyph__char">ו</span>
+          <span class="signature-glyph__char">ב</span>
+          <span class="signature-glyph__char">ל</span>
+          <span class="signature-glyph__space" aria-hidden="true"></span>
+          <span class="signature-glyph__char">ז</span>
+          <span class="signature-glyph__char">כ</span>
+          <span class="signature-glyph__char">א</span>
+          <span class="signature-glyph__char">י</span>
+        </div>
+
+        <p class="ownership-name">יובל זכאי</p>
+
+        <ul class="ownership-contact" aria-label="פרטי קשר של היוצר">
+          <li>
+            <a class="meta-chip meta-chip--ember ownership-contact__chip" href="mailto:yuvalzakay25@gmail.com">
+              yuvalzakay25@gmail.com
+            </a>
+          </li>
+          <li>
+            <a class="meta-chip meta-chip--ember ownership-contact__chip" href="tel:+972533339341">
+              053-3339341
+            </a>
+          </li>
+        </ul>
+
+        <article class="surface surface--hologram copyright-seal">
+          <p class="copyright-seal__year">© 2026</p>
+          <p class="copyright-seal__clause">
+            כל הזכויות שמורות ליובל זכאי. אסור לשכפל, להפיץ או ללמד מחומר זה
+            ללא רישיון בכתב מהיוצר.
+          </p>
+          <p class="copyright-seal__sub">
+            סילבוס "Claude 101" — Course Syllabus · 00 · המסע המלא.
+          </p>
+        </article>
+      </section>
+    </main>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+       SCROLL-RETURN BEACON
+       ═══════════════════════════════════════════════════════════════════ -->
+    <button class="scroll-return" type="button" data-state="hidden" aria-label="חזרה לראש הסילבוס" title="חזרה לראש הסילבוס">
+      <span class="scroll-return__ring" aria-hidden="true"></span>
+      <span class="scroll-return__halo" aria-hidden="true"></span>
+      <svg class="scroll-return__glyph" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 19 V6 M6 12 L12 6 L18 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </button>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+    <script src="./script.js" defer></script>
+  </body>
+</html>

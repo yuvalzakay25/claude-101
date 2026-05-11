@@ -1,0 +1,1056 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content="פרק 7.3 — פרטיות ובטיחות בסיסית ב־Claude · Module 7 · Lesson 7.3 — מה אסור לשתף עם AI, ולמה AI Privacy Awareness כל כך חשוב."
+    />
+
+    <title>פרק 7.3 — פרטיות ובטיחות בסיסית ב־Claude · Lesson 7.3 · Claude 101</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./print.css" media="print" />
+  </head>
+
+  <body data-mood="ember" data-hud-revealed="false">
+    <!-- ═══════════════════════════════════════════════════════════════════
+       SVG ICON SPRITE
+       ═══════════════════════════════════════════════════════════════════ -->
+    <svg class="icon-sprite" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden;">
+      <defs>
+        <symbol id="icon-brain" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"
+            d="M9 4a3 3 0 0 0-3 3v0a2.5 2.5 0 0 0-2 4 3 3 0 0 0 0 5 2.5 2.5 0 0 0 2 4 3 3 0 0 0 3 3v-15Z M15 4a3 3 0 0 1 3 3v0a2.5 2.5 0 0 1 2 4 3 3 0 0 1 0 5 2.5 2.5 0 0 1-2 4 3 3 0 0 1-3 3v-15Z M9 12h6 M11 8h2 M11 16h2"/>
+        </symbol>
+        <symbol id="icon-target" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <circle cx="12" cy="12" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <circle cx="12" cy="12" r="2" fill="currentColor"/>
+        </symbol>
+        <symbol id="icon-bolt" viewBox="0 0 24 24">
+          <path fill="currentColor" d="M14 2 L4 14 L10.5 14 L9 22 L20 9.5 L13 9.5 Z"/>
+        </symbol>
+        <symbol id="icon-cycle" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"
+            d="M3 12 A9 9 0 0 1 19 6 M19 3 V6 H16 M21 12 A9 9 0 0 1 5 18 M5 21 V18 H8"/>
+        </symbol>
+        <symbol id="icon-chat" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"
+            d="M4 5 H20 A1 1 0 0 1 21 6 V16 A1 1 0 0 1 20 17 H10 L6 21 V17 H4 A1 1 0 0 1 3 16 V6 A1 1 0 0 1 4 5 Z"/>
+          <line x1="7" y1="9.5" x2="17" y2="9.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          <line x1="7" y1="13" x2="14" y2="13" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        </symbol>
+        <symbol id="icon-document" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"
+            d="M6 3 H14 L18 7 V21 H6 Z M14 3 V7 H18"/>
+          <line x1="9" y1="11" x2="15" y2="11" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          <line x1="9" y1="14" x2="15" y2="14" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          <line x1="9" y1="17" x2="13" y2="17" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        </symbol>
+        <symbol id="icon-window" viewBox="0 0 24 24">
+          <rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <line x1="3" y1="9" x2="21" y2="9" stroke="currentColor" stroke-width="1.4"/>
+          <line x1="12" y1="9" x2="12" y2="20" stroke="currentColor" stroke-width="1.4"/>
+        </symbol>
+        <symbol id="icon-scope" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="6" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <line x1="15.5" y1="15.5" x2="20" y2="20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          <line x1="8" y1="11" x2="14" y2="11" stroke="currentColor" stroke-width="1.4"/>
+          <line x1="11" y1="8" x2="11" y2="14" stroke="currentColor" stroke-width="1.4"/>
+        </symbol>
+        <symbol id="icon-alert" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M12 3 L22 20 H2 Z"/>
+          <line x1="12" y1="10" x2="12" y2="14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="12" cy="17" r="1" fill="currentColor"/>
+        </symbol>
+        <symbol id="icon-warning" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <line x1="12" y1="7" x2="12" y2="13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="12" cy="16.5" r="1" fill="currentColor"/>
+        </symbol>
+        <symbol id="icon-spiral" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+            d="M12 12 m -1 0 a 1 1 0 1 1 2 0 a 2 2 0 1 1 -4 0 a 3.5 3.5 0 1 1 7 0 a 5.5 5.5 0 1 1 -11 0 a 8 8 0 1 1 16 0"/>
+        </symbol>
+        <symbol id="icon-contradict" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"
+            d="M3 9 H21 M6 6 L3 9 L6 12 M21 15 H3 M18 12 L21 15 L18 18"/>
+        </symbol>
+        <symbol id="icon-robot" viewBox="0 0 24 24">
+          <rect x="5" y="7" width="14" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <line x1="12" y1="3" x2="12" y2="7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <circle cx="12" cy="3" r="1.2" fill="currentColor"/>
+          <circle cx="9" cy="12" r="1.2" fill="currentColor"/>
+          <circle cx="15" cy="12" r="1.2" fill="currentColor"/>
+          <line x1="9" y1="16" x2="15" y2="16" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        </symbol>
+        <symbol id="icon-sparkle" viewBox="0 0 24 24">
+          <path fill="currentColor" d="M12 2 L13 10 L22 12 L13 14 L12 22 L11 14 L2 12 L11 10 Z"/>
+        </symbol>
+        <symbol id="icon-globe" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <ellipse cx="12" cy="12" rx="4" ry="9" fill="none" stroke="currentColor" stroke-width="1.4"/>
+          <line x1="3" y1="12" x2="21" y2="12" stroke="currentColor" stroke-width="1.4"/>
+        </symbol>
+        <symbol id="icon-check" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+            d="M4 12.5 L9.5 18 L20 6"/>
+        </symbol>
+        <symbol id="icon-x" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            d="M6 6 L18 18 M18 6 L6 18"/>
+        </symbol>
+        <symbol id="icon-grad" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"
+            d="M2 9 L12 4 L22 9 L12 14 Z M6 11 V16 C6 17.5 9 19 12 19 C15 19 18 17.5 18 16 V11"/>
+          <line x1="20" y1="9" x2="20" y2="14" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        </symbol>
+        <symbol id="icon-burst" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <line x1="12" y1="2" x2="12" y2="5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <line x1="12" y1="19" x2="12" y2="22" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <line x1="2" y1="12" x2="5" y2="12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <line x1="19" y1="12" x2="22" y2="12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <line x1="5" y1="5" x2="7" y2="7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <line x1="17" y1="17" x2="19" y2="19" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <line x1="5" y1="19" x2="7" y2="17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <line x1="17" y1="7" x2="19" y2="5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </symbol>
+        <symbol id="icon-code" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"
+            d="M8 6 L2 12 L8 18 M16 6 L22 12 L16 18 M14 4 L10 20"/>
+        </symbol>
+        <symbol id="icon-link" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"
+            d="M10 14 a4 4 0 0 1 0-5.66 l3.5-3.5 a4 4 0 0 1 5.66 5.66 l-1.5 1.5 M14 10 a4 4 0 0 1 0 5.66 l-3.5 3.5 a4 4 0 0 1-5.66-5.66 l1.5-1.5"/>
+        </symbol>
+        <symbol id="icon-hand" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"
+            d="M9 11 V4 a1.5 1.5 0 0 1 3 0 V11 M12 11 V3 a1.5 1.5 0 0 1 3 0 V11 M15 11 V4 a1.5 1.5 0 0 1 3 0 V13 M9 11 V7 a1.5 1.5 0 0 0 -3 0 V15 c0 4 3 7 7 7 a7 7 0 0 0 5-2"/>
+        </symbol>
+        <symbol id="icon-shield" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"
+            d="M12 3 L20 6 V12 C20 17 16 20 12 21 C8 20 4 17 4 12 V6 Z"/>
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M9 12 L11 14 L15 10"/>
+        </symbol>
+        <symbol id="icon-balance" viewBox="0 0 24 24">
+          <line x1="12" y1="3" x2="12" y2="21" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <line x1="6" y1="20" x2="18" y2="20" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <line x1="4" y1="7" x2="20" y2="7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <path fill="none" stroke="currentColor" stroke-width="1.4" d="M4 7 L1 13 a3 3 0 0 0 6 0 Z"/>
+          <path fill="none" stroke="currentColor" stroke-width="1.4" d="M20 7 L17 13 a3 3 0 0 0 6 0 Z"/>
+        </symbol>
+        <symbol id="icon-search" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <line x1="16" y1="16" x2="21" y2="21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </symbol>
+        <!-- ─── Lesson-1.3-specific additions ─── -->
+        <symbol id="icon-prompt" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"
+            d="M4 6 L9 12 L4 18 M11 18 H20"/>
+        </symbol>
+        <symbol id="icon-layers" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"
+            d="M12 3 L21 8 L12 13 L3 8 Z M3 13 L12 18 L21 13 M3 18 L12 23 L21 18"/>
+        </symbol>
+        <symbol id="icon-thread" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+            d="M3 6 H10 A3 3 0 0 1 13 9 V12 A3 3 0 0 0 16 15 H21 M3 12 H7 A3 3 0 0 1 10 15 V18"/>
+          <circle cx="3" cy="6" r="1.4" fill="currentColor"/>
+          <circle cx="21" cy="15" r="1.4" fill="currentColor"/>
+        </symbol>
+        <symbol id="icon-precision" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <line x1="12" y1="2" x2="12" y2="22" stroke="currentColor" stroke-width="1.4" opacity="0.5"/>
+          <line x1="2" y1="12" x2="22" y2="12" stroke="currentColor" stroke-width="1.4" opacity="0.5"/>
+          <circle cx="12" cy="12" r="1.6" fill="currentColor"/>
+        </symbol>
+        <symbol id="icon-funnel" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"
+            d="M3 4 H21 L14 12 V20 L10 22 V12 Z"/>
+        </symbol>
+        <symbol id="icon-list" viewBox="0 0 24 24">
+          <line x1="8" y1="6" x2="21" y2="6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <line x1="8" y1="12" x2="21" y2="12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <line x1="8" y1="18" x2="21" y2="18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <circle cx="4" cy="6" r="1.4" fill="currentColor"/>
+          <circle cx="4" cy="12" r="1.4" fill="currentColor"/>
+          <circle cx="4" cy="18" r="1.4" fill="currentColor"/>
+        </symbol>
+        <symbol id="icon-mic" viewBox="0 0 24 24">
+          <rect x="9" y="3" width="6" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+            d="M5 11 V12 A7 7 0 0 0 19 12 V11 M12 19 V22 M8 22 H16"/>
+        </symbol>
+        <symbol id="icon-puzzle" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"
+            d="M4 4 H10 V6 a2 2 0 0 0 4 0 V4 H20 V10 H18 a2 2 0 0 0 0 4 H20 V20 H14 V18 a2 2 0 0 0 -4 0 V20 H4 V14 H6 a2 2 0 0 0 0 -4 H4 Z"/>
+        </symbol>
+      </defs>
+    </svg>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+       ATMOSPHERE LAYER
+       ═══════════════════════════════════════════════════════════════════ -->
+    <div class="atmosphere-layer" aria-hidden="true">
+      <div class="deep-fog"></div>
+      <div class="ambient-fog"></div>
+      <svg class="neural-grid" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <pattern id="grid-cell" x="0" y="0" width="80" height="80" patternUnits="userSpaceOnUse">
+            <path d="M 80 0 L 0 0 0 80" fill="none" stroke="rgba(245,241,236,0.06)" stroke-width="0.5" />
+          </pattern>
+          <radialGradient id="grid-fade" cx="50%" cy="50%" r="55%">
+            <stop offset="0%" stop-color="rgba(245,241,236,0)" />
+            <stop offset="60%" stop-color="rgba(245,241,236,0.6)" />
+            <stop offset="100%" stop-color="rgba(245,241,236,0.95)" />
+          </radialGradient>
+          <mask id="grid-mask"><rect width="100%" height="100%" fill="url(#grid-fade)" /></mask>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#grid-cell)" mask="url(#grid-mask)" />
+      </svg>
+      <div class="light-beams">
+        <div class="beam beam--ember"></div>
+        <div class="beam beam--violet"></div>
+      </div>
+      <canvas class="particle-field"></canvas>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+       FLOATING GLYPH LAYER
+       ═══════════════════════════════════════════════════════════════════ -->
+    <div class="floating-claude-layer" aria-hidden="true">
+      <span class="float-glyph float-glyph--asterisk float-glyph--xl" style="top:8%;right:6%;animation-duration:22s;animation-delay:-3s;">
+        <svg viewBox="0 0 100 100" fill="none">
+          <path d="M50 4 L54 46 L96 50 L54 54 L50 96 L46 54 L4 50 L46 46 Z" fill="currentColor"/>
+          <path d="M50 14 L52 48 L86 50 L52 52 L50 86 L48 52 L14 50 L48 48 Z" fill="currentColor" opacity="0.55" transform="rotate(45 50 50)"/>
+        </svg>
+      </span>
+      <span class="float-glyph float-glyph--asterisk float-glyph--md" style="top:18%;left:7%;animation-duration:28s;animation-delay:-9s;">
+        <svg viewBox="0 0 100 100" fill="none">
+          <path d="M50 4 L54 46 L96 50 L54 54 L50 96 L46 54 L4 50 L46 46 Z" fill="currentColor"/>
+          <path d="M50 14 L52 48 L86 50 L52 52 L50 86 L48 52 L14 50 L48 48 Z" fill="currentColor" opacity="0.55" transform="rotate(45 50 50)"/>
+        </svg>
+      </span>
+      <span class="float-glyph float-glyph--asterisk float-glyph--sm" style="top:46%;right:12%;animation-duration:18s;animation-delay:-5s;">
+        <svg viewBox="0 0 100 100" fill="none"><path d="M50 4 L54 46 L96 50 L54 54 L50 96 L46 54 L4 50 L46 46 Z" fill="currentColor"/></svg>
+      </span>
+      <span class="float-glyph float-glyph--asterisk float-glyph--xs" style="top:72%;left:14%;animation-duration:24s;animation-delay:-12s;">
+        <svg viewBox="0 0 100 100" fill="none"><path d="M50 4 L54 46 L96 50 L54 54 L50 96 L46 54 L4 50 L46 46 Z" fill="currentColor"/></svg>
+      </span>
+      <span class="float-glyph float-glyph--asterisk float-glyph--xs" style="top:88%;right:32%;animation-duration:20s;animation-delay:-7s;">
+        <svg viewBox="0 0 100 100" fill="none"><path d="M50 4 L54 46 L96 50 L54 54 L50 96 L46 54 L4 50 L46 46 Z" fill="currentColor"/></svg>
+      </span>
+      <span class="float-glyph float-glyph--asterisk float-glyph--lg" style="top:36%;left:24%;animation-duration:30s;animation-delay:-15s;">
+        <svg viewBox="0 0 100 100" fill="none">
+          <path d="M50 4 L54 46 L96 50 L54 54 L50 96 L46 54 L4 50 L46 46 Z" fill="currentColor"/>
+          <path d="M50 14 L52 48 L86 50 L52 52 L50 86 L48 52 L14 50 L48 48 Z" fill="currentColor" opacity="0.5" transform="rotate(45 50 50)"/>
+        </svg>
+      </span>
+      <span class="float-glyph float-glyph--asterisk float-glyph--md" style="top:64%;right:22%;animation-duration:26s;animation-delay:-6s;">
+        <svg viewBox="0 0 100 100" fill="none">
+          <path d="M50 4 L54 46 L96 50 L54 54 L50 96 L46 54 L4 50 L46 46 Z" fill="currentColor"/>
+          <path d="M50 14 L52 48 L86 50 L52 52 L50 86 L48 52 L14 50 L48 48 Z" fill="currentColor" opacity="0.5" transform="rotate(45 50 50)"/>
+        </svg>
+      </span>
+      <span class="float-glyph float-glyph--terminal" style="top:30%;left:4%;animation-duration:26s;animation-delay:-4s;">
+        <svg viewBox="0 0 64 44" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="4" width="60" height="36" rx="4" />
+          <line x1="2" y1="12" x2="62" y2="12" />
+          <circle cx="8" cy="8" r="1.2" fill="currentColor" stroke="none" />
+          <circle cx="13" cy="8" r="1.2" fill="currentColor" stroke="none" />
+          <circle cx="18" cy="8" r="1.2" fill="currentColor" stroke="none" />
+          <path d="M10 22 L16 27 L10 32" />
+          <line x1="20" y1="32" x2="32" y2="32" />
+        </svg>
+      </span>
+      <span class="float-glyph float-glyph--terminal" style="top:50%;right:36%;animation-duration:32s;animation-delay:-18s;">
+        <svg viewBox="0 0 64 44" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="4" width="60" height="36" rx="4" />
+          <line x1="2" y1="12" x2="62" y2="12" />
+          <path d="M10 22 L16 27 L10 32" />
+          <line x1="20" y1="32" x2="34" y2="32" />
+          <line x1="20" y1="26" x2="40" y2="26" />
+        </svg>
+      </span>
+      <span class="float-glyph float-glyph--brackets" style="top:62%;right:6%;animation-duration:30s;animation-delay:-11s;">
+        <svg viewBox="0 0 48 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 6 L4 14 L12 22" />
+          <path d="M36 6 L44 14 L36 22" />
+          <line x1="28" y1="4" x2="20" y2="24" />
+        </svg>
+      </span>
+      <span class="float-glyph float-glyph--braces" style="top:14%;right:38%;animation-duration:34s;animation-delay:-2s;">
+        <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 4 C9 4 9 12 9 18 C9 24 9 32 14 32" />
+          <path d="M22 4 C27 4 27 12 27 18 C27 24 27 32 22 32" />
+        </svg>
+      </span>
+      <span class="float-glyph float-glyph--spark" style="top:38%;left:42%;animation-duration:16s;animation-delay:-6s;">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 L14 10 L22 12 L14 14 L12 22 L10 14 L2 12 L10 10 Z" /></svg>
+      </span>
+      <span class="float-glyph float-glyph--spark float-glyph--xs" style="top:6%;left:30%;animation-duration:14s;animation-delay:-1s;">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 L14 10 L22 12 L14 14 L12 22 L10 14 L2 12 L10 10 Z" /></svg>
+      </span>
+      <span class="float-glyph float-glyph--spark float-glyph--xs" style="top:80%;right:18%;animation-duration:18s;animation-delay:-10s;">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 L14 10 L22 12 L14 14 L12 22 L10 14 L2 12 L10 10 Z" /></svg>
+      </span>
+      <span class="float-glyph float-glyph--word" style="top:54%;left:8%;animation-duration:32s;animation-delay:-8s;">
+        <span class="float-word">privacy</span>
+      </span>
+      <span class="float-glyph float-glyph--word" style="top:24%;right:10%;animation-duration:36s;animation-delay:-14s;">
+        <span class="float-word float-word--mono">security · first</span>
+      </span>
+      <span class="float-glyph float-glyph--word" style="top:40%;right:6%;animation-duration:38s;animation-delay:-16s;">
+        <span class="float-word">data · awareness</span>
+      </span>
+      <span class="float-glyph float-glyph--word" style="top:68%;left:50%;animation-duration:36s;animation-delay:-7s;">
+        <span class="float-word">no · sharing</span>
+      </span>
+      <span class="float-glyph float-glyph--word" style="top:6%;left:68%;animation-duration:34s;animation-delay:-19s;">
+        <span class="float-word float-word--mono">local → cloud</span>
+      </span>
+      <span class="float-glyph float-glyph--word" style="top:84%;right:48%;animation-duration:32s;animation-delay:-11s;">
+        <span class="float-word float-word--mono">protect(credentials)</span>
+      </span>
+      <span class="float-glyph float-glyph--word" style="top:32%;left:36%;animation-duration:36s;animation-delay:-4s;">
+        <span class="float-word float-word--mono">safe · limits</span>
+      </span>
+      <span class="float-glyph float-glyph--prompt" style="top:76%;left:38%;animation-duration:20s;animation-delay:-13s;">
+        <span class="float-word float-word--mono">&gt;_</span>
+      </span>
+      <span class="float-glyph float-glyph--prompt float-glyph--xs" style="top:10%;left:42%;animation-duration:18s;animation-delay:-5s;">
+        <span class="float-word float-word--mono">v7.3</span>
+      </span>
+      <span class="float-glyph float-glyph--prompt float-glyph--xs" style="top:58%;right:14%;animation-duration:20s;animation-delay:-12s;">
+        <span class="float-word float-word--mono">// secure</span>
+      </span>
+      <span class="float-glyph float-glyph--prompt float-glyph--xs" style="top:34%;right:20%;animation-duration:22s;animation-delay:-17s;">
+        <span class="float-word float-word--mono">safety</span>
+      </span>
+      <span class="float-glyph float-glyph--prompt float-glyph--xs" style="top:78%;left:6%;animation-duration:24s;animation-delay:-9s;">
+        <span class="float-word float-word--mono">encrypt()</span>
+      </span>
+      <span class="float-glyph float-glyph--prompt float-glyph--xs" style="top:48%;right:72%;animation-duration:20s;animation-delay:-14s;">
+        <span class="float-word float-word--mono">api · keys</span>
+      </span>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+       ROCKET-FLIGHT LAYER
+       ═══════════════════════════════════════════════════════════════════ -->
+    <div class="rocket-flight-layer" aria-hidden="true">
+      <span class="rocket-glyph rocket-glyph--path-a">
+        <svg viewBox="0 0 80 30" fill="none">
+          <path class="rocket-glyph__flame" d="M0 15 L10 8 L18 12 L24 9 L28 15 L24 21 L18 18 L10 22 Z" />
+          <path class="rocket-glyph__flame rocket-glyph__flame--inner" d="M6 15 L14 11 L20 14 L22 15 L20 16 L14 19 Z" />
+          <path class="rocket-glyph__body" d="M22 9 L60 9 Q72 9 78 15 Q72 21 60 21 L22 21 Z" />
+          <path class="rocket-glyph__fin" d="M30 9 L36 2 L42 9 Z" />
+          <path class="rocket-glyph__fin" d="M30 21 L36 28 L42 21 Z" />
+          <rect class="rocket-glyph__seam" x="46" y="9" width="2" height="12" />
+          <circle class="rocket-glyph__port" cx="68" cy="15" r="3" />
+        </svg>
+      </span>
+      <span class="rocket-glyph rocket-glyph--path-b">
+        <svg viewBox="0 0 80 30" fill="none">
+          <path class="rocket-glyph__flame" d="M0 15 L10 8 L18 12 L24 9 L28 15 L24 21 L18 18 L10 22 Z" />
+          <path class="rocket-glyph__flame rocket-glyph__flame--inner" d="M6 15 L14 11 L20 14 L22 15 L20 16 L14 19 Z" />
+          <path class="rocket-glyph__body" d="M22 9 L60 9 Q72 9 78 15 Q72 21 60 21 L22 21 Z" />
+          <path class="rocket-glyph__fin" d="M30 9 L36 2 L42 9 Z" />
+          <path class="rocket-glyph__fin" d="M30 21 L36 28 L42 21 Z" />
+          <rect class="rocket-glyph__seam" x="46" y="9" width="2" height="12" />
+          <circle class="rocket-glyph__port" cx="68" cy="15" r="3" />
+        </svg>
+      </span>
+      <span class="rocket-glyph rocket-glyph--path-c">
+        <svg viewBox="0 0 80 30" fill="none">
+          <path class="rocket-glyph__flame" d="M0 15 L10 8 L18 12 L24 9 L28 15 L24 21 L18 18 L10 22 Z" />
+          <path class="rocket-glyph__flame rocket-glyph__flame--inner" d="M6 15 L14 11 L20 14 L22 15 L20 16 L14 19 Z" />
+          <path class="rocket-glyph__body" d="M22 9 L60 9 Q72 9 78 15 Q72 21 60 21 L22 21 Z" />
+          <path class="rocket-glyph__fin" d="M30 9 L36 2 L42 9 Z" />
+          <path class="rocket-glyph__fin" d="M30 21 L36 28 L42 21 Z" />
+          <rect class="rocket-glyph__seam" x="46" y="9" width="2" height="12" />
+          <circle class="rocket-glyph__port" cx="68" cy="15" r="3" />
+        </svg>
+      </span>
+      <span class="rocket-glyph rocket-glyph--path-d">
+        <svg viewBox="0 0 80 30" fill="none">
+          <path class="rocket-glyph__flame" d="M0 15 L10 8 L18 12 L24 9 L28 15 L24 21 L18 18 L10 22 Z" />
+          <path class="rocket-glyph__flame rocket-glyph__flame--inner" d="M6 15 L14 11 L20 14 L22 15 L20 16 L14 19 Z" />
+          <path class="rocket-glyph__body" d="M22 9 L60 9 Q72 9 78 15 Q72 21 60 21 L22 21 Z" />
+          <path class="rocket-glyph__fin" d="M30 9 L36 2 L42 9 Z" />
+          <path class="rocket-glyph__fin" d="M30 21 L36 28 L42 21 Z" />
+          <rect class="rocket-glyph__seam" x="46" y="9" width="2" height="12" />
+          <circle class="rocket-glyph__port" cx="68" cy="15" r="3" />
+        </svg>
+      </span>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+       METEOR-SHOWER LAYER
+       ═══════════════════════════════════════════════════════════════════ -->
+    <div class="meteor-shower-layer" aria-hidden="true">
+      <span class="meteor meteor--1"></span>
+      <span class="meteor meteor--2"></span>
+      <span class="meteor meteor--3"></span>
+      <span class="meteor meteor--4"></span>
+      <span class="meteor meteor--5"></span>
+      <span class="meteor meteor--6"></span>
+      <span class="meteor meteor--7"></span>
+      <span class="meteor meteor--8"></span>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+       SPATIAL CURSOR
+       ═══════════════════════════════════════════════════════════════════ -->
+    <div class="spatial-cursor" aria-hidden="true">
+      <div class="cursor-halo"></div>
+      <div class="cursor-core"></div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+       CINEMATIC TOP HUD
+       ═══════════════════════════════════════════════════════════════════ -->
+    <header class="lesson-hud" data-hud-state="expanded" role="banner">
+      <div class="hud-sigil" aria-label="זהות שיעור">
+        <span class="hud-sigil__spark" aria-hidden="true"></span>
+        <span class="hud-sigil__id">7.3</span>
+        <span class="hud-sigil__course">Claude 101</span>
+      </div>
+
+      <nav class="hud-rail" aria-label="ניווט בין סצנות השיעור">
+        <div class="hud-rail__track">
+          <button class="hud-act" type="button" data-scene-act="0" data-state="current" aria-label="פתיחה">
+            <span class="hud-act__beacon" aria-hidden="true"></span><span class="hud-act__label">פתיחה</span><span class="hud-act__underbeam" aria-hidden="true"></span>
+          </button>
+          <button class="hud-act" type="button" data-scene-act="1" data-state="future" aria-label="סכנה פסיכולוגית">
+            <span class="hud-act__beacon" aria-hidden="true"></span><span class="hud-act__label">פסיכולוגיה</span><span class="hud-act__underbeam" aria-hidden="true"></span>
+          </button>
+          <button class="hud-act" type="button" data-scene-act="2" data-state="future" aria-label="מאחורי הקלעים">
+            <span class="hud-act__beacon" aria-hidden="true"></span><span class="hud-act__label">מאחורי הקלעים</span><span class="hud-act__underbeam" aria-hidden="true"></span>
+          </button>
+          <button class="hud-act" type="button" data-scene-act="3" data-state="future" aria-label="מה אסור לשתף">
+            <span class="hud-act__beacon" aria-hidden="true"></span><span class="hud-act__label">אסור לשתף</span><span class="hud-act__underbeam" aria-hidden="true"></span>
+          </button>
+          <button class="hud-act" type="button" data-scene-act="4" data-state="future" aria-label="סיסמאות">
+            <span class="hud-act__beacon" aria-hidden="true"></span><span class="hud-act__label">סיסמאות</span><span class="hud-act__underbeam" aria-hidden="true"></span>
+          </button>
+          <button class="hud-act" type="button" data-scene-act="5" data-state="future" aria-label="מידע פיננסי">
+            <span class="hud-act__beacon" aria-hidden="true"></span><span class="hud-act__label">פיננסי</span><span class="hud-act__underbeam" aria-hidden="true"></span>
+          </button>
+          <button class="hud-act" type="button" data-scene-act="6" data-state="future" aria-label="מידע רפואי">
+            <span class="hud-act__beacon" aria-hidden="true"></span><span class="hud-act__label">רפואי</span><span class="hud-act__underbeam" aria-hidden="true"></span>
+          </button>
+          <button class="hud-act" type="button" data-scene-act="7" data-state="future" aria-label="מידע מזהה">
+            <span class="hud-act__beacon" aria-hidden="true"></span><span class="hud-act__label">מידע מזהה</span><span class="hud-act__underbeam" aria-hidden="true"></span>
+          </button>
+          <button class="hud-act" type="button" data-scene-act="8" data-state="future" aria-label="Privacy Awareness">
+            <span class="hud-act__beacon" aria-hidden="true"></span><span class="hud-act__label">Awareness</span><span class="hud-act__underbeam" aria-hidden="true"></span>
+          </button>
+          <button class="hud-act" type="button" data-scene-act="9" data-state="future" aria-label="שיפור מודלים">
+            <span class="hud-act__beacon" aria-hidden="true"></span><span class="hud-act__label">שיפור מודלים</span><span class="hud-act__underbeam" aria-hidden="true"></span>
+          </button>
+          <button class="hud-act" type="button" data-scene-act="10" data-state="future" aria-label="מערכות AI">
+            <span class="hud-act__beacon" aria-hidden="true"></span><span class="hud-act__label">מערכות שונות</span><span class="hud-act__underbeam" aria-hidden="true"></span>
+          </button>
+          <button class="hud-act" type="button" data-scene-act="11" data-state="future" aria-label="תובנה מקצועית">
+            <span class="hud-act__beacon" aria-hidden="true"></span><span class="hud-act__label">תובנה</span><span class="hud-act__underbeam" aria-hidden="true"></span>
+          </button>
+          <button class="hud-act" type="button" data-scene-act="12" data-state="future" aria-label="סיכום">
+            <span class="hud-act__beacon" aria-hidden="true"></span><span class="hud-act__label">סיכום</span><span class="hud-act__underbeam" aria-hidden="true"></span>
+          </button>
+          <button class="hud-act" type="button" data-scene-act="13" data-state="future" aria-label="חתימה">
+            <span class="hud-act__beacon" aria-hidden="true"></span><span class="hud-act__label">חתימה</span><span class="hud-act__underbeam" aria-hidden="true"></span>
+          </button>
+        </div>
+      </nav>
+
+      <div class="hud-progress-stream" aria-hidden="true"></div>
+
+      <a class="hud-signature" href="#ownership-chamber" aria-label="חתימת בעלות">
+        <span class="hud-signature__mark" aria-hidden="true">©</span>
+      </a>
+    </header>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+       PRESENTATION CONTAINER
+       ═══════════════════════════════════════════════════════════════════ -->
+    
+    <main class="presentation-container">
+
+      <!-- ▓▓▓ ACT 0 · Hero Awakening ▓▓▓ -->
+      <section id="hero-scene" class="scene scene--hero" data-scene-mood="ember" data-scene-act="0">
+        <div class="hero-atmosphere" aria-hidden="true">
+          <div class="hero-glow hero-glow--ember"></div>
+          <div class="hero-glow hero-glow--violet"></div>
+          <div class="hero-orbital-ring"></div>
+        </div>
+
+        <div class="hero-meta">
+          <span class="meta-chip">Module 7 · Lesson 7.3</span>
+          <span class="meta-chip meta-chip--ember">Claude 101 · פרק 7.3 · פרטיות ובטיחות בסיסית ב־Claude</span>
+        </div>
+
+        <h1 class="hero-title">
+          <span class="word">פרק</span>
+          <span class="word">7.3</span>
+          <span class="word">—</span>
+          <span class="word">פרטיות</span>
+          <span class="word">ובטיחות</span>
+          <span class="word">בסיסית</span>
+        </h1>
+
+        <p class="hero-subtitle">
+          זה אולי אחד הנושאים <strong>הכי חשובים בכל עולם ה-AI המודרני.</strong>
+          ולמה? כי ככל שמערכות כמו Claude נהיות <em>חכמות יותר, טבעיות יותר, ואנושיות יותר</em>, כך אנשים מתחילים לשתף איתן <strong>יותר מדי מידע.</strong>
+        </p>
+
+        <div class="hero-actions">
+          <a class="portal portal--primary" href="#act-1">
+            <span class="portal__label">להתחיל</span>
+            <span class="portal__edge" aria-hidden="true"></span>
+          </a>
+          <a class="portal portal--ghost" href="#summary-holographic">
+            <span class="portal__label">לסקור את התוכן</span>
+          </a>
+        </div>
+
+        <div class="scroll-hint" aria-hidden="true">
+          <span class="scroll-hint__label">גלול</span>
+          <div class="scroll-hint__line"></div>
+        </div>
+      </section>
+
+      <!-- ▓▓▓ ACT 1 · Psychological Danger ▓▓▓ -->
+      <section
+        id="act-1"
+        class="scene scene--concept scene--feature"
+        data-scene-mood="violet"
+        data-scene-act="1"
+        style="--feature-eyebrow:'הסכנה הפסיכולוגית · OPENING SCENE';"
+      >
+        <div class="scene-bg-glow" aria-hidden="true"></div>
+
+        <header class="scene-header">
+          <span class="meta-chip">🧠 7.3 · פסיכולוגיה</span>
+          <h2 class="scene-title">
+            שינוי מאוד עמוק <em>בהיסטוריה של טכנולוגיה.</em>
+          </h2>
+          <p class="scene-lede">
+            פעם מחשבים היו קרים, טכניים, "מכונות". אבל Conversational AI יוצר משהו חדש: <strong>תחושת שיחה אנושית.</strong> וכאן מתחילה הסכנה הפסיכולוגית.
+          </p>
+        </header>
+
+        <article class="surface surface--portal iron-law">
+          <span class="meta-chip meta-chip--ember">📌 המנגנון הפסיכולוגי</span>
+
+          <div class="iron-law__pair">
+            <div class="iron-law__cell iron-law__cell--good">
+              <span class="iron-law__verdict">האשליה</span>
+              <span class="iron-law__arrow" aria-hidden="true">→</span>
+              <span class="iron-law__result">Claude מגיב מהר, נשמע חכם, מדבר טבעי ונשמע אמפתי.</span>
+            </div>
+            <div class="iron-law__cell iron-law__cell--bad">
+              <span class="iron-law__verdict">התוצאה במוח</span>
+              <span class="iron-law__arrow" aria-hidden="true">→</span>
+              <span class="iron-law__result">המוח האנושי מתחיל להרגיש: "זה מקום בטוח לדבר בו".</span>
+            </div>
+          </div>
+
+          <p class="iron-law__caption">
+            <strong>⚠️ אבל מקצועית חייבים לזכור:</strong> Claude הוא <em>מערכת טכנולוגית</em>, לא חבר אישי ולא כספת פרטית.
+          </p>
+        </article>
+      </section>
+
+      <!-- ▓▓▓ ACT 2 · Behind the Scenes ▓▓▓ -->
+      <section id="act-2" class="scene scene--concept" data-scene-mood="ember" data-scene-act="2">
+        <div class="scene-bg-glow" aria-hidden="true"></div>
+
+        <header class="scene-header">
+          <span class="meta-chip">⚙️ Concept 01 · מאחורי הקלעים</span>
+          <h2 class="scene-title">
+            מה באמת קורה <em>מאחורי הקלעים?</em>
+          </h2>
+          <p class="scene-lede">
+            האשליה של "שיחה אישית" מסתירה את המציאות הטכנית. הנה מה שבאמת קורה לטקסט שלך.
+          </p>
+        </header>
+
+        <article class="surface surface--concept surface--neural">
+          <h3 class="concept-title">
+            <span class="meta-chip meta-chip--ember">KEY IDEA</span>
+            שרשרת המידע
+          </h3>
+
+          <div class="stratum" data-stratum="definition">
+            <span class="stratum__label">התהליך האמיתי</span>
+            <p>
+              כאשר אתה שולח הודעה ל-Claude:<br>
+              <strong>1. המידע עובר לשרתים.</strong><br>
+              <strong>2. המערכת מעבדת את הטקסט.</strong><br>
+              <strong>3. התוכן מנותח על ידי המודל.</strong><br>
+              <strong>4. לעיתים נשמר לפי מדיניות השירות והגדרות הפרטיות.</strong>
+            </p>
+          </div>
+
+          <div class="stratum" data-stratum="runtime">
+            <span class="stratum__label">🤯 המשמעות החשובה</span>
+            <p>
+              כל מידע שאתה שולח צריך להיות מידע שאתה <strong>מרגיש בנוח לחשוף למערכת טכנולוגית.</strong>
+            </p>
+          </div>
+        </article>
+      </section>
+
+      <!-- ▓▓▓ ACT 3 · What NOT to share ▓▓▓ -->
+      <section
+        id="act-3"
+        class="scene scene--concept scene--feature"
+        data-scene-mood="teal"
+        data-scene-act="3"
+        style="--feature-eyebrow:'החוקים · THE RULES';"
+      >
+        <div class="scene-bg-glow" aria-hidden="true"></div>
+
+        <header class="scene-header">
+          <span class="meta-chip">🚨 VISUAL MOMENT · מה אסור לשתף</span>
+          <h2 class="scene-title">
+            מה <em>אסור</em> לשתף עם AI?
+          </h2>
+          <p class="scene-lede">
+            וזה חלק קריטי במודעות דיגיטלית מודרנית. ישנם סוגים של מידע שלעולם, בשום מצב, <strong>אסור להזין לתוך מערכות שיחה.</strong>
+          </p>
+        </header>
+      </section>
+
+      <!-- ▓▓▓ ACT 4 · Passwords ▓▓▓ -->
+      <section id="act-4" class="scene scene--concept" data-scene-mood="ember" data-scene-act="4">
+        <div class="scene-bg-glow" aria-hidden="true"></div>
+
+        <header class="scene-header">
+          <span class="meta-chip">🔑 Rule 01 · סיסמאות וקודים</span>
+          <h2 class="scene-title">
+            לעולם לא לשתף <em>סיסמאות וקודי גישה.</em>
+          </h2>
+        </header>
+
+        <article class="surface surface--portal mirror-statement">
+          <span class="mirror-statement__icon" aria-hidden="true">
+            <svg class="icon icon--xl" style="color:rgba(255,180,150,0.95);"><use href="#icon-x"/></svg>
+          </span>
+          <h3 class="mirror-statement__title">מה נכלל בקטגוריה זו:</h3>
+          <ul class="mirror-statement__list">
+            <li><strong>❌ סיסמאות</strong></li>
+            <li><strong>❌ קודי OTP</strong></li>
+            <li><strong>❌ Recovery Codes</strong></li>
+            <li><strong>❌ Authentication Tokens</strong></li>
+            <li><strong>❌ API Keys פרטיים</strong></li>
+          </ul>
+          <p class="mirror-statement__final">
+            <strong>למה זה כל כך מסוכן?</strong> כי סיסמה היא מפתח גישה לזהות הדיגיטלית שלך. ברגע שמידע כזה נחשף, עלולה להיות גישה למיילים, חשבונות, כספים, שירותים אישיים ומידע פרטי.
+          </p>
+        </article>
+
+        <article class="surface surface--portal gold-rule">
+          <span class="meta-chip meta-chip--warn">📌 טעות של מתחילים</span>
+          <p>
+            הרבה מתחילים אומרים: <em>"ה-API שלי לא עובד, תבדוק מה הבעיה"</em> ומדביקים API Key אמיתי, Token אמיתי או Credentials אמיתיים.<br>
+            <strong>זה הרגל מסוכן מאוד.</strong> גם אם המערכת מאובטחת — אסור להתרגל לשתף Credentials.
+          </p>
+        </article>
+      </section>
+
+      <!-- ▓▓▓ ACT 5 · Financial ▓▓▓ -->
+      <section id="act-5" class="scene scene--concept" data-scene-mood="violet" data-scene-act="5">
+        <div class="scene-bg-glow" aria-hidden="true"></div>
+
+        <header class="scene-header">
+          <span class="meta-chip">💳 Rule 02 · מידע פיננסי</span>
+          <h2 class="scene-title">
+            לעולם לא לשתף <em>מידע פיננסי וחשבונות בנק.</em>
+          </h2>
+        </header>
+
+        <article class="surface surface--portal mirror-statement">
+          <span class="mirror-statement__icon" aria-hidden="true">
+            <svg class="icon icon--xl" style="color:rgba(180,150,255,0.95);"><use href="#icon-x"/></svg>
+          </span>
+          <h3 class="mirror-statement__title">מה נכלל בקטגוריה זו:</h3>
+          <ul class="mirror-statement__list">
+            <li><strong>❌ מספרי כרטיסי אשראי</strong></li>
+            <li><strong>❌ CVV</strong></li>
+            <li><strong>❌ מספרי חשבון</strong></li>
+            <li><strong>❌ פרטי התחברות לבנק</strong></li>
+            <li><strong>❌ מסמכים פיננסיים רגישים</strong></li>
+          </ul>
+          <p class="mirror-statement__final">
+            <strong>למה?</strong> כי מידע פיננסי הוא מהמידע הכי רגיש בעולם הדיגיטלי.
+          </p>
+        </article>
+      </section>
+
+      <!-- ▓▓▓ ACT 6 · Medical ▓▓▓ -->
+      <section id="act-6" class="scene scene--concept" data-scene-mood="teal" data-scene-act="6">
+        <div class="scene-bg-glow" aria-hidden="true"></div>
+
+        <header class="scene-header">
+          <span class="meta-chip">🏥 Rule 03 · מידע רפואי</span>
+          <h2 class="scene-title">
+            מידע <em>רפואי רגיש.</em>
+          </h2>
+          <p class="scene-lede">
+            וזה נושא חשוב מאוד בעידן ה-AI. AI יכול לעזור להסביר מידע רפואי <strong>כללי</strong>, אבל יש גבול ברור למה שראוי לשתף.
+          </p>
+        </header>
+
+        <article class="surface surface--portal mirror-statement">
+          <span class="mirror-statement__icon" aria-hidden="true">
+            <svg class="icon icon--xl" style="color:rgba(100,200,200,0.95);"><use href="#icon-alert"/></svg>
+          </span>
+          <h3 class="mirror-statement__title">לא מומלץ לשתף:</h3>
+          <ul class="mirror-statement__list">
+            <li><strong>❌ אבחונים אישיים רגישים</strong></li>
+            <li><strong>❌ מסמכים רפואיים מלאים</strong></li>
+            <li><strong>❌ מידע רפואי מזהה</strong></li>
+            <li><strong>❌ פרטים אינטימיים רגישים</strong></li>
+          </ul>
+          <p class="mirror-statement__final">
+            <strong>למה?</strong> כי מידע רפואי כולל פרטיות עמוקה, מידע אישי מאוד, ולעיתים <em>השלכות משפטיות וביטוחיות.</em>
+          </p>
+        </article>
+      </section>
+
+      <!-- ▓▓▓ ACT 7 · PII ▓▓▓ -->
+      <section id="act-7" class="scene scene--concept" data-scene-mood="ember" data-scene-act="7">
+        <div class="scene-bg-glow" aria-hidden="true"></div>
+
+        <header class="scene-header">
+          <span class="meta-chip">📄 Rule 04 · מידע מזהה</span>
+          <h2 class="scene-title">
+            מידע <em>אישי מזהה.</em>
+          </h2>
+        </header>
+
+        <article class="surface surface--portal mirror-statement">
+          <span class="mirror-statement__icon" aria-hidden="true">
+            <svg class="icon icon--xl" style="color:rgba(255,180,150,0.95);"><use href="#icon-shield"/></svg>
+          </span>
+          <h3 class="mirror-statement__title">לדוגמה:</h3>
+          <ul class="mirror-statement__list">
+            <li><strong>❌ תעודת זהות</strong></li>
+            <li><strong>❌ דרכון</strong></li>
+            <li><strong>❌ כתובת מלאה</strong></li>
+            <li><strong>❌ מספר טלפון פרטי</strong></li>
+            <li><strong>❌ מסמכים רשמיים רגישים</strong></li>
+          </ul>
+        </article>
+      </section>
+
+      <!-- ▓▓▓ ACT 8 · AI Privacy Awareness ▓▓▓ -->
+      <section
+        id="act-8"
+        class="scene scene--concept scene--feature"
+        data-scene-mood="violet"
+        data-scene-act="8"
+        style="--feature-eyebrow:'מושג ליבה · CORE CONCEPT';"
+      >
+        <div class="scene-bg-glow" aria-hidden="true"></div>
+
+        <header class="scene-header">
+          <span class="meta-chip">🛡️ Concept 02 · AI Privacy Awareness</span>
+          <h2 class="scene-title">
+            ההרגל <em>החדש.</em>
+          </h2>
+          <p class="scene-lede">
+            Claude נשמע טבעי, רגוע ואנושי. אבל בסוף — <strong>זאת עדיין מערכת מחשוב בענן.</strong>
+          </p>
+        </header>
+
+        <article class="surface surface--concept surface--neural">
+          <h3 class="concept-title">
+            <span class="meta-chip meta-chip--ember">KEY IDEA</span>
+            AI Privacy Awareness
+          </h3>
+
+          <div class="stratum" data-stratum="definition">
+            <span class="stratum__label">ההגדרה</span>
+            <p>
+              <strong>מודעות לפרטיות בעולם ה-AI.</strong> להבין איזה מידע בטוח לשתף, איזה מידע רגיש, ומה ההשלכות של שיתוף מידע.
+            </p>
+          </div>
+
+          <div class="stratum" data-stratum="intuition">
+            <span class="stratum__label">הפרדיגמה החדשה</span>
+            <p>
+              בעולם הישן של האינטרנט, אנשים היו צריכים ללמוד לא ללחוץ על לינקים חשודים ולא למסור סיסמאות.<br>
+              <strong>בעולם החדש של AI צריך ללמוד גם:</strong> לא לשתף מידע רגיש <em>רק בגלל שהמערכת מרגישה "אנושית"</em>.
+            </p>
+          </div>
+        </article>
+      </section>
+
+      <!-- ▓▓▓ ACT 9 · Model Training ▓▓▓ -->
+      <section id="act-9" class="scene scene--concept" data-scene-mood="ember" data-scene-act="9">
+        <div class="scene-bg-glow" aria-hidden="true"></div>
+
+        <header class="scene-header">
+          <span class="meta-chip">🧠 Concept 03 · שיפור מודלים</span>
+          <h2 class="scene-title">
+            איך המידע עשוי לשמש ל־<em>שיפור מודלים?</em>
+          </h2>
+          <p class="scene-lede">
+            הבנה מקצועית של איך הנתונים שלך משרתים את חברות ה-AI.
+          </p>
+        </header>
+
+        <article class="surface surface--hologram tone-grid" aria-label="איך מודלים משתפרים">
+          <header class="verb-matrix__header">
+            <span class="meta-chip meta-chip--ember">📈 The Process · תהליך השיפור</span>
+            <h3 class="verb-matrix__title">איך חברות AI משפרות מודלים:</h3>
+          </header>
+          <ol class="tone-grid__items">
+            <li class="tone-card">
+              <span class="tone-card__icon" aria-hidden="true"><svg class="icon"><use href="#icon-cycle"/></svg></span>
+              <h4 class="tone-card__title">Training</h4>
+              <p class="tone-card__effect">אימון מחדש של המודל על נתונים מגוונים.</p>
+            </li>
+            <li class="tone-card">
+              <span class="tone-card__icon" aria-hidden="true"><svg class="icon"><use href="#icon-chat"/></svg></span>
+              <h4 class="tone-card__title">Feedback</h4>
+              <p class="tone-card__effect">למידה מהתגובות והתיקונים של המשתמשים.</p>
+            </li>
+            <li class="tone-card">
+              <span class="tone-card__icon" aria-hidden="true"><svg class="icon"><use href="#icon-document"/></svg></span>
+              <h4 class="tone-card__title">Data Analysis</h4>
+              <p class="tone-card__effect">ניתוח דפוסים ומידע בתוך השיחות.</p>
+            </li>
+            <li class="tone-card">
+              <span class="tone-card__icon" aria-hidden="true"><svg class="icon"><use href="#icon-search"/></svg></span>
+              <h4 class="tone-card__title">זיהוי Patterns</h4>
+              <p class="tone-card__effect">איתור תבניות שימוש וצרכים חוזרים.</p>
+            </li>
+            <li class="tone-card">
+              <span class="tone-card__icon" aria-hidden="true"><svg class="icon"><use href="#icon-target"/></svg></span>
+              <h4 class="tone-card__title">הערכת ביצועים</h4>
+              <p class="tone-card__effect">בדיקה האם המודל ענה נכון למשתמש.</p>
+            </li>
+          </ol>
+        </article>
+      </section>
+
+      <!-- ▓▓▓ ACT 10 · Policies ▓▓▓ -->
+      <section id="act-10" class="scene scene--concept" data-scene-mood="teal" data-scene-act="10">
+        <div class="scene-bg-glow" aria-hidden="true"></div>
+
+        <header class="scene-header">
+          <span class="meta-chip">⚙️ Concept 04 · מדיניות שירות</span>
+          <h2 class="scene-title">
+            לא כל שירות AI <em>עובד באותה צורה.</em>
+          </h2>
+          <p class="scene-lede">
+            בחלק מהמערכות, מידע משיחות עשוי לשמש לשיפור ואימון מודלים בהתאם להגדרות פרטיות, למדיניות החברה ולסוג החשבון.
+          </p>
+        </header>
+
+        <article class="surface surface--portal iron-law">
+          <span class="meta-chip meta-chip--ember">📌 אחריות מקצועית</span>
+
+          <p class="iron-law__caption">
+            <strong>יש מערכות שבהן:</strong><br>
+            ✅ אפשר לכבות שימוש בנתונים<br>
+            ✅ יש Data Controls<br>
+            ✅ יש מצב פרטי<br>
+            ✅ יש Enterprise Privacy<br>
+            ✅ יש מדיניות שונה לחשבונות ארגוניים
+          </p>
+          <div class="iron-law__divider" style="margin: 2rem 0; border-top: 1px dashed rgba(255,255,255,0.1);"></div>
+          <p class="iron-law__caption">
+            <strong>ולכן משתמשים מקצועיים תמיד:</strong> קוראים מדיניות פרטיות, מבינים איך הנתונים מטופלים, בודקים הגדרות Data Usage, ונזהרים עם מידע רגיש.
+          </p>
+        </article>
+      </section>
+
+      <!-- ▓▓▓ ACT 11 · Professional Insight ▓▓▓ -->
+      <section
+        id="act-11"
+        class="scene scene--concept scene--feature"
+        data-scene-mood="ember"
+        data-scene-act="11"
+        style="--feature-eyebrow:'תובנה מרכזית · CORE INSIGHT';"
+      >
+        <div class="scene-bg-glow" aria-hidden="true"></div>
+
+        <header class="scene-header">
+          <span class="meta-chip">💡 Insight · תובנה מקצועית</span>
+          <h2 class="scene-title">
+            מיומנות ה־AI של <em>העתיד.</em>
+          </h2>
+        </header>
+
+        <article class="surface surface--portal gold-rule">
+          <span class="meta-chip meta-chip--warn">🚀 התובנה הגדולה של הפרק</span>
+          <p>
+            היכולת לעבוד נכון עם AI בעתיד לא תהיה רק <strong>Prompt Engineering</strong> אלא גם <strong>Data Awareness</strong>.
+          </p>
+          <p>
+            ככל שמערכות AI נהיות טבעיות יותר, חכמות יותר ואנושיות יותר — כך האחריות של המשתמש לשמור על פרטיות <strong>נהיית חשובה יותר</strong>.
+          </p>
+        </article>
+
+        <article class="surface surface--concept surface--neural" style="margin-top: 2rem;">
+          <h3 class="concept-title">
+            <span class="meta-chip meta-chip--ember">⚠️ IMPORTANT</span>
+            מה שמטעה אותנו
+          </h3>
+
+          <div class="stratum" data-stratum="intuition">
+            <p>
+              AI מודרני נשמע אישי, נשמע חכם ונשמע אמפתי, והמוח האנושי מתחיל <strong>להוריד מגננות.</strong><br>
+              אבל Claude <strong>לא</strong> "שומר סוד" כמו בן אדם, הוא <strong>לא</strong> "מבין פרטיות" כמו אדם, והוא <strong>לא</strong> "מרגיש אחריות אישית".<br>
+              הוא: <em>מערכת טכנולוגית שמעבדת מידע.</em>
+            </p>
+          </div>
+        </article>
+      </section>
+
+      <!-- ▓▓▓ ACT 12 · Summary ▓▓▓ -->
+      <section id="summary-holographic" class="scene scene--summary" data-scene-mood="violet" data-scene-act="12">
+        <div class="scene-bg-glow" aria-hidden="true"></div>
+
+        <header class="scene-header scene-header--centered">
+          <span class="meta-chip meta-chip--violet">🎓 Summary · סיכום הפרק</span>
+          <h2 class="scene-title">
+            מה שלמדנו <em>בפרק 7.3.</em>
+          </h2>
+        </header>
+
+        <article class="surface surface--portal constellation-frame">
+          <span class="meta-chip meta-chip--violet">🌌 Knowledge Summary · סיכום הידע</span>
+
+          <ol class="constellation-list" aria-label="סיכום הפרק">
+             <li class="constellation-list__item">
+              <span class="constellation-list__num">01</span>
+              <p class="constellation-list__text"><strong>מה אסור לשתף עם AI</strong> — מידע רגיש מקטגוריות שונות שאסור להזין למערכות מחשוב בענן.</p>
+            </li>
+            <li class="constellation-list__item">
+              <span class="constellation-list__num">02</span>
+              <p class="constellation-list__text"><strong>סיסמאות ו-API Keys רגישים</strong> — הם מפתחות הזהות הדיגיטלית שלך, ואסור לשתף אותם גם לצורך "בדיקת באגים".</p>
+            </li>
+            <li class="constellation-list__item">
+              <span class="constellation-list__num">03</span>
+              <p class="constellation-list__text"><strong>מידע פיננסי ורפואי</strong> — דורש זהירות עצומה כי ההשלכות של חשיפתו הן משפטיות, אישיות וביטוחיות.</p>
+            </li>
+            <li class="constellation-list__item">
+              <span class="constellation-list__num">04</span>
+              <p class="constellation-list__text"><strong>שיפור מודלים</strong> — איך המידע שלך עשוי לשמש לאימון מודלים, ולמה חובה לבדוק את הגדרות ה-Data Usage.</p>
+            </li>
+            <li class="constellation-list__item">
+              <span class="constellation-list__num">05</span>
+              <p class="constellation-list__text"><strong>AI Privacy Awareness</strong> — המיומנות להבין איזה מידע בטוח לשתף עם AI, ולזהות את האשליה הפסיכולוגית של שיחה טבעית.</p>
+            </li>
+          </ol>
+
+          <p class="constellation-frame__caption" style="margin-top: 2rem; text-align: center; font-size: 1.1rem;">
+            <strong>👇 והנה התובנה הכי חשובה בעידן ה-AI:</strong><br>
+            הסכנה הכי גדולה בפרטיות מול AI היא לא רק דליפת מידע — <em>אלא התחושה המטעה שמדובר ב"שיחה פרטית רגילה".</em>
+          </p>
+        </article>
+      </section>
+
+      <!-- ▓▓▓ ACT 13 · OWNERSHIP CHAMBER ▓▓▓ -->
+      <section
+        id="ownership-chamber"
+        class="scene scene--ownership ownership-chamber"
+        data-scene-mood="ember"
+        data-scene-act="13"
+      >
+        <div class="scene-bg-glow" aria-hidden="true"></div>
+
+        <div class="ownership-chamber__atmosphere" aria-hidden="true">
+          <div class="ownership-chamber__seal-ring ownership-chamber__seal-ring--outer"></div>
+          <div class="ownership-chamber__seal-ring ownership-chamber__seal-ring--mid"></div>
+          <div class="ownership-chamber__seal-ring ownership-chamber__seal-ring--inner"></div>
+          <div class="ownership-chamber__spark"></div>
+        </div>
+
+        <div class="completion-seal" role="status" aria-label="השיעור הושלם">
+          <div class="completion-seal__badge" aria-hidden="true">
+            <svg class="icon"><use href="#icon-check"/></svg>
+          </div>
+          <h3 class="completion-seal__title">סיימת את השיעור</h3>
+          <p class="completion-seal__subtitle">פרטיות ובטיחות · המסע הושלם</p>
+          <div class="completion-seal__divider" aria-hidden="true"></div>
+        </div>
+
+        <header class="scene-header scene-header--centered">
+          <span class="meta-chip">חתימת בעלות</span>
+          <h2 class="scene-title">המחבר של השיעור</h2>
+        </header>
+
+        <div class="signature-glyph" aria-label="חתימה הולוגרפית של היוצר">
+          <span class="signature-glyph__char">י</span>
+          <span class="signature-glyph__char">ו</span>
+          <span class="signature-glyph__char">ב</span>
+          <span class="signature-glyph__char">ל</span>
+          <span class="signature-glyph__space" aria-hidden="true"></span>
+          <span class="signature-glyph__char">ז</span>
+          <span class="signature-glyph__char">כ</span>
+          <span class="signature-glyph__char">א</span>
+          <span class="signature-glyph__char">י</span>
+        </div>
+
+        <p class="ownership-name">יובל זכאי</p>
+
+        <ul class="ownership-contact" aria-label="פרטי קשר של היוצר">
+          <li>
+            <a class="meta-chip meta-chip--ember ownership-contact__chip" href="mailto:yuvalzakay25@gmail.com">
+              yuvalzakay25@gmail.com
+            </a>
+          </li>
+          <li>
+            <a class="meta-chip meta-chip--ember ownership-contact__chip" href="tel:+972533339341">
+              053-3339341
+            </a>
+          </li>
+        </ul>
+
+        <article class="surface surface--hologram copyright-seal">
+          <p class="copyright-seal__year">© 2026</p>
+          <p class="copyright-seal__clause">
+            כל הזכויות שמורות ליובל זכאי. אסור לשכפל, להפיץ או ללמד מחומר זה
+            ללא רישיון בכתב מהיוצר.
+          </p>
+          <p class="copyright-seal__sub">
+            השיעור הוא חלק מהקורס "Claude 101" — Module 7 · Lesson 7.3 · פרטיות ובטיחות.
+          </p>
+        </article>
+      </section>
+    </main>
+
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+       SCROLL-RETURN BEACON
+       ═══════════════════════════════════════════════════════════════════ -->
+    <button class="scroll-return" type="button" data-state="hidden" aria-label="חזרה לראש השיעור" title="חזרה לראש השיעור">
+      <span class="scroll-return__ring" aria-hidden="true"></span>
+      <span class="scroll-return__halo" aria-hidden="true"></span>
+      <svg class="scroll-return__glyph" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 19 V6 M6 12 L12 6 L18 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </button>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+    <script src="./script.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,1432 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta
+      name="description"
+      content="פרק 4.1 — Claude ללמידה · Module 4 · Lesson 4.1 — איך Claude הופך לכלי הלמידה האישי הכי חזק שהיה אי פעם: לימוד נושאים מאפס, פישוט מושגים מורכבים, תוכניות לימוד מותאמות, ותרגול עצמי דינמי."
+    />
+
+    <title>פרק 4.1 — Claude ללמידה · Lesson 4.1 · Claude 101</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./print.css" media="print" />
+  </head>
+
+  <body data-mood="ember" data-hud-revealed="false">
+    <!-- ═══════════════════════════════════════════════════════════════════
+         SVG ICON SPRITE
+         ═══════════════════════════════════════════════════════════════════ -->
+    <svg class="icon-sprite" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden;">
+      <defs>
+        <symbol id="icon-check" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+            d="M4 12.5 L9.5 18 L20 6"/>
+        </symbol>
+        <symbol id="icon-x" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            d="M6 6 L18 18 M18 6 L6 18"/>
+        </symbol>
+        <symbol id="icon-warning" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <line x1="12" y1="7" x2="12" y2="13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="12" cy="16.5" r="1" fill="currentColor"/>
+        </symbol>
+        <symbol id="icon-brain" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"
+            d="M9 4 C6.5 4 5 6 5 8 C3.5 8.5 3 10 3 11.5 C3 13 4 14 5 14.5 C5 16.5 6.5 18 9 18 L9 4 Z
+               M15 4 C17.5 4 19 6 19 8 C20.5 8.5 21 10 21 11.5 C21 13 20 14 19 14.5 C19 16.5 17.5 18 15 18 L15 4 Z"/>
+          <line x1="12" y1="4" x2="12" y2="18" stroke="currentColor" stroke-width="1.4" stroke-dasharray="2 2"/>
+        </symbol>
+        <symbol id="icon-compass" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M15 9 L11 11 L9 15 L13 13 Z" fill="currentColor" />
+        </symbol>
+        <symbol id="icon-spark" viewBox="0 0 24 24">
+          <path fill="currentColor" d="M12 2 L14 10 L22 12 L14 14 L12 22 L10 14 L2 12 L10 10 Z" />
+        </symbol>
+        <symbol id="icon-gear" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <path fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"
+            d="M12 3 V6 M12 18 V21 M3 12 H6 M18 12 H21 M5.6 5.6 L7.7 7.7 M16.3 16.3 L18.4 18.4 M5.6 18.4 L7.7 16.3 M16.3 7.7 L18.4 5.6"/>
+        </symbol>
+        <symbol id="icon-quiz" viewBox="0 0 24 24">
+          <rect x="4" y="4" width="16" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M9 10 C9 8 11 7.5 12 8.5 C13 9.5 12 11 11.5 11.5 C11 12 11.5 13 12 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <circle cx="12" cy="16.5" r="0.9" fill="currentColor"/>
+        </symbol>
+        <symbol id="icon-route" viewBox="0 0 24 24">
+          <circle cx="6" cy="6" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <circle cx="18" cy="18" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M6 8 V12 A4 4 0 0 0 10 16 H14 A4 4 0 0 1 18 12 V12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </symbol>
+      </defs>
+    </svg>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         ATMOSPHERE LAYER
+         ═══════════════════════════════════════════════════════════════════ -->
+    <div class="atmosphere-layer" aria-hidden="true">
+      <div class="deep-fog"></div>
+      <div class="ambient-fog"></div>
+      <svg class="neural-grid" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <pattern id="grid-cell-41" x="0" y="0" width="80" height="80" patternUnits="userSpaceOnUse">
+            <path d="M 80 0 L 0 0 0 80" fill="none" stroke="rgba(245,241,236,0.06)" stroke-width="0.5" />
+          </pattern>
+          <radialGradient id="grid-fade-41" cx="50%" cy="50%" r="55%">
+            <stop offset="0%" stop-color="rgba(245,241,236,0)" />
+            <stop offset="60%" stop-color="rgba(245,241,236,0.6)" />
+            <stop offset="100%" stop-color="rgba(245,241,236,0.95)" />
+          </radialGradient>
+          <mask id="grid-mask-41"><rect width="100%" height="100%" fill="url(#grid-fade-41)" /></mask>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#grid-cell-41)" mask="url(#grid-mask-41)" />
+      </svg>
+      <div class="light-beams">
+        <div class="beam beam--ember"></div>
+        <div class="beam beam--violet"></div>
+      </div>
+      <canvas class="particle-field"></canvas>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         FLOATING GLYPH LAYER — Learning DNA
+         ═══════════════════════════════════════════════════════════════════ -->
+    <div class="floating-claude-layer" aria-hidden="true">
+      <span class="float-glyph float-glyph--asterisk float-glyph--xl" style="top:9%;right:7%;animation-duration:24s;animation-delay:-2s;">
+        <svg viewBox="0 0 100 100" fill="none">
+          <path d="M50 4 L54 46 L96 50 L54 54 L50 96 L46 54 L4 50 L46 46 Z" fill="currentColor"/>
+          <path d="M50 14 L52 48 L86 50 L52 52 L50 86 L48 52 L14 50 L48 48 Z" fill="currentColor" opacity="0.55" transform="rotate(45 50 50)"/>
+        </svg>
+      </span>
+      <span class="float-glyph float-glyph--asterisk float-glyph--md" style="top:18%;left:6%;animation-duration:30s;animation-delay:-9s;">
+        <svg viewBox="0 0 100 100" fill="none">
+          <path d="M50 4 L54 46 L96 50 L54 54 L50 96 L46 54 L4 50 L46 46 Z" fill="currentColor"/>
+          <path d="M50 14 L52 48 L86 50 L52 52 L50 86 L48 52 L14 50 L48 48 Z" fill="currentColor" opacity="0.55" transform="rotate(45 50 50)"/>
+        </svg>
+      </span>
+      <span class="float-glyph float-glyph--asterisk float-glyph--sm" style="top:48%;right:13%;animation-duration:18s;animation-delay:-5s;">
+        <svg viewBox="0 0 100 100" fill="none"><path d="M50 4 L54 46 L96 50 L54 54 L50 96 L46 54 L4 50 L46 46 Z" fill="currentColor"/></svg>
+      </span>
+      <span class="float-glyph float-glyph--asterisk float-glyph--xs" style="top:74%;left:15%;animation-duration:24s;animation-delay:-12s;">
+        <svg viewBox="0 0 100 100" fill="none"><path d="M50 4 L54 46 L96 50 L54 54 L50 96 L46 54 L4 50 L46 46 Z" fill="currentColor"/></svg>
+      </span>
+      <span class="float-glyph float-glyph--spark" style="top:38%;left:42%;animation-duration:16s;animation-delay:-6s;">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 L14 10 L22 12 L14 14 L12 22 L10 14 L2 12 L10 10 Z" /></svg>
+      </span>
+      <span class="float-glyph float-glyph--spark float-glyph--xs" style="top:7%;left:32%;animation-duration:14s;animation-delay:-1s;">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 L14 10 L22 12 L14 14 L12 22 L10 14 L2 12 L10 10 Z" /></svg>
+      </span>
+      <span class="float-glyph float-glyph--word" style="top:54%;left:8%;animation-duration:32s;animation-delay:-8s;">
+        <span class="float-word">learn · adapt · evolve</span>
+      </span>
+      <span class="float-glyph float-glyph--word" style="top:24%;right:11%;animation-duration:36s;animation-delay:-14s;">
+        <span class="float-word float-word--mono">read ≠ know</span>
+      </span>
+      <span class="float-glyph float-glyph--word" style="top:42%;right:7%;animation-duration:38s;animation-delay:-16s;">
+        <span class="float-word">personalized · curriculum</span>
+      </span>
+      <span class="float-glyph float-glyph--word" style="top:68%;left:50%;animation-duration:36s;animation-delay:-7s;">
+        <span class="float-word">explain · simplify · drill</span>
+      </span>
+      <span class="float-glyph float-glyph--word" style="top:6%;left:68%;animation-duration:34s;animation-delay:-19s;">
+        <span class="float-word float-word--mono">claude.teach(you)</span>
+      </span>
+      <span class="float-glyph float-glyph--word" style="top:84%;right:48%;animation-duration:32s;animation-delay:-11s;">
+        <span class="float-word float-word--mono">complex → simple</span>
+      </span>
+      <span class="float-glyph float-glyph--word" style="top:32%;left:36%;animation-duration:36s;animation-delay:-4s;">
+        <span class="float-word">GPS · for · learning</span>
+      </span>
+      <span class="float-glyph float-glyph--word" style="top:20%;left:52%;animation-duration:30s;animation-delay:-2s;">
+        <span class="float-word">analogy · story · drill</span>
+      </span>
+      <span class="float-glyph float-glyph--prompt" style="top:76%;left:38%;animation-duration:20s;animation-delay:-13s;">
+        <span class="float-word float-word--mono">teach_me_from_zero()</span>
+      </span>
+      <span class="float-glyph float-glyph--prompt float-glyph--xs" style="top:12%;left:42%;animation-duration:18s;animation-delay:-5s;">
+        <span class="float-word float-word--mono">v4.1</span>
+      </span>
+      <span class="float-glyph float-glyph--prompt float-glyph--xs" style="top:58%;right:14%;animation-duration:20s;animation-delay:-12s;">
+        <span class="float-word float-word--mono">// adapt</span>
+      </span>
+      <span class="float-glyph float-glyph--prompt float-glyph--xs" style="top:34%;right:20%;animation-duration:22s;animation-delay:-17s;">
+        <span class="float-word float-word--mono">// drill</span>
+      </span>
+      <span class="float-glyph float-glyph--prompt float-glyph--xs" style="top:78%;left:6%;animation-duration:24s;animation-delay:-9s;">
+        <span class="float-word float-word--mono">&gt;_ tutor</span>
+      </span>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         METEOR-SHOWER LAYER
+         ═══════════════════════════════════════════════════════════════════ -->
+    <div class="meteor-shower-layer" aria-hidden="true">
+      <span class="meteor meteor--1"></span>
+      <span class="meteor meteor--2"></span>
+      <span class="meteor meteor--3"></span>
+      <span class="meteor meteor--4"></span>
+      <span class="meteor meteor--5"></span>
+      <span class="meteor meteor--6"></span>
+      <span class="meteor meteor--7"></span>
+      <span class="meteor meteor--8"></span>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         ROCKET-FLIGHT LAYER
+         ═══════════════════════════════════════════════════════════════════ -->
+    <div class="rocket-flight-layer" aria-hidden="true">
+      <span class="rocket-glyph rocket-glyph--path-a">
+        <svg viewBox="0 0 80 30" fill="none">
+          <path class="rocket-glyph__flame" d="M0 15 L10 8 L18 12 L24 9 L28 15 L24 21 L18 18 L10 22 Z" />
+          <path class="rocket-glyph__flame rocket-glyph__flame--inner" d="M6 15 L14 11 L20 14 L22 15 L20 16 L14 19 Z" />
+          <path class="rocket-glyph__body" d="M22 9 L60 9 Q72 9 78 15 Q72 21 60 21 L22 21 Z" />
+          <path class="rocket-glyph__fin" d="M30 9 L36 2 L42 9 Z" />
+          <path class="rocket-glyph__fin" d="M30 21 L36 28 L42 21 Z" />
+          <rect class="rocket-glyph__seam" x="46" y="9" width="2" height="12" />
+          <circle class="rocket-glyph__port" cx="68" cy="15" r="3" />
+        </svg>
+      </span>
+      <span class="rocket-glyph rocket-glyph--path-b">
+        <svg viewBox="0 0 80 30" fill="none">
+          <path class="rocket-glyph__flame" d="M0 15 L10 8 L18 12 L24 9 L28 15 L24 21 L18 18 L10 22 Z" />
+          <path class="rocket-glyph__flame rocket-glyph__flame--inner" d="M6 15 L14 11 L20 14 L22 15 L20 16 L14 19 Z" />
+          <path class="rocket-glyph__body" d="M22 9 L60 9 Q72 9 78 15 Q72 21 60 21 L22 21 Z" />
+          <path class="rocket-glyph__fin" d="M30 9 L36 2 L42 9 Z" />
+          <path class="rocket-glyph__fin" d="M30 21 L36 28 L42 21 Z" />
+          <rect class="rocket-glyph__seam" x="46" y="9" width="2" height="12" />
+          <circle class="rocket-glyph__port" cx="68" cy="15" r="3" />
+        </svg>
+      </span>
+      <span class="rocket-glyph rocket-glyph--path-c">
+        <svg viewBox="0 0 80 30" fill="none">
+          <path class="rocket-glyph__flame" d="M0 15 L10 8 L18 12 L24 9 L28 15 L24 21 L18 18 L10 22 Z" />
+          <path class="rocket-glyph__flame rocket-glyph__flame--inner" d="M6 15 L14 11 L20 14 L22 15 L20 16 L14 19 Z" />
+          <path class="rocket-glyph__body" d="M22 9 L60 9 Q72 9 78 15 Q72 21 60 21 L22 21 Z" />
+          <path class="rocket-glyph__fin" d="M30 9 L36 2 L42 9 Z" />
+          <path class="rocket-glyph__fin" d="M30 21 L36 28 L42 21 Z" />
+          <rect class="rocket-glyph__seam" x="46" y="9" width="2" height="12" />
+          <circle class="rocket-glyph__port" cx="68" cy="15" r="3" />
+        </svg>
+      </span>
+      <span class="rocket-glyph rocket-glyph--path-d">
+        <svg viewBox="0 0 80 30" fill="none">
+          <path class="rocket-glyph__flame" d="M0 15 L10 8 L18 12 L24 9 L28 15 L24 21 L18 18 L10 22 Z" />
+          <path class="rocket-glyph__flame rocket-glyph__flame--inner" d="M6 15 L14 11 L20 14 L22 15 L20 16 L14 19 Z" />
+          <path class="rocket-glyph__body" d="M22 9 L60 9 Q72 9 78 15 Q72 21 60 21 L22 21 Z" />
+          <path class="rocket-glyph__fin" d="M30 9 L36 2 L42 9 Z" />
+          <path class="rocket-glyph__fin" d="M30 21 L36 28 L42 21 Z" />
+          <rect class="rocket-glyph__seam" x="46" y="9" width="2" height="12" />
+          <circle class="rocket-glyph__port" cx="68" cy="15" r="3" />
+        </svg>
+      </span>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         SPATIAL CURSOR
+         ═══════════════════════════════════════════════════════════════════ -->
+    <div class="spatial-cursor" aria-hidden="true">
+      <div class="cursor-halo"></div>
+      <div class="cursor-core"></div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         CINEMATIC TOP HUD
+         ═══════════════════════════════════════════════════════════════════ -->
+    <header class="lesson-hud" data-hud-state="expanded" role="banner">
+      <div class="hud-sigil" aria-label="זהות שיעור">
+        <span class="hud-sigil__spark" aria-hidden="true"></span>
+        <span class="hud-sigil__id">4.1</span>
+        <span class="hud-sigil__course">Claude 101</span>
+      </div>
+
+      <nav class="hud-rail" aria-label="ניווט בין סצנות השיעור">
+        <div class="hud-rail__track">
+          <button class="hud-act" type="button" data-scene-act="0" data-state="current" aria-label="פתיחה — Claude ללמידה">
+            <span class="hud-act__beacon" aria-hidden="true"></span><span class="hud-act__label">פתיחה</span><span class="hud-act__underbeam" aria-hidden="true"></span>
+          </button>
+          <button class="hud-act" type="button" data-scene-act="1" data-state="future" aria-label="מערכת למידה אישית">
+            <span class="hud-act__beacon" aria-hidden="true"></span><span class="hud-act__label">מערכת</span><span class="hud-act__underbeam" aria-hidden="true"></span>
+          </button>
+          <button class="hud-act" type="button" data-scene-act="2" data-state="future" aria-label="Conversational AI ולמידה אינטראקטיבית">
+            <span class="hud-act__beacon" aria-hidden="true"></span><span class="hud-act__label">דיאלוג</span><span class="hud-act__underbeam" aria-hidden="true"></span>
+          </button>
+          <button class="hud-act" type="button" data-scene-act="3" data-state="future" aria-label="לימוד מאפס">
+            <span class="hud-act__beacon" aria-hidden="true"></span><span class="hud-act__label">מאפס</span><span class="hud-act__underbeam" aria-hidden="true"></span>
+          </button>
+          <button class="hud-act" type="button" data-scene-act="4" data-state="future" aria-label="פישוט מושגים מורכבים">
+            <span class="hud-act__beacon" aria-hidden="true"></span><span class="hud-act__label">פישוט</span><span class="hud-act__underbeam" aria-hidden="true"></span>
+          </button>
+          <button class="hud-act" type="button" data-scene-act="5" data-state="future" aria-label="תוכניות לימוד אישיות">
+            <span class="hud-act__beacon" aria-hidden="true"></span><span class="hud-act__label">תוכנית</span><span class="hud-act__underbeam" aria-hidden="true"></span>
+          </button>
+          <button class="hud-act" type="button" data-scene-act="6" data-state="future" aria-label="תרגול עצמי">
+            <span class="hud-act__beacon" aria-hidden="true"></span><span class="hud-act__label">תרגול</span><span class="hud-act__underbeam" aria-hidden="true"></span>
+          </button>
+          <button class="hud-act" type="button" data-scene-act="7" data-state="future" aria-label="טעויות נפוצות">
+            <span class="hud-act__beacon" aria-hidden="true"></span><span class="hud-act__label">טעויות</span><span class="hud-act__underbeam" aria-hidden="true"></span>
+          </button>
+          <button class="hud-act" type="button" data-scene-act="8" data-state="future" aria-label="העתיד של למידה עם AI">
+            <span class="hud-act__beacon" aria-hidden="true"></span><span class="hud-act__label">העתיד</span><span class="hud-act__underbeam" aria-hidden="true"></span>
+          </button>
+          <button class="hud-act" type="button" data-scene-act="9" data-state="future" aria-label="סיכום הפרק">
+            <span class="hud-act__beacon" aria-hidden="true"></span><span class="hud-act__label">סיכום</span><span class="hud-act__underbeam" aria-hidden="true"></span>
+          </button>
+          <button class="hud-act" type="button" data-scene-act="10" data-state="future" aria-label="חתימת בעלות">
+            <span class="hud-act__beacon" aria-hidden="true"></span><span class="hud-act__label">חתימה</span><span class="hud-act__underbeam" aria-hidden="true"></span>
+          </button>
+        </div>
+      </nav>
+
+      <div class="hud-progress-stream" aria-hidden="true"></div>
+
+      <a class="hud-signature" href="#ownership-chamber" aria-label="חתימת בעלות">
+        <span class="hud-signature__mark" aria-hidden="true">©</span>
+      </a>
+    </header>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         PRESENTATION CONTAINER
+         ═══════════════════════════════════════════════════════════════════ -->
+    <main class="presentation-container">
+
+      <!-- ▓▓▓ ACT 0 · Hero Awakening ▓▓▓ -->
+      <section id="hero-scene" class="scene scene--hero" data-scene-mood="ember" data-scene-act="0">
+        <div class="hero-atmosphere" aria-hidden="true">
+          <div class="hero-glow hero-glow--ember"></div>
+          <div class="hero-glow hero-glow--violet"></div>
+          <div class="hero-orbital-ring"></div>
+          <svg class="neural-topology hero-neural" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <radialGradient id="heroNodeGlow41" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="var(--color-ember)" stop-opacity="0.85" />
+                <stop offset="60%" stop-color="var(--color-ember)" stop-opacity="0.18" />
+                <stop offset="100%" stop-color="var(--color-ember)" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <g class="edges">
+              <line class="edge" x1="160" y1="240" x2="380" y2="180" />
+              <line class="edge" x1="380" y1="180" x2="600" y2="320" />
+              <line class="edge" x1="600" y1="320" x2="820" y2="200" />
+              <line class="edge" x1="820" y1="200" x2="1060" y2="340" />
+              <line class="edge" x1="160" y1="240" x2="280" y2="460" />
+              <line class="edge" x1="280" y1="460" x2="600" y2="320" />
+              <line class="edge" x1="600" y1="320" x2="900" y2="500" />
+              <line class="edge" x1="1060" y1="340" x2="900" y2="500" />
+              <line class="edge" x1="280" y1="460" x2="540" y2="600" />
+              <line class="edge" x1="540" y1="600" x2="900" y2="500" />
+              <line class="edge" x1="120" y1="420" x2="280" y2="460" />
+              <line class="edge" x1="120" y1="420" x2="160" y2="240" />
+              <line class="edge" x1="380" y1="180" x2="280" y2="460" />
+              <line class="edge" x1="600" y1="320" x2="540" y2="600" />
+            </g>
+            <g class="nodes">
+              <circle class="node-halo" cx="160" cy="240" r="22" fill="url(#heroNodeGlow41)" />
+              <circle class="node" cx="160" cy="240" r="4" />
+              <circle class="node-halo" cx="380" cy="180" r="20" fill="url(#heroNodeGlow41)" />
+              <circle class="node" cx="380" cy="180" r="4" />
+              <circle class="node-halo" cx="280" cy="460" r="18" fill="url(#heroNodeGlow41)" />
+              <circle class="node" cx="280" cy="460" r="3.5" />
+              <circle class="node-halo" cx="600" cy="320" r="32" fill="url(#heroNodeGlow41)" />
+              <circle class="node node--center" cx="600" cy="320" r="6" />
+              <circle class="node-halo" cx="820" cy="200" r="20" fill="url(#heroNodeGlow41)" />
+              <circle class="node" cx="820" cy="200" r="4" />
+              <circle class="node-halo" cx="1060" cy="340" r="22" fill="url(#heroNodeGlow41)" />
+              <circle class="node" cx="1060" cy="340" r="4" />
+              <circle class="node-halo" cx="540" cy="600" r="18" fill="url(#heroNodeGlow41)" />
+              <circle class="node" cx="540" cy="600" r="3.5" />
+              <circle class="node-halo" cx="900" cy="500" r="20" fill="url(#heroNodeGlow41)" />
+              <circle class="node" cx="900" cy="500" r="4" />
+              <circle class="node-halo" cx="120" cy="420" r="16" fill="url(#heroNodeGlow41)" />
+              <circle class="node" cx="120" cy="420" r="3" />
+            </g>
+          </svg>
+        </div>
+
+        <div class="hero-meta">
+          <span class="meta-chip">Module 4 · Lesson 4.1</span>
+          <span class="meta-chip meta-chip--ember">Claude 101 · פרק 4.1 · Claude ללמידה</span>
+        </div>
+
+        <h1 class="hero-title">
+          <span class="word">פרק</span>
+          <span class="word">4.1</span>
+          <span class="word">—</span>
+          <span class="word">Claude</span>
+          <span class="word">ללמידה</span>
+        </h1>
+
+        <p class="hero-subtitle">
+          עד עכשיו למדנו <em>איך Claude עובד</em>, איך לדבר איתו, מה זה <em>Prompt Engineering</em> ואיך לעבוד עם <em>Context</em>.
+          אבל עכשיו מגיע <strong>הרגע שבו מתחילים להבין משהו עמוק באמת:</strong>
+          Claude הוא <em>לא רק כלי תשובות.</em>
+          הוא יכול להפוך <strong>למערכת למידה אישית.</strong>
+        </p>
+
+        <div class="hero-actions">
+          <a class="portal portal--primary" href="#personal-system">
+            <span class="portal__label">להתחיל</span>
+            <span class="portal__edge" aria-hidden="true"></span>
+          </a>
+          <a class="portal portal--ghost" href="#summary-chamber">
+            <span class="portal__label">לסקור את התוכן</span>
+          </a>
+        </div>
+
+        <div class="scroll-hint" aria-hidden="true">
+          <span class="scroll-hint__label">גלול</span>
+          <div class="scroll-hint__line"></div>
+        </div>
+      </section>
+
+      <!-- ▓▓▓ ACT 1 · Personal Learning System ▓▓▓ -->
+      <section
+        id="personal-system"
+        class="scene scene--concept scene--feature"
+        data-scene-mood="ember"
+        data-scene-act="1"
+        style="--feature-eyebrow:'OPENING · מערכת למידה אישית';"
+      >
+        <div class="scene-bg-glow" aria-hidden="true"></div>
+
+        <header class="scene-header">
+          <span class="meta-chip">🧠 4.1 · שינוי היסטורי</span>
+          <h2 class="scene-title">
+            למידה — <em>זה שינוי היסטורי.</em>
+          </h2>
+          <p class="scene-lede">
+            <strong>פעם, כדי ללמוד משהו חדש</strong> היית צריך:
+            <em>ספר, מורה, קורס, חיפוש בגוגל, והמון ניסוי וטעייה.</em>
+            <strong>והייתה בעיה אחת ענקית:</strong> <em>כולם למדו כמעט באותה צורה.</em>
+          </p>
+        </header>
+
+        <article class="surface surface--analogy">
+          <span class="meta-chip meta-chip--ember">📚 איך פעם למדו</span>
+          <h3 class="surface-title">המסלול היה <em>זהה לכולם</em></h3>
+          <p class="surface-body">
+            פעם, כדי ללמוד משהו חדש היית צריך לעבור דרך אותם ערוצים בדיוק:
+          </p>
+
+          <ul class="learning-channels" aria-label="ערוצי למידה היסטוריים">
+            <li class="learning-channel"><span class="learning-channel__num">01</span><span class="learning-channel__label">ספר</span></li>
+            <li class="learning-channel"><span class="learning-channel__num">02</span><span class="learning-channel__label">מורה</span></li>
+            <li class="learning-channel"><span class="learning-channel__num">03</span><span class="learning-channel__label">קורס</span></li>
+            <li class="learning-channel"><span class="learning-channel__num">04</span><span class="learning-channel__label">חיפוש בגוגל</span></li>
+            <li class="learning-channel"><span class="learning-channel__num">05</span><span class="learning-channel__label">המון ניסוי וטעייה</span></li>
+          </ul>
+
+          <div class="reanchor-quote" dir="rtl" aria-label="הבעיה הגדולה">
+            <p style="margin:0 0 6px;"><strong>הבעיה?</strong></p>
+            <p style="margin:0;">— כולם למדו כמעט באותה צורה. <em>לא משנה</em> מי אתה, מה אתה יודע, כמה מהר אתה מבין, או איך המוח שלך עובד.</p>
+          </div>
+        </article>
+
+        <article class="surface surface--portal">
+          <span class="meta-chip meta-chip--ember">🤖 מה השתנה · Claude כמערכת למידה אישית</span>
+          <h3 class="surface-title">מ־<em>"כלי תשובות"</em> ל־<em>"מערכת למידה"</em></h3>
+          <p class="surface-body">
+            <strong>Claude הוא לא רק כלי תשובות.</strong> הוא יכול להפוך
+            <em>למערכת למידה אישית</em> — מערכת שמתאימה את עצמה אליך, ולא להיפך.
+          </p>
+
+          <div class="paradigm-shift" role="img"
+            aria-label="דיאגרמת שינוי פרדיגמה: מצד אחד מסלול אחיד שכולם מקבלים אותו ספר, אותו מורה ואותו קורס. מצד שני, מסלול אישי שמתפצל ומתאים את עצמו לאדם הספציפי דרך Claude.">
+            <svg class="paradigm-shift__svg" viewBox="0 0 1100 460" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <marker id="ps-arrow-41" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+                  <path d="M0,0 L10,5 L0,10 Z" fill="rgba(255,200,140,0.95)" />
+                </marker>
+                <radialGradient id="ps-claude-41" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="rgba(255,166,107,0.55)" />
+                  <stop offset="100%" stop-color="rgba(255,166,107,0)" />
+                </radialGradient>
+              </defs>
+
+              <text x="180" y="34" text-anchor="middle" class="diag-eyebrow diag-eyebrow--violet">פעם · ONE-SIZE-FITS-ALL</text>
+
+              <g>
+                <rect class="paradigm-old-card" x="60" y="56" width="240" height="50" rx="10" />
+                <text x="180" y="86" text-anchor="middle" class="diag-foot diag-foot--violet">ספר אחד · קורס אחד · קצב אחד</text>
+              </g>
+              <g>
+                <circle class="paradigm-person" cx="120" cy="170" r="14" />
+                <circle class="paradigm-person" cx="180" cy="170" r="14" />
+                <circle class="paradigm-person" cx="240" cy="170" r="14" />
+              </g>
+              <line x1="180" y1="108" x2="120" y2="156" stroke="rgba(138,110,224,0.55)" stroke-width="1.4" stroke-dasharray="3 3" />
+              <line x1="180" y1="108" x2="180" y2="156" stroke="rgba(138,110,224,0.55)" stroke-width="1.4" stroke-dasharray="3 3" />
+              <line x1="180" y1="108" x2="240" y2="156" stroke="rgba(138,110,224,0.55)" stroke-width="1.4" stroke-dasharray="3 3" />
+              <text x="180" y="206" text-anchor="middle" class="diag-foot diag-foot--muted">כל אחד מקבל את אותו הדבר</text>
+
+              <g>
+                <line x1="320" y1="170" x2="430" y2="170" stroke="rgba(255,200,140,0.85)" stroke-width="1.6" marker-end="url(#ps-arrow-41)"/>
+                <text x="375" y="156" text-anchor="middle" class="diag-eyebrow diag-eyebrow--ember">SHIFT</text>
+              </g>
+
+              <text x="780" y="34" text-anchor="middle" class="diag-eyebrow diag-eyebrow--ember">היום · PERSONALIZED LEARNING</text>
+
+              <circle cx="540" cy="170" r="64" fill="url(#ps-claude-41)" />
+              <circle class="paradigm-claude-ring" cx="540" cy="170" r="44" />
+              <text x="540" y="166" text-anchor="middle" class="diag-eyebrow diag-eyebrow--ember">CLAUDE</text>
+              <text x="540" y="186" text-anchor="middle" class="diag-foot diag-foot--ember">מתאים את עצמו אליך</text>
+
+              <g>
+                <line x1="600" y1="146" x2="780" y2="92" stroke="rgba(255,200,140,0.85)" stroke-width="1.4" marker-end="url(#ps-arrow-41)"/>
+                <line x1="600" y1="170" x2="780" y2="170" stroke="rgba(255,200,140,0.85)" stroke-width="1.4" marker-end="url(#ps-arrow-41)"/>
+                <line x1="600" y1="194" x2="780" y2="248" stroke="rgba(255,200,140,0.85)" stroke-width="1.4" marker-end="url(#ps-arrow-41)"/>
+              </g>
+
+              <rect class="paradigm-new-card" x="800" y="68" width="240" height="48" rx="10" />
+              <text x="920" y="98" text-anchor="middle" class="diag-foot diag-foot--ember">מסלול לרמת מתחיל</text>
+
+              <rect class="paradigm-new-card" x="800" y="146" width="240" height="48" rx="10" />
+              <text x="920" y="176" text-anchor="middle" class="diag-foot diag-foot--ember">מסלול עם דוגמאות מהחיים</text>
+
+              <rect class="paradigm-new-card" x="800" y="224" width="240" height="48" rx="10" />
+              <text x="920" y="254" text-anchor="middle" class="diag-foot diag-foot--ember">מסלול עם תרגול והעמקה</text>
+
+              <text x="550" y="380" text-anchor="middle" class="diag-eyebrow diag-eyebrow--ember">FROM "ONE PATH" TO "INFINITE PATHS"</text>
+              <text x="550" y="406" text-anchor="middle" class="diag-foot diag-foot--muted">לא משנה מי אתה, מה אתה יודע, או איך המוח שלך עובד</text>
+              <text x="550" y="430" text-anchor="middle" class="diag-foot diag-foot--ember">המסלול נבנה סביבך — לא להיפך</text>
+            </svg>
+          </div>
+
+          <p class="diag-frame__caption">
+            <strong>זה הרגע שבו מתחילים להבין משהו עמוק באמת:</strong>
+            לא כל אדם זקוק לאותו הסבר, לאותה דוגמה, או לאותו קצב.
+            <em>Claude מאפשר לכל אדם להתחיל ממקום אחר — ולהגיע בדרך שלו.</em>
+          </p>
+        </article>
+      </section>
+
+      <!-- ▓▓▓ ACT 2 · Conversational AI Revolution ▓▓▓ -->
+      <section
+        id="conversational-ai"
+        class="scene scene--concept"
+        data-scene-mood="violet"
+        data-scene-act="2"
+        style="--feature-eyebrow:'DIALOGUE · CONVERSATIONAL AI';"
+      >
+        <div class="scene-bg-glow" aria-hidden="true"></div>
+
+        <header class="scene-header">
+          <span class="meta-chip">🤖 Concept 02 · דיאלוג עם ידע</span>
+          <h2 class="scene-title">
+            ואז הגיע <em>Conversational AI</em>
+          </h2>
+          <p class="scene-lede">
+            ופתאום נוצר משהו <strong>חדש בעולם:</strong>
+            <em>למידה אינטראקטיבית מותאמת אישית.</em>
+            לא קריאה פסיבית. לא צפייה פסיבית. <strong>שיחה חיה — בזמן אמת.</strong>
+          </p>
+        </header>
+
+        <article class="surface surface--portal">
+          <span class="meta-chip meta-chip--ember">🎬 מה זה אומר בפועל?</span>
+          <h3 class="surface-title">ההבדל בין <em>למידה פסיבית</em> ל־<em>למידה חיה</em></h3>
+          <p class="surface-body">
+            במקום לקרוא דף סטטי או לראות סרטון פסיבי — אתה יכול
+            <strong>להפוך את הלמידה לדיאלוג.</strong> בזמן אמת.
+          </p>
+
+          <div class="dialogue-compare">
+            <div class="dialogue-card dialogue-card--passive">
+              <span class="dialogue-card__eyebrow">PASSIVE · פסיבי</span>
+              <h4 class="dialogue-card__title">במקום:</h4>
+              <ul class="dialogue-card__list">
+                <li><svg width="16" height="16" aria-hidden="true"><use href="#icon-x"/></svg>לקרוא דף סטטי</li>
+                <li><svg width="16" height="16" aria-hidden="true"><use href="#icon-x"/></svg>לראות סרטון פסיבי</li>
+              </ul>
+              <p class="dialogue-card__foot">המידע זורם לכיוון אחד. לך אין השפעה עליו.</p>
+            </div>
+
+            <div class="dialogue-divider" aria-hidden="true">
+              <span class="dialogue-divider__line"></span>
+              <span class="dialogue-divider__label">→</span>
+            </div>
+
+            <div class="dialogue-card dialogue-card--active">
+              <span class="dialogue-card__eyebrow">ACTIVE · אינטראקטיבי</span>
+              <h4 class="dialogue-card__title">אתה יכול:</h4>
+              <ul class="dialogue-card__list">
+                <li><svg width="16" height="16" aria-hidden="true"><use href="#icon-check"/></svg>לשאול</li>
+                <li><svg width="16" height="16" aria-hidden="true"><use href="#icon-check"/></svg>לעצור</li>
+                <li><svg width="16" height="16" aria-hidden="true"><use href="#icon-check"/></svg>להעמיק</li>
+                <li><svg width="16" height="16" aria-hidden="true"><use href="#icon-check"/></svg>לבקש דוגמאות</li>
+                <li><svg width="16" height="16" aria-hidden="true"><use href="#icon-check"/></svg>לבקש פישוט</li>
+                <li><svg width="16" height="16" aria-hidden="true"><use href="#icon-check"/></svg>לבקש המחשות</li>
+                <li><svg width="16" height="16" aria-hidden="true"><use href="#icon-check"/></svg>לבקש תרגול</li>
+              </ul>
+              <p class="dialogue-card__foot"><em>בזמן אמת.</em> כל פעולה משנה את המסלול.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="surface surface--insight">
+          <span class="meta-chip meta-chip--ember">🤯 וזה מטורף להבין</span>
+          <h3 class="surface-title">Claude לא רק <em>"נותן מידע"</em></h3>
+          <p class="surface-body">
+            הוא יכול להתאים את עצמו אליך לאורך כל הדרך:
+          </p>
+
+          <div class="adapt-grid">
+            <div class="adapt-pillar">
+              <span class="adapt-pillar__num">01</span>
+              <h4 class="adapt-pillar__title">להתאים <em>רמת הסבר</em></h4>
+              <p class="adapt-pillar__body">מתחיל מוחלט · בינוני · מתקדם — אותו רעיון, אופנים שונים.</p>
+            </div>
+            <div class="adapt-pillar">
+              <span class="adapt-pillar__num">02</span>
+              <h4 class="adapt-pillar__title">לשנות <em>סגנון לימוד</em></h4>
+              <p class="adapt-pillar__body">סיפורי · ויזואלי · חישוב צעד־צעד · שאלות ותשובות.</p>
+            </div>
+            <div class="adapt-pillar">
+              <span class="adapt-pillar__num">03</span>
+              <h4 class="adapt-pillar__title"><em>לפרק</em> נושאים</h4>
+              <p class="adapt-pillar__body">לחתוך נושא ענקי לחלקים שאפשר ללמוד אחד־אחד.</p>
+            </div>
+            <div class="adapt-pillar">
+              <span class="adapt-pillar__num">04</span>
+              <h4 class="adapt-pillar__title">לבנות <em>מסלול למידה</em></h4>
+              <p class="adapt-pillar__body">תוכנית הדרגתית מאפס ועד יעד מקצועי.</p>
+            </div>
+            <div class="adapt-pillar adapt-pillar--wide">
+              <span class="adapt-pillar__num">05</span>
+              <h4 class="adapt-pillar__title">להפוך נושא <em>מורכב</em> לפשוט</h4>
+              <p class="adapt-pillar__body">דרך אנלוגיות, סיפורים, וצעדי ביניים שלא היו לך לפני כן.</p>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- ▓▓▓ ACT 3 · Learning From Scratch ▓▓▓ -->
+      <section
+        id="learn-from-scratch"
+        class="scene scene--concept scene--feature"
+        data-scene-mood="ember"
+        data-scene-act="3"
+        style="--feature-eyebrow:'FROM ZERO · לימוד נושאים חדשים מאפס';"
+      >
+        <div class="scene-bg-glow" aria-hidden="true"></div>
+
+        <header class="scene-header">
+          <span class="meta-chip">📚 Concept 03 · ללמוד מאפס</span>
+          <h2 class="scene-title">
+            לימוד נושאים חדשים <em>מאפס</em>
+          </h2>
+          <p class="scene-lede">
+            <strong>זה אחד הכוחות הכי חזקים של Claude.</strong>
+            אבל לפני שמדברים על הפתרון — חייבים להבין <em>למה אנשים מתקשים ללמוד דברים חדשים מלכתחילה.</em>
+          </p>
+        </header>
+
+        <article class="surface surface--diagnosis">
+          <span class="meta-chip meta-chip--violet">🧠 למה אנשים מתקשים ללמוד</span>
+          <h3 class="surface-title">בדרך כלל בגלל אחד <em>מ־3 דברים</em></h3>
+
+          <ol class="struggle-grid" aria-label="שלוש סיבות מרכזיות לקושי בלמידה">
+            <li class="struggle-card">
+              <span class="struggle-card__badge">❌ 01</span>
+              <h4 class="struggle-card__title">ההסבר <em>קשה מדי</em></h4>
+              <p class="struggle-card__body">
+                המוח נתקל במילים כמו:
+                <code class="prompt-snippet">"Asynchronous Architecture"</code>
+                ומיד <em>נסגר.</em>
+              </p>
+              <span class="struggle-card__emoji" aria-hidden="true">😵</span>
+            </li>
+            <li class="struggle-card">
+              <span class="struggle-card__badge">❌ 02</span>
+              <h4 class="struggle-card__title">חסרים <em>שלבי ביניים</em></h4>
+              <p class="struggle-card__body">
+                הרבה מדריכים מניחים: שאתה <em>כבר יודע בסיס</em>, שאתה
+                <em>מכיר מושגים</em>, שאתה <em>"מבין מחשבים"</em>.
+                <strong>וברגע שאחד מאלה לא נכון — הקריאה נשברת.</strong>
+              </p>
+            </li>
+            <li class="struggle-card">
+              <span class="struggle-card__badge">❌ 03</span>
+              <h4 class="struggle-card__title">אין <em>התאמה אישית</em></h4>
+              <p class="struggle-card__body">
+                כולם מקבלים <em>אותו קורס</em>, <em>אותו קצב</em>, <em>אותו הסבר</em>.
+                לא משנה מאיזו זווית אתה מתחיל.
+              </p>
+            </li>
+          </ol>
+        </article>
+
+        <article class="surface surface--portal">
+          <span class="meta-chip meta-chip--ember">🤖 Claude פותר בדיוק את זה</span>
+          <h3 class="surface-title">איך Claude <em>שובר</em> את שלושת המחסומים</h3>
+          <p class="surface-body">
+            כי אפשר פשוט להגיד לו:
+          </p>
+
+          <pre class="prompt-block" dir="rtl"><code>"תלמד אותי Docker מאפס,
+כאילו אני מתחיל מוחלט"</code></pre>
+
+          <p class="surface-body" style="margin-top:18px;">
+            <strong>ומה קורה מאחורי הקלעים?</strong>
+            <em>Claude מנסה:</em>
+          </p>
+
+          <ul class="behind-scenes" aria-label="מה Claude עושה ברקע">
+            <li><svg width="16" height="16" aria-hidden="true"><use href="#icon-gear"/></svg>להוריד מורכבות</li>
+            <li><svg width="16" height="16" aria-hidden="true"><use href="#icon-gear"/></svg>לבחור מושגים בסיסיים</li>
+            <li><svg width="16" height="16" aria-hidden="true"><use href="#icon-gear"/></svg>לבנות סדר לימוד</li>
+            <li><svg width="16" height="16" aria-hidden="true"><use href="#icon-gear"/></svg>להסביר בצורה הדרגתית</li>
+          </ul>
+        </article>
+
+        <article class="surface surface--analogy">
+          <span class="meta-chip meta-chip--ember">🎬 אנלוגיה מעולה · GPS ללמידה</span>
+          <h3 class="surface-title">תחשוב על Claude כמו <em>GPS</em></h3>
+
+          <div class="gps-diagram" role="img"
+            aria-label="דיאגרמת GPS ללמידה: לומד שמתחיל בעולם חדש לבד מקבל מסלול מבולגן ומפחיד. מצד שני, לומד שמשתמש ב־Claude מקבל מסלול מודרך שלב־שלב מנקודת ההתחלה אל היעד.">
+            <svg class="gps-diagram__svg" viewBox="0 0 1100 460" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <marker id="gps-arrow-41" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+                  <path d="M0,0 L10,5 L0,10 Z" fill="rgba(255,200,140,0.95)" />
+                </marker>
+                <radialGradient id="gps-target-41" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="rgba(107,212,160,0.65)" />
+                  <stop offset="100%" stop-color="rgba(107,212,160,0)" />
+                </radialGradient>
+              </defs>
+
+              <!-- WITHOUT GPS -->
+              <text x="280" y="36" text-anchor="middle" class="diag-eyebrow diag-eyebrow--violet">בלי GPS · מסלול לא מודרך</text>
+              <circle class="paradigm-person" cx="80" cy="120" r="14" />
+              <text x="80" y="150" text-anchor="middle" class="diag-foot diag-foot--violet">אתה</text>
+
+              <path d="M 100 120 L 160 92 L 200 160 L 270 100 L 330 178 L 410 120 L 480 180"
+                fill="none" stroke="rgba(255,90,115,0.7)" stroke-width="1.6" stroke-dasharray="6 4" />
+              <text x="290" y="220" text-anchor="middle" class="diag-foot diag-foot--muted">מבולגן · עצירות · חזרות מיותרות</text>
+
+              <circle cx="500" cy="180" r="10" fill="rgba(255,90,115,0.6)" />
+              <text x="500" y="208" text-anchor="middle" class="diag-foot diag-foot--violet">תקיעות</text>
+
+              <!-- DIVIDER -->
+              <line x1="560" y1="60" x2="560" y2="400" stroke="rgba(245,241,236,0.18)" stroke-width="1.2" stroke-dasharray="4 6" />
+
+              <!-- WITH GPS -->
+              <text x="820" y="36" text-anchor="middle" class="diag-eyebrow diag-eyebrow--ember">עם CLAUDE · GPS ללמידה</text>
+              <circle class="paradigm-person" cx="640" cy="280" r="14" />
+              <text x="640" y="310" text-anchor="middle" class="diag-foot diag-foot--ember">אתה</text>
+
+              <path d="M 660 280 Q 720 260 760 240 Q 820 220 880 200 Q 940 180 1000 160"
+                fill="none" stroke="rgba(255,200,140,0.95)" stroke-width="2" marker-end="url(#gps-arrow-41)" />
+
+              <g>
+                <circle cx="760" cy="240" r="6" fill="rgba(255,166,107,0.95)" />
+                <text x="760" y="266" text-anchor="middle" class="diag-foot diag-foot--ember">צעד 1</text>
+              </g>
+              <g>
+                <circle cx="880" cy="200" r="6" fill="rgba(255,166,107,0.95)" />
+                <text x="880" y="226" text-anchor="middle" class="diag-foot diag-foot--ember">צעד 2</text>
+              </g>
+
+              <circle cx="1020" cy="150" r="22" fill="url(#gps-target-41)" />
+              <circle cx="1020" cy="150" r="6" fill="rgba(107,212,160,0.95)" />
+              <text x="1020" y="120" text-anchor="middle" class="diag-foot diag-foot--ember">יעד</text>
+
+              <text x="550" y="430" text-anchor="middle" class="diag-eyebrow diag-eyebrow--ember">FROM CHAOS · TO GUIDED PATH</text>
+            </svg>
+          </div>
+
+          <p class="diag-frame__caption">
+            במקום <strong>להיזרק לעולם חדש לבד</strong> — יש מערכת שמנסה
+            <em>לכוון, להסביר, ולהוביל אותך שלב־שלב.</em>
+          </p>
+        </article>
+
+        <article class="surface surface--warning">
+          <div class="warning-stripe">
+            <svg width="32" height="32"><use href="#icon-warning"/></svg>
+            <div class="warning-stripe__body">
+              <h3 class="warning-stripe__title">⚠️ אבל חשוב להבין משהו מקצועי</h3>
+              <p class="warning-stripe__text">
+                Claude לא באמת:
+                <strong>"מבין תלמיד"</strong>,
+                <strong>"יודע מה אתה מרגיש"</strong>,
+                <strong>"רואה אם התבלבלת"</strong>.
+                <em>הוא מזהה Patterns של למידה והסברים</em> — וזה בדיוק מה שמאפשר לו לעבוד יפה,
+                כל עוד אתה זוכר שהוא לא קורא את המוח שלך.
+              </p>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- ▓▓▓ ACT 4 · Simplifying Complex Concepts ▓▓▓ -->
+      <section
+        id="simplify-complex"
+        class="scene scene--concept"
+        data-scene-mood="violet"
+        data-scene-act="4"
+        style="--feature-eyebrow:'SIMPLIFY · יצירת הסברים פשוטים';"
+      >
+        <div class="scene-bg-glow" aria-hidden="true"></div>
+
+        <header class="scene-header">
+          <span class="meta-chip">🪶 Concept 04 · מורכב → פשוט</span>
+          <h2 class="scene-title">
+            יצירת הסברים פשוטים <em>למושגים מורכבים</em>
+          </h2>
+          <p class="scene-lede">
+            וזה אחד הכוחות <strong>הכי מרשימים של AI מודרני.</strong>
+            <em>למה מושגים מורכבים קשים?</em> כי הרבה תחומים משתמשים ב־
+            <strong>הפשטות, מונחים מקצועיים, ורעיונות שקשה לדמיין.</strong>
+          </p>
+        </header>
+
+        <article class="surface surface--portal">
+          <span class="meta-chip meta-chip--ember">🎬 לדוגמה · Context Window</span>
+          <h3 class="surface-title">המושג <em>"Context Window"</em></h3>
+          <p class="surface-body">
+            יכול להישמע <strong>מפחיד.</strong>
+            אבל Claude יכול להסביר אותו ככה ↓
+          </p>
+
+          <div class="metaphor-flip" role="img"
+            aria-label="אנלוגיית Context Window: מצד אחד מושג טכני שנשמע מפחיד, מצד שני אנלוגיה של שולחן עבודה עם מקום מוגבל למסמכים שמובנת מיד.">
+            <div class="metaphor-card metaphor-card--scary">
+              <span class="metaphor-card__eyebrow">TECHNICAL · טכני</span>
+              <p class="metaphor-card__phrase">"Context Window"</p>
+              <p class="metaphor-card__foot">😵 המוח נסגר.</p>
+            </div>
+            <div class="metaphor-arrow" aria-hidden="true">
+              <span class="metaphor-arrow__line"></span>
+              <span class="metaphor-arrow__head">→</span>
+              <span class="metaphor-arrow__label">תרגום אנושי</span>
+            </div>
+            <div class="metaphor-card metaphor-card--simple">
+              <span class="metaphor-card__eyebrow">ANALOGY · אנלוגיה</span>
+              <p class="metaphor-card__phrase">"שולחן עבודה עם מקום מוגבל למסמכים"</p>
+              <p class="metaphor-card__foot">✅ המוח תופס את הרעיון <em>מיד.</em></p>
+            </div>
+          </div>
+        </article>
+
+        <article class="surface surface--insight">
+          <span class="meta-chip meta-chip--ember">🧠 למה אנלוגיות כל כך חזקות?</span>
+          <h3 class="surface-title">המוח האנושי <em>לומד דרך</em></h3>
+
+          <div class="brain-channels-grid">
+            <div class="brain-channel"><span class="brain-channel__icon">⚖️</span><span class="brain-channel__label">השוואות</span></div>
+            <div class="brain-channel"><span class="brain-channel__icon">🖼️</span><span class="brain-channel__label">דימויים</span></div>
+            <div class="brain-channel"><span class="brain-channel__icon">📖</span><span class="brain-channel__label">סיפורים</span></div>
+            <div class="brain-channel"><span class="brain-channel__icon">💡</span><span class="brain-channel__label">המחשות</span></div>
+          </div>
+
+          <div class="insight-band">
+            <p class="insight-band__title">🤯 ופה Claude חזק מאוד</p>
+            <p class="insight-band__body">
+              הוא אומן על <strong>מיליוני הסברים, ספרים, מדריכים, ושאלות ותשובות.</strong>
+              ולכן הוא טוב מאוד ב־<em>תרגום רעיונות מורכבים לשפה אנושית.</em>
+            </p>
+          </div>
+        </article>
+
+        <article class="surface surface--portal">
+          <span class="meta-chip meta-chip--ember">📚 Prompts מקצועיים ללמידה</span>
+          <h3 class="surface-title">ארבעה <em>סגנונות הסבר</em> שאתה יכול לבקש</h3>
+          <p class="surface-body">
+            אותו נושא — ארבע זוויות שונות. תבחר את הסגנון שמתאים <em>לרמה ולמטרה שלך:</em>
+          </p>
+
+          <div class="prompt-deck">
+            <div class="prompt-card">
+              <span class="prompt-card__eyebrow">PROMPT 01 · הסבר פשוט</span>
+              <pre class="prompt-block" dir="rtl"><code>"תסביר לי מה זה API
+בצורה פשוטה"</code></pre>
+            </div>
+            <div class="prompt-card">
+              <span class="prompt-card__eyebrow">PROMPT 02 · עם אנלוגיה</span>
+              <pre class="prompt-block" dir="rtl"><code>"תסביר באמצעות
+דוגמאות מהחיים"</code></pre>
+            </div>
+            <div class="prompt-card">
+              <span class="prompt-card__eyebrow">PROMPT 03 · עם עומק</span>
+              <pre class="prompt-block" dir="rtl"><code>"תסביר גם
+מה קורה מאחורי הקלעים"</code></pre>
+            </div>
+            <div class="prompt-card">
+              <span class="prompt-card__eyebrow">PROMPT 04 · בצורה לימודית</span>
+              <pre class="prompt-block" dir="rtl"><code>"תלמד אותי שלב־שלב
+כמו מרצה מקצועי"</code></pre>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- ▓▓▓ ACT 5 · Personal Learning Plans ▓▓▓ -->
+      <section
+        id="personal-plans"
+        class="scene scene--concept scene--feature"
+        data-scene-mood="ember"
+        data-scene-act="5"
+        style="--feature-eyebrow:'PERSONALIZED · בניית תוכניות לימוד אישיות';"
+      >
+        <div class="scene-bg-glow" aria-hidden="true"></div>
+
+        <header class="scene-header">
+          <span class="meta-chip">🧠 Concept 05 · תוכנית אישית</span>
+          <h2 class="scene-title">
+            בניית <em>תוכניות לימוד אישיות</em>
+          </h2>
+          <p class="scene-lede">
+            וזה אחד הדברים <strong>שמשנים לגמרי את עולם החינוך.</strong>
+            פעם איך למדו? <em>כולם קיבלו אותו ספר, אותו שיעור, אותו סדר.</em>
+            <strong>היום אפשר לבנות Personalized Learning</strong> — למידה מותאמת אישית.
+          </p>
+        </header>
+
+        <article class="surface surface--portal">
+          <span class="meta-chip meta-chip--ember">📚 דוגמה אמיתית · Frontend ב־3 חודשים</span>
+          <h3 class="surface-title">איך נראה <em>בקשה אמיתית</em>?</h3>
+
+          <pre class="prompt-block prompt-block--featured" dir="rtl"><code>"אני רוצה ללמוד Frontend מאפס,
+יש לי שעה ביום,
+תבנה לי תוכנית ל-3 חודשים"</code></pre>
+
+          <p class="surface-body" style="margin-top:18px;">
+            <strong>🤯 מה Claude עושה כאן?</strong>
+            <em>הוא מנסה לחשב חמישה משתנים יחד:</em>
+          </p>
+
+          <div class="plan-inputs" role="img"
+            aria-label="חמישה משתנים שClaude לוקח בחשבון בעת בניית תוכנית למידה: רמת התחלה, זמן פנוי, מטרות, קצב למידה, וסדר נושאים. כולם נכנסים אל Claude שמייצר תוכנית מותאמת אישית.">
+            <svg class="plan-inputs__svg" viewBox="0 0 1100 480" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <marker id="pi-arrow-41" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+                  <path d="M0,0 L10,5 L0,10 Z" fill="rgba(255,200,140,0.95)" />
+                </marker>
+                <radialGradient id="pi-claude-41" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="rgba(255,166,107,0.55)" />
+                  <stop offset="100%" stop-color="rgba(255,166,107,0)" />
+                </radialGradient>
+              </defs>
+
+              <g>
+                <rect class="anatomy-input-card" x="40" y="36" width="240" height="58" rx="12" />
+                <text x="160" y="62" text-anchor="middle" class="diag-eyebrow diag-eyebrow--ember">VAR 01</text>
+                <text x="160" y="82" text-anchor="middle" class="diag-label diag-label--ember">רמת התחלה</text>
+              </g>
+              <g>
+                <rect class="anatomy-input-card" x="40" y="112" width="240" height="58" rx="12" />
+                <text x="160" y="138" text-anchor="middle" class="diag-eyebrow diag-eyebrow--ember">VAR 02</text>
+                <text x="160" y="158" text-anchor="middle" class="diag-label diag-label--ember">זמן פנוי</text>
+              </g>
+              <g>
+                <rect class="anatomy-input-card" x="40" y="188" width="240" height="58" rx="12" />
+                <text x="160" y="214" text-anchor="middle" class="diag-eyebrow diag-eyebrow--ember">VAR 03</text>
+                <text x="160" y="234" text-anchor="middle" class="diag-label diag-label--ember">מטרות</text>
+              </g>
+              <g>
+                <rect class="anatomy-input-card" x="40" y="264" width="240" height="58" rx="12" />
+                <text x="160" y="290" text-anchor="middle" class="diag-eyebrow diag-eyebrow--ember">VAR 04</text>
+                <text x="160" y="310" text-anchor="middle" class="diag-label diag-label--ember">קצב למידה</text>
+              </g>
+              <g>
+                <rect class="anatomy-input-card" x="40" y="340" width="240" height="58" rx="12" />
+                <text x="160" y="366" text-anchor="middle" class="diag-eyebrow diag-eyebrow--ember">VAR 05</text>
+                <text x="160" y="386" text-anchor="middle" class="diag-label diag-label--ember">סדר נושאים</text>
+              </g>
+
+              <path class="anatomy-flow-line" d="M 280 65  Q 420 65  500 220" />
+              <path class="anatomy-flow-line" d="M 280 141 Q 420 141 500 230" />
+              <path class="anatomy-flow-line" d="M 280 217 Q 400 217 500 240" />
+              <path class="anatomy-flow-line" d="M 280 293 Q 420 293 500 250" />
+              <path class="anatomy-flow-line" d="M 280 369 Q 420 369 500 260" />
+
+              <circle cx="600" cy="240" r="74" fill="url(#pi-claude-41)" />
+              <circle class="anatomy-hub-ring" cx="600" cy="240" r="52" />
+              <text x="600" y="234" text-anchor="middle" class="diag-eyebrow diag-eyebrow--ember">CLAUDE</text>
+              <text x="600" y="254" text-anchor="middle" class="diag-foot diag-foot--ember">curriculum engine</text>
+
+              <line x1="660" y1="240" x2="760" y2="240" stroke="rgba(255,200,140,0.95)" stroke-width="1.8" marker-end="url(#pi-arrow-41)" />
+              <text x="710" y="222" text-anchor="middle" class="diag-foot diag-foot--ember">בונה</text>
+
+              <rect class="anatomy-output-card" x="770" y="170" width="270" height="140" rx="16" />
+              <text x="905" y="200" text-anchor="middle" class="diag-eyebrow diag-eyebrow--ember">YOUR PLAN</text>
+              <text x="905" y="226" text-anchor="middle" class="diag-label diag-label--strong">תוכנית ל־3 חודשים</text>
+              <text x="905" y="252" text-anchor="middle" class="diag-foot diag-foot--ember">שעה ביום · רמת מתחיל</text>
+              <text x="905" y="276" text-anchor="middle" class="diag-foot diag-foot--ember">סדר נושאים מותאם</text>
+              <text x="905" y="298" text-anchor="middle" class="diag-foot diag-foot--muted">מותאם אליך — לא לכולם</text>
+
+              <text x="550" y="440" text-anchor="middle" class="diag-eyebrow diag-eyebrow--ember">5 INPUTS · 1 PERSONALIZED CURRICULUM</text>
+              <text x="550" y="464" text-anchor="middle" class="diag-foot diag-foot--muted">הקורס מתחיל להתאים את עצמו אליך</text>
+            </svg>
+          </div>
+
+          <p class="diag-frame__caption">
+            <strong>וזה כוח עצום:</strong>
+            במקום <em>להתאים את עצמך לקורס</em> — הקורס מתחיל
+            <em>להתאים את עצמו אליך.</em>
+          </p>
+        </article>
+
+        <article class="surface surface--portal">
+          <span class="meta-chip meta-chip--ember">🏗️ משתמשים מקצועיים מבקשים גם</span>
+          <h3 class="surface-title">מה שמפריד <em>בין תוכנית בסיסית לתוכנית מקצועית</em></h3>
+
+          <ul class="pro-asks-grid" aria-label="ששת הרכיבים שמשתמש מקצועי מוסיף לבקשה">
+            <li class="pro-ask"><svg width="18" height="18" aria-hidden="true"><use href="#icon-check"/></svg><span>תרגילים</span></li>
+            <li class="pro-ask"><svg width="18" height="18" aria-hidden="true"><use href="#icon-check"/></svg><span>Projects</span></li>
+            <li class="pro-ask"><svg width="18" height="18" aria-hidden="true"><use href="#icon-check"/></svg><span>סדר נכון</span></li>
+            <li class="pro-ask"><svg width="18" height="18" aria-hidden="true"><use href="#icon-check"/></svg><span>חזרות</span></li>
+            <li class="pro-ask"><svg width="18" height="18" aria-hidden="true"><use href="#icon-check"/></svg><span>מבחנים</span></li>
+            <li class="pro-ask"><svg width="18" height="18" aria-hidden="true"><use href="#icon-check"/></svg><span>אבני דרך</span></li>
+          </ul>
+        </article>
+
+        <article class="surface surface--portal surface--accent">
+          <span class="meta-chip meta-chip--ember">📚 Prompt מקצועי מאוד</span>
+          <h3 class="surface-title">ככה <em>נראית תוכנית לימוד</em> שביקש מקצוען</h3>
+
+          <pre class="prompt-block prompt-block--featured" dir="rtl"><code>"תבנה לי תוכנית לימוד ל-JavaScript למתחיל,
+כולל:
+- סדר נכון של נושאים
+- תרגול אחרי כל שלב
+- פרויקט קטן כל שבוע
+- ודגשים על מה חשוב להבין באמת"</code></pre>
+
+          <p class="diag-frame__caption">
+            <strong>שים לב:</strong> ארבעה אילוצים פשוטים שהופכים תוכנית גנרית
+            <em>לתוכנית למידה אמיתית</em> שאפשר לעבוד לפיה.
+          </p>
+        </article>
+      </section>
+
+      <!-- ▓▓▓ ACT 6 · Practice Quizzes ▓▓▓ -->
+      <section
+        id="practice-quizzes"
+        class="scene scene--concept"
+        data-scene-mood="violet"
+        data-scene-act="6"
+        style="--feature-eyebrow:'DRILL · יצירת שאלונים לתרגול עצמי';"
+      >
+        <div class="scene-bg-glow" aria-hidden="true"></div>
+
+        <header class="scene-header">
+          <span class="meta-chip">📝 Concept 06 · תרגול עצמי</span>
+          <h2 class="scene-title">
+            יצירת <em>שאלונים לתרגול עצמי</em>
+          </h2>
+          <p class="scene-lede">
+            וזה אחד <strong>השימושים הכי חזקים ללמידה אמיתית.</strong>
+            כי הנה אמת חשובה מאוד 👇
+          </p>
+        </header>
+
+        <article class="surface surface--insight">
+          <div class="iron-law">
+            <span class="iron-law__eyebrow">⚠️ אמת חשובה</span>
+            <p class="iron-law__statement">
+              <span class="iron-law__left">לקרוא</span>
+              <span class="iron-law__op">≠</span>
+              <span class="iron-law__right">לדעת</span>
+            </p>
+            <p class="iron-law__foot">קריאה היא קלט. ידיעה היא יכולת לשחזר את המידע ולהשתמש בו.</p>
+          </div>
+        </article>
+
+        <article class="surface surface--portal">
+          <span class="meta-chip meta-chip--ember">🧠 איך המוח באמת לומד</span>
+          <h3 class="surface-title">המוח לומד באמת <em>כאשר הוא</em></h3>
+
+          <ul class="brain-actions-grid" aria-label="חמש פעולות שגורמות למוח באמת ללמוד">
+            <li class="brain-action"><svg width="18" height="18" aria-hidden="true"><use href="#icon-check"/></svg><span>נזכר במידע</span></li>
+            <li class="brain-action"><svg width="18" height="18" aria-hidden="true"><use href="#icon-check"/></svg><span>פותר בעיות</span></li>
+            <li class="brain-action"><svg width="18" height="18" aria-hidden="true"><use href="#icon-check"/></svg><span>טועה</span></li>
+            <li class="brain-action"><svg width="18" height="18" aria-hidden="true"><use href="#icon-check"/></svg><span>מתקן את עצמו</span></li>
+            <li class="brain-action"><svg width="18" height="18" aria-hidden="true"><use href="#icon-check"/></svg><span>משתמש בידע</span></li>
+          </ul>
+
+          <p class="surface-body" style="margin-top:20px;">
+            <strong>🤖 Claude יכול להפוך למערכת תרגול דינמית</strong> שמכניסה את המוח שלך
+            <em>לכל אחד מהמצבים האלה.</em>
+          </p>
+        </article>
+
+        <article class="surface surface--portal">
+          <span class="meta-chip meta-chip--ember">📚 דוגמאות · 3 רמות תרגול</span>
+          <h3 class="surface-title">שלושה <em>מצבי תרגול</em> שאתה יכול לבקש</h3>
+
+          <div class="quiz-deck">
+            <div class="quiz-card">
+              <span class="quiz-card__eyebrow">QUIZ MODE 01 · שאלות בסיסיות</span>
+              <pre class="prompt-block" dir="rtl"><code>"תיצור לי 10 שאלות
+על HTML"</code></pre>
+              <p class="quiz-card__foot">בנק שאלות מהיר לחזרה לפני מבחן.</p>
+            </div>
+            <div class="quiz-card">
+              <span class="quiz-card__eyebrow">QUIZ MODE 02 · מבחן אמריקאי</span>
+              <pre class="prompt-block" dir="rtl"><code>"תעשה לי מבחן אמריקאי
+על CSS"</code></pre>
+              <p class="quiz-card__foot">סימולציה של בחינה — בלי תשובות חשופות.</p>
+            </div>
+            <div class="quiz-card">
+              <span class="quiz-card__eyebrow">QUIZ MODE 03 · למידה אינטראקטיבית</span>
+              <pre class="prompt-block" dir="rtl"><code>"תשאל אותי שאלות אחת־אחת
+ותבדוק אותי"</code></pre>
+              <p class="quiz-card__foot">דיאלוג חי. שאלה → תשובה → תיקון → המשך.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="surface surface--insight">
+          <span class="meta-chip meta-chip--ember">🤯 וזה מטורף</span>
+          <h3 class="surface-title">כי עכשיו <em>התרגול עצמו</em> נהיה אישי</h3>
+
+          <ul class="benefit-list" aria-label="ארבעת היתרונות הגדולים של תרגול עם Claude">
+            <li><svg width="16" height="16" aria-hidden="true"><use href="#icon-check"/></svg>התרגול מותאם אישית</li>
+            <li><svg width="16" height="16" aria-hidden="true"><use href="#icon-check"/></svg>אפשר לשנות רמות קושי</li>
+            <li><svg width="16" height="16" aria-hidden="true"><use href="#icon-check"/></svg>אפשר לקבל Feedback</li>
+            <li><svg width="16" height="16" aria-hidden="true"><use href="#icon-check"/></svg>אפשר לבקש הסבר לטעויות</li>
+          </ul>
+
+          <div class="insight-band insight-band--violet">
+            <p class="insight-band__title">🎬 וזה כבר מתחיל להרגיש כמו</p>
+            <p class="insight-band__body">
+              <strong>מורה פרטי דיגיטלי</strong> — שזמין סביב השעון,
+              שלא מתעייף, ושמתאים את עצמו לכל שאלה.
+            </p>
+          </div>
+        </article>
+
+        <article class="surface surface--warning">
+          <div class="warning-stripe">
+            <svg width="32" height="32"><use href="#icon-warning"/></svg>
+            <div class="warning-stripe__body">
+              <h3 class="warning-stripe__title">⚠️ אבל חייבים להבין משהו מקצועי</h3>
+              <p class="warning-stripe__text">
+                Claude לא באמת:
+                <strong>"יודע" אם הבנת</strong>,
+                <strong>"מרגיש" את רמת הידע שלך</strong>,
+                ולא <strong>מחזיק מודל מושלם של המוח שלך.</strong>
+                <em>הוא פשוט מגיב לפי המידע שאתה נותן לו.</em>
+                <strong>ככל שתספק לו יותר אותות</strong> — תרגולים, טעויות, התלבטויות —
+                כך התשובות שלו ייעשו רלוונטיות יותר עבורך.
+              </p>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- ▓▓▓ ACT 7 · Common Mistakes ▓▓▓ -->
+      <section
+        id="common-mistakes"
+        class="scene scene--concept scene--feature"
+        data-scene-mood="ember"
+        data-scene-act="7"
+        style="--feature-eyebrow:'PITFALLS · טעויות נפוצות בלמידה עם AI';"
+      >
+        <div class="scene-bg-glow" aria-hidden="true"></div>
+
+        <header class="scene-header">
+          <span class="meta-chip">🚨 Concept 07 · מה לא לעשות</span>
+          <h2 class="scene-title">
+            🚨 טעויות נפוצות <em>בלמידה עם AI</em>
+          </h2>
+          <p class="scene-lede">
+            שלוש טעויות שמסבירות למה אנשים <strong>"מתאכזבים מ־AI ללמידה"</strong> —
+            למרות שהכלי בסדר. <em>הכלי נכון.</em> רק השימוש שגוי.
+          </p>
+        </header>
+
+        <article class="surface surface--diagnosis">
+          <span class="meta-chip meta-chip--violet">❌ טעות 1 · ללמוד פסיבית</span>
+          <h3 class="surface-title">כשרק <em>קוראים תשובות</em></h3>
+
+          <div class="mistake-flip">
+            <div class="mistake-flip__bad">
+              <span class="mistake-flip__eyebrow">❌ פסיבי</span>
+              <p class="mistake-flip__text">רק <em>לקרוא תשובות.</em> זה מרגיש כאילו אתה לומד — אבל המוח לא עובד.</p>
+            </div>
+            <div class="mistake-flip__divider" aria-hidden="true">→</div>
+            <div class="mistake-flip__good">
+              <span class="mistake-flip__eyebrow">✅ הדרך המקצועית</span>
+              <ul class="mistake-flip__list">
+                <li><svg width="14" height="14" aria-hidden="true"><use href="#icon-check"/></svg>לבקש תרגול</li>
+                <li><svg width="14" height="14" aria-hidden="true"><use href="#icon-check"/></svg>לבקש שאלות</li>
+                <li><svg width="14" height="14" aria-hidden="true"><use href="#icon-check"/></svg>לבקש Projects</li>
+                <li><svg width="14" height="14" aria-hidden="true"><use href="#icon-check"/></svg>לבקש סימולציות</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="surface surface--diagnosis">
+          <span class="meta-chip meta-chip--violet">❌ טעות 2 · לא לבקש פישוט</span>
+          <h3 class="surface-title">להמשיך הלאה <em>גם כשלא הבנת</em></h3>
+          <p class="surface-body">
+            <strong>אם לא הבנת — אל תמשיך הלאה.</strong>
+            כל מילה לא ברורה היא חור בקיר. אם תניח עליה עוד מילה לא ברורה,
+            כל הקיר יקרוס. <em>תעצור — ותבקש פישוט.</em>
+          </p>
+          <pre class="prompt-block" dir="rtl"><code>"רגע, לא הבנתי את החלק הזה.
+תסביר אותו שוב, יותר פשוט,
+עם דוגמה מהחיים."</code></pre>
+        </article>
+
+        <article class="surface surface--diagnosis">
+          <span class="meta-chip meta-chip--violet">❌ טעות 3 · להאמין לכל דבר אוטומטית</span>
+          <h3 class="surface-title">AI יכול <em>לטעות</em></h3>
+          <p class="surface-body">
+            <strong>AI יכול לטעות.</strong> ולכן <em>תמיד צריך:</em>
+          </p>
+          <ul class="discipline-grid" aria-label="שלושה דברים שצריך תמיד לעשות מול תשובות AI">
+            <li class="discipline-card"><span class="discipline-card__num">01</span><span class="discipline-card__label">לחשוב</span></li>
+            <li class="discipline-card"><span class="discipline-card__num">02</span><span class="discipline-card__label">לבדוק</span></li>
+            <li class="discipline-card"><span class="discipline-card__num">03</span><span class="discipline-card__label">לאמת</span></li>
+          </ul>
+          <p class="diag-frame__caption">
+            במיוחד בקוד, נוסחאות, מספרים, היסטוריה, ומידע משפטי או רפואי —
+            <em>תאמת מול מקור שאתה סומך עליו.</em>
+          </p>
+        </article>
+      </section>
+
+      <!-- ▓▓▓ ACT 8 · The Future ▓▓▓ -->
+      <section
+        id="the-future"
+        class="scene scene--concept"
+        data-scene-mood="violet"
+        data-scene-act="8"
+        style="--feature-eyebrow:'FUTURE · העתיד של למידה עם AI';"
+      >
+        <div class="scene-bg-glow" aria-hidden="true"></div>
+
+        <header class="scene-header">
+          <span class="meta-chip">🚀 Concept 08 · העתיד</span>
+          <h2 class="scene-title">
+            🧠 תובנה <em>עמוקה מאוד</em>
+          </h2>
+        </header>
+
+        <article class="surface surface--insight">
+          <p class="big-insight">
+            <strong>Claude משנה את עולם הלמידה</strong>
+            <em>לא בגלל שהוא יודע הכל.</em>
+            <strong>אלא בגלל שהוא מאפשר אינטראקציה רציפה עם ידע.</strong>
+          </p>
+        </article>
+
+        <article class="surface surface--portal">
+          <span class="meta-chip meta-chip--ember">🚀 העתיד של למידה עם AI</span>
+          <h3 class="surface-title">בעתיד, <em>הצורה תשתנה</em></h3>
+
+          <div class="future-flip">
+            <div class="future-card future-card--past">
+              <span class="future-card__eyebrow">PAST · OLD MODE</span>
+              <h4 class="future-card__title">פחות:</h4>
+              <p class="future-card__phrase">לשבת <em>פסיבית</em> מול מידע</p>
+            </div>
+            <div class="future-arrow" aria-hidden="true">→</div>
+            <div class="future-card future-card--future">
+              <span class="future-card__eyebrow">FUTURE · NEW MODE</span>
+              <h4 class="future-card__title">יותר:</h4>
+              <p class="future-card__phrase">דיאלוג <em>מתמשך</em> עם מערכות AI</p>
+            </div>
+          </div>
+
+          <p class="diag-frame__caption">
+            לא <strong>"קריאה מול AI"</strong>. לא <strong>"שאילתה מהירה"</strong>.
+            <em>שיחה מתמשכת עם מערכת ידע</em> שלומדת אותך תוך כדי שהיא מלמדת אותך.
+          </p>
+        </article>
+      </section>
+
+      <!-- ▓▓▓ ACT 9 · Summary ▓▓▓ -->
+      <section
+        id="summary-chamber"
+        class="scene scene--summary"
+        data-scene-mood="ember"
+        data-scene-act="9"
+        style="--feature-eyebrow:'SUMMARY · סיכום הפרק';"
+      >
+        <div class="scene-bg-glow" aria-hidden="true"></div>
+
+        <header class="scene-header">
+          <span class="meta-chip">🎓 סיכום · Lesson 4.1</span>
+          <h2 class="scene-title">
+            🎓 <em>סיכום הפרק</em>
+          </h2>
+          <p class="scene-lede">
+            בפרק הזה למדנו <em>איך להפוך את Claude</em>
+            <strong>למערכת הלמידה האישית הכי חזקה שהייתה לך אי פעם.</strong>
+          </p>
+        </header>
+
+        <div class="summary-pillars">
+          <article class="summary-pillar">
+            <span class="summary-pillar__num">01</span>
+            <h3 class="summary-pillar__title">ללמוד <em>נושאים חדשים מאפס</em></h3>
+            <p class="summary-pillar__body">
+              לבקש מ־Claude להוריד מורכבות, לבחור מושגים בסיסיים,
+              ולבנות סדר לימוד הדרגתי — <em>כאילו אתה מתחיל מוחלט.</em>
+            </p>
+          </article>
+
+          <article class="summary-pillar">
+            <span class="summary-pillar__num">02</span>
+            <h3 class="summary-pillar__title">איך <em>Claude מפשט</em> מושגים מורכבים</h3>
+            <p class="summary-pillar__body">
+              דרך אנלוגיות מהחיים, סיפורים, ודימויים — תרגום מ־
+              <em>טכני־מפחיד</em> ל־<em>אנושי־ברור.</em>
+            </p>
+          </article>
+
+          <article class="summary-pillar">
+            <span class="summary-pillar__num">03</span>
+            <h3 class="summary-pillar__title">לבנות <em>תוכניות לימוד אישיות</em></h3>
+            <p class="summary-pillar__body">
+              עם רמת התחלה, זמן פנוי, מטרות, קצב, וסדר נושאים —
+              <em>הקורס מתחיל להתאים את עצמו אליך.</em>
+            </p>
+          </article>
+
+          <article class="summary-pillar">
+            <span class="summary-pillar__num">04</span>
+            <h3 class="summary-pillar__title">ליצור <em>תרגולים ושאלונים</em></h3>
+            <p class="summary-pillar__body">
+              שאלות, מבחני אמריקאי, ולמידה אינטראקטיבית — כדי שהמוח
+              <em>יזכר, יטעה, ויתקן את עצמו.</em>
+            </p>
+          </article>
+
+          <article class="summary-pillar">
+            <span class="summary-pillar__num">05</span>
+            <h3 class="summary-pillar__title">איך <em>AI משנה את עולם החינוך</em></h3>
+            <p class="summary-pillar__body">
+              מ־<em>"כולם מקבלים אותו ספר"</em> ל־
+              <em>"כל אדם מקבל מסלול משלו"</em>. שינוי פרדיגמה אמיתי.
+            </p>
+          </article>
+
+          <article class="summary-pillar">
+            <span class="summary-pillar__num">06</span>
+            <h3 class="summary-pillar__title">ומה <em>הגבולות של AI</em> בלמידה</h3>
+            <p class="summary-pillar__body">
+              Claude לא מבין אותך, לא מרגיש את רמת הידע שלך, ויכול לטעות.
+              <em>תחשוב, תבדוק, ותאמת — תמיד.</em>
+            </p>
+          </article>
+        </div>
+
+        <article class="surface surface--insight surface--final">
+          <span class="meta-chip meta-chip--ember">🧠 והנה אחת התובנות הכי חשובות בפרק 👇</span>
+          <p class="big-insight big-insight--final">
+            <strong>הכוח הגדול של AI בלמידה</strong>
+            <em>הוא לא להחליף מורים —</em>
+            <strong>אלא להפוך כל אדם ללומד הרבה יותר חזק.</strong>
+          </p>
+        </article>
+      </section>
+
+      <!-- ▓▓▓ ACT 10 · Ownership Chamber ▓▓▓ -->
+      <section
+        id="ownership-chamber"
+        class="scene scene--ownership"
+        data-scene-mood="ember"
+        data-scene-act="10"
+      >
+        <div class="ownership-chamber__atmosphere" aria-hidden="true">
+          <div class="ownership-glow ownership-glow--ember"></div>
+          <div class="ownership-glow ownership-glow--violet"></div>
+          <div class="ownership-orbital"></div>
+        </div>
+
+        <div class="completion-seal" role="status" aria-label="השיעור הושלם">
+          <div class="completion-seal__badge" aria-hidden="true">
+            <svg class="icon"><use href="#icon-check"/></svg>
+          </div>
+          <h3 class="completion-seal__title">סיימת את השיעור</h3>
+          <p class="completion-seal__subtitle">11 / 11 שלבים נטענו · המסע הושלם</p>
+          <div class="completion-seal__divider" aria-hidden="true"></div>
+        </div>
+
+        <header class="scene-header scene-header--centered">
+          <span class="meta-chip">© Cinematic Ownership Chamber</span>
+          <h2 class="scene-title">חתימת <em>היוצר</em></h2>
+          <p class="scene-lede">
+            השיעור הזה — <strong>הכתיבה, ההסברים, הדוגמאות, והעיצוב</strong> —
+            הוא יצירה מקורית. <em>הוצא לאוויר על ידי</em>
+          </p>
+        </header>
+
+        <div class="signature-glyph" aria-label="חתימה הולוגרפית של היוצר">
+          <span class="signature-glyph__char">י</span>
+          <span class="signature-glyph__char">ו</span>
+          <span class="signature-glyph__char">ב</span>
+          <span class="signature-glyph__char">ל</span>
+          <span class="signature-glyph__space" aria-hidden="true"></span>
+          <span class="signature-glyph__char">ז</span>
+          <span class="signature-glyph__char">כ</span>
+          <span class="signature-glyph__char">א</span>
+          <span class="signature-glyph__char">י</span>
+        </div>
+
+        <p class="ownership-name">יובל זכאי</p>
+
+        <ul class="ownership-contact" aria-label="פרטי קשר של היוצר">
+          <li>
+            <a class="meta-chip meta-chip--ember ownership-contact__chip" href="mailto:yuvalzakay25@gmail.com">
+              yuvalzakay25@gmail.com
+            </a>
+          </li>
+          <li>
+            <a class="meta-chip meta-chip--ember ownership-contact__chip" href="tel:+972533339341">
+              053-3339341
+            </a>
+          </li>
+        </ul>
+
+        <article class="surface surface--hologram copyright-seal">
+          <p class="copyright-seal__year">© 2026</p>
+          <p class="copyright-seal__clause">
+            כל הזכויות שמורות ליובל זכאי. אסור לשכפל, להפיץ או ללמד מחומר זה
+            ללא רישיון בכתב מהיוצר.
+          </p>
+          <p class="copyright-seal__sub">
+            השיעור הוא חלק מהקורס "Claude 101" — Module 4 · Lesson 4.1 · Claude ללמידה.
+          </p>
+        </article>
+      </section>
+
+    </main>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         SCROLL RETURN BEACON
+         ═══════════════════════════════════════════════════════════════════ -->
+    <button class="scroll-return" type="button" data-state="hidden" aria-label="חזרה לראש השיעור" title="חזרה לראש השיעור">
+      <span class="scroll-return__ring" aria-hidden="true"></span>
+      <span class="scroll-return__halo" aria-hidden="true"></span>
+      <svg class="scroll-return__glyph" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 19 V6 M6 12 L12 6 L18 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </button>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         OPTIONAL: GSAP / LENIS — degrade gracefully if blocked
+         ═══════════════════════════════════════════════════════════════════ -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js" defer></script>
+    <script src="./script.js" defer></script>
+  </body>
+</html>

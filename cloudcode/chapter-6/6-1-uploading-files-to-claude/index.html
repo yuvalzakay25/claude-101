@@ -1,0 +1,1958 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta
+      name="description"
+      content="פרק 6.1 — העלאת קבצים ל־Claude · Module 6 · Lesson 6.1 — Multimodal, PDF, Word, Code, Image Upload, ומגבלות הקריאה של AI."
+    />
+
+    <title>פרק 6.1 — העלאת קבצים ל־Claude · Lesson 6.1 · Claude 101</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./print.css" media="print" />
+  </head>
+
+  <body data-mood="ember" data-hud-revealed="false">
+    <!-- ═══════════════════════════════════════════════════════════════════
+       SVG ICON SPRITE
+       ═══════════════════════════════════════════════════════════════════ -->
+    <svg class="icon-sprite" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden;">
+      <defs>
+        <symbol id="icon-target" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <circle cx="12" cy="12" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <circle cx="12" cy="12" r="2" fill="currentColor"/>
+        </symbol>
+        <symbol id="icon-document" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"
+            d="M6 3 H14 L18 7 V21 H6 Z M14 3 V7 H18"/>
+          <line x1="9" y1="11" x2="15" y2="11" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          <line x1="9" y1="14" x2="15" y2="14" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          <line x1="9" y1="17" x2="13" y2="17" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        </symbol>
+        <symbol id="icon-pdf" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"
+            d="M6 3 H14 L18 7 V21 H6 Z M14 3 V7 H18"/>
+          <text x="12" y="17" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="5" font-weight="700" fill="currentColor" stroke="none">PDF</text>
+        </symbol>
+        <symbol id="icon-word" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"
+            d="M6 3 H14 L18 7 V21 H6 Z M14 3 V7 H18"/>
+          <path fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"
+            d="M9 12 L10.5 17 L12 13 L13.5 17 L15 12"/>
+        </symbol>
+        <symbol id="icon-code" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"
+            d="M8 6 L2 12 L8 18 M16 6 L22 12 L16 18 M14 4 L10 20"/>
+        </symbol>
+        <symbol id="icon-image" viewBox="0 0 24 24">
+          <rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <circle cx="9" cy="10" r="1.6" fill="currentColor"/>
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"
+            d="M3 18 L9 13 L13 17 L17 14 L21 18"/>
+        </symbol>
+        <symbol id="icon-upload" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"
+            d="M12 4 V16 M6 10 L12 4 L18 10 M4 19 H20"/>
+        </symbol>
+        <symbol id="icon-folder" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"
+            d="M3 6 H10 L12 8 H21 V19 H3 Z"/>
+        </symbol>
+        <symbol id="icon-table" viewBox="0 0 24 24">
+          <rect x="3" y="5" width="18" height="14" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <line x1="3" y1="10" x2="21" y2="10" stroke="currentColor" stroke-width="1.4"/>
+          <line x1="3" y1="15" x2="21" y2="15" stroke="currentColor" stroke-width="1.4"/>
+          <line x1="9" y1="5" x2="9" y2="19" stroke="currentColor" stroke-width="1.4"/>
+          <line x1="15" y1="5" x2="15" y2="19" stroke="currentColor" stroke-width="1.4"/>
+        </symbol>
+        <symbol id="icon-presentation" viewBox="0 0 24 24">
+          <rect x="3" y="4" width="18" height="13" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+            d="M12 17 V21 M9 21 H15 M7 12 L10 9 L13 12 L17 8"/>
+        </symbol>
+        <symbol id="icon-contract" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"
+            d="M6 3 H14 L18 7 V21 H6 Z M14 3 V7 H18"/>
+          <line x1="9" y1="11" x2="15" y2="11" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          <line x1="9" y1="14" x2="15" y2="14" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          <path fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" d="M11 18 L12 19 L15 16"/>
+        </symbol>
+        <symbol id="icon-note" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"
+            d="M5 4 H17 V18 L13 22 H5 Z M13 22 V18 H17"/>
+          <line x1="8" y1="9" x2="14" y2="9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          <line x1="8" y1="13" x2="14" y2="13" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        </symbol>
+        <symbol id="icon-eye" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"
+            d="M2 12 C5 6 9 4 12 4 C15 4 19 6 22 12 C19 18 15 20 12 20 C9 20 5 18 2 12 Z"/>
+          <circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/>
+        </symbol>
+        <symbol id="icon-eye-off" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"
+            d="M2 12 C5 6 9 4 12 4 C15 4 19 6 22 12 C19 18 15 20 12 20 C9 20 5 18 2 12 Z"/>
+          <line x1="3" y1="3" x2="21" y2="21" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </symbol>
+        <symbol id="icon-bug" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"
+            d="M9 4 L11 7 H13 L15 4 M5 11 H3 M5 15 H3 M21 11 H19 M21 15 H19 M5 8 L7 9 M19 8 L17 9"/>
+          <ellipse cx="12" cy="14" rx="5" ry="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <line x1="12" y1="9" x2="12" y2="20" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        </symbol>
+        <symbol id="icon-warning" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <line x1="12" y1="7" x2="12" y2="13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="12" cy="16.5" r="1" fill="currentColor"/>
+        </symbol>
+        <symbol id="icon-alert" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M12 3 L22 20 H2 Z"/>
+          <line x1="12" y1="10" x2="12" y2="14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="12" cy="17" r="1" fill="currentColor"/>
+        </symbol>
+        <symbol id="icon-check" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+            d="M4 12.5 L9.5 18 L20 6"/>
+        </symbol>
+        <symbol id="icon-x" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            d="M6 6 L18 18 M18 6 L6 18"/>
+        </symbol>
+        <symbol id="icon-sparkle" viewBox="0 0 24 24">
+          <path fill="currentColor" d="M12 2 L13 10 L22 12 L13 14 L12 22 L11 14 L2 12 L11 10 Z"/>
+        </symbol>
+        <symbol id="icon-brain" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"
+            d="M9 4a3 3 0 0 0-3 3v0a2.5 2.5 0 0 0-2 4 3 3 0 0 0 0 5 2.5 2.5 0 0 0 2 4 3 3 0 0 0 3 3v-15Z M15 4a3 3 0 0 1 3 3v0a2.5 2.5 0 0 1 2 4 3 3 0 0 1 0 5 2.5 2.5 0 0 1-2 4 3 3 0 0 1-3 3v-15Z M9 12h6 M11 8h2 M11 16h2"/>
+        </symbol>
+        <symbol id="icon-layers" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"
+            d="M12 3 L21 8 L12 13 L3 8 Z M3 13 L12 18 L21 13 M3 18 L12 23 L21 18"/>
+        </symbol>
+        <symbol id="icon-cpu" viewBox="0 0 24 24">
+          <rect x="6" y="6" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <rect x="9" y="9" width="6" height="6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+          <line x1="2" y1="9" x2="6" y2="9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          <line x1="2" y1="15" x2="6" y2="15" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          <line x1="18" y1="9" x2="22" y2="9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          <line x1="18" y1="15" x2="22" y2="15" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          <line x1="9" y1="2" x2="9" y2="6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          <line x1="15" y1="2" x2="15" y2="6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          <line x1="9" y1="18" x2="9" y2="22" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          <line x1="15" y1="18" x2="15" y2="22" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        </symbol>
+        <symbol id="icon-arrow-cycle" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"
+            d="M3 12 A9 9 0 0 1 19 6 M19 3 V6 H16 M21 12 A9 9 0 0 1 5 18 M5 21 V18 H8"/>
+        </symbol>
+        <symbol id="icon-edit" viewBox="0 0 24 24">
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"
+            d="M4 20 H8 L20 8 L16 4 L4 16 Z M14 6 L18 10"/>
+        </symbol>
+        <symbol id="icon-screen" viewBox="0 0 24 24">
+          <rect x="3" y="4" width="18" height="13" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M9 21 H15 M12 17 V21"/>
+        </symbol>
+        <symbol id="icon-chart" viewBox="0 0 24 24">
+          <line x1="3" y1="20" x2="21" y2="20" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <line x1="3" y1="20" x2="3" y2="4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <rect x="6" y="13" width="3" height="6" fill="currentColor" opacity="0.7"/>
+          <rect x="11" y="9" width="3" height="10" fill="currentColor" opacity="0.85"/>
+          <rect x="16" y="6" width="3" height="13" fill="currentColor"/>
+        </symbol>
+      </defs>
+    </svg>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+       ATMOSPHERE LAYER
+       ═══════════════════════════════════════════════════════════════════ -->
+    <div class="atmosphere-layer" aria-hidden="true">
+      <div class="deep-fog"></div>
+      <div class="ambient-fog"></div>
+      <svg class="neural-grid" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <pattern id="grid-cell" x="0" y="0" width="80" height="80" patternUnits="userSpaceOnUse">
+            <path d="M 80 0 L 0 0 0 80" fill="none" stroke="rgba(245,241,236,0.06)" stroke-width="0.5" />
+          </pattern>
+          <radialGradient id="grid-fade" cx="50%" cy="50%" r="55%">
+            <stop offset="0%" stop-color="rgba(245,241,236,0)" />
+            <stop offset="60%" stop-color="rgba(245,241,236,0.6)" />
+            <stop offset="100%" stop-color="rgba(245,241,236,0.95)" />
+          </radialGradient>
+          <mask id="grid-mask"><rect width="100%" height="100%" fill="url(#grid-fade)" /></mask>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#grid-cell)" mask="url(#grid-mask)" />
+      </svg>
+      <div class="light-beams">
+        <div class="beam beam--ember"></div>
+        <div class="beam beam--violet"></div>
+      </div>
+      <canvas class="particle-field"></canvas>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+       FLOATING GLYPH LAYER — file-themed ambient signature
+       ═══════════════════════════════════════════════════════════════════ -->
+    <div class="floating-claude-layer" aria-hidden="true">
+      <span class="float-glyph float-glyph--asterisk float-glyph--xl" style="top:8%;right:6%;animation-duration:22s;animation-delay:-3s;">
+        <svg viewBox="0 0 100 100" fill="none">
+          <path d="M50 4 L54 46 L96 50 L54 54 L50 96 L46 54 L4 50 L46 46 Z" fill="currentColor"/>
+          <path d="M50 14 L52 48 L86 50 L52 52 L50 86 L48 52 L14 50 L48 48 Z" fill="currentColor" opacity="0.55" transform="rotate(45 50 50)"/>
+        </svg>
+      </span>
+      <span class="float-glyph float-glyph--asterisk float-glyph--md" style="top:18%;left:7%;animation-duration:28s;animation-delay:-9s;">
+        <svg viewBox="0 0 100 100" fill="none">
+          <path d="M50 4 L54 46 L96 50 L54 54 L50 96 L46 54 L4 50 L46 46 Z" fill="currentColor"/>
+        </svg>
+      </span>
+      <span class="float-glyph float-glyph--asterisk float-glyph--sm" style="top:46%;right:12%;animation-duration:18s;animation-delay:-5s;">
+        <svg viewBox="0 0 100 100" fill="none"><path d="M50 4 L54 46 L96 50 L54 54 L50 96 L46 54 L4 50 L46 46 Z" fill="currentColor"/></svg>
+      </span>
+      <span class="float-glyph float-glyph--asterisk float-glyph--xs" style="top:72%;left:14%;animation-duration:24s;animation-delay:-12s;">
+        <svg viewBox="0 0 100 100" fill="none"><path d="M50 4 L54 46 L96 50 L54 54 L50 96 L46 54 L4 50 L46 46 Z" fill="currentColor"/></svg>
+      </span>
+      <span class="float-glyph float-glyph--asterisk float-glyph--xs" style="top:88%;right:32%;animation-duration:20s;animation-delay:-7s;">
+        <svg viewBox="0 0 100 100" fill="none"><path d="M50 4 L54 46 L96 50 L54 54 L50 96 L46 54 L4 50 L46 46 Z" fill="currentColor"/></svg>
+      </span>
+      <span class="float-glyph float-glyph--asterisk float-glyph--lg" style="top:36%;left:24%;animation-duration:30s;animation-delay:-15s;">
+        <svg viewBox="0 0 100 100" fill="none">
+          <path d="M50 4 L54 46 L96 50 L54 54 L50 96 L46 54 L4 50 L46 46 Z" fill="currentColor"/>
+        </svg>
+      </span>
+      <span class="float-glyph float-glyph--terminal" style="top:30%;left:4%;animation-duration:26s;animation-delay:-4s;">
+        <svg viewBox="0 0 64 44" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4" y="6" width="56" height="36" rx="3"/>
+          <path d="M8 12 H56"/>
+          <path d="M12 22 L18 28 L12 34"/>
+          <path d="M22 34 H32"/>
+        </svg>
+      </span>
+      <span class="float-glyph float-glyph--terminal" style="top:62%;right:4%;animation-duration:32s;animation-delay:-18s;">
+        <svg viewBox="0 0 64 44" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4" y="6" width="56" height="36" rx="3"/>
+          <path d="M16 22 H48 M16 28 H40"/>
+        </svg>
+      </span>
+      <span class="float-glyph float-glyph--brackets" style="top:14%;right:38%;animation-duration:34s;animation-delay:-2s;">
+        <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 4 C9 4 9 12 9 18 C9 24 9 32 14 32" />
+          <path d="M22 4 C27 4 27 12 27 18 C27 24 27 32 22 32" />
+        </svg>
+      </span>
+      <span class="float-glyph float-glyph--spark" style="top:38%;left:42%;animation-duration:16s;animation-delay:-6s;">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 L14 10 L22 12 L14 14 L12 22 L10 14 L2 12 L10 10 Z" /></svg>
+      </span>
+      <span class="float-glyph float-glyph--spark float-glyph--xs" style="top:6%;left:30%;animation-duration:14s;animation-delay:-1s;">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 L14 10 L22 12 L14 14 L12 22 L10 14 L2 12 L10 10 Z" /></svg>
+      </span>
+      <span class="float-glyph float-glyph--word" style="top:54%;left:8%;animation-duration:32s;animation-delay:-8s;">
+        <span class="float-word">multimodal</span>
+      </span>
+      <span class="float-glyph float-glyph--word" style="top:24%;right:10%;animation-duration:36s;animation-delay:-14s;">
+        <span class="float-word float-word--mono">file · upload</span>
+      </span>
+      <span class="float-glyph float-glyph--word" style="top:40%;right:6%;animation-duration:38s;animation-delay:-16s;">
+        <span class="float-word">PDF · DOC · IMG</span>
+      </span>
+      <span class="float-glyph float-glyph--word" style="top:68%;left:50%;animation-duration:36s;animation-delay:-7s;">
+        <span class="float-word">visual · analysis</span>
+      </span>
+      <span class="float-glyph float-glyph--word" style="top:6%;left:68%;animation-duration:34s;animation-delay:-19s;">
+        <span class="float-word float-word--mono">file → context</span>
+      </span>
+      <span class="float-glyph float-glyph--word" style="top:84%;right:48%;animation-duration:32s;animation-delay:-11s;">
+        <span class="float-word float-word--mono">claude.read(file)</span>
+      </span>
+      <span class="float-glyph float-glyph--prompt" style="top:76%;left:38%;animation-duration:20s;animation-delay:-13s;">
+        <span class="float-word float-word--mono">📂_</span>
+      </span>
+      <span class="float-glyph float-glyph--prompt float-glyph--xs" style="top:10%;left:42%;animation-duration:18s;animation-delay:-5s;">
+        <span class="float-word float-word--mono">v6.1</span>
+      </span>
+      <span class="float-glyph float-glyph--prompt float-glyph--xs" style="top:58%;right:14%;animation-duration:20s;animation-delay:-12s;">
+        <span class="float-word float-word--mono">// parse</span>
+      </span>
+      <span class="float-glyph float-glyph--prompt float-glyph--xs" style="top:34%;right:20%;animation-duration:22s;animation-delay:-17s;">
+        <span class="float-word float-word--mono">extract()</span>
+      </span>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+       ROCKET-FLIGHT LAYER
+       ═══════════════════════════════════════════════════════════════════ -->
+    <div class="rocket-flight-layer" aria-hidden="true">
+      <span class="rocket-glyph rocket-glyph--path-a">
+        <svg viewBox="0 0 80 30" fill="none">
+          <path class="rocket-glyph__flame" d="M0 15 L10 8 L18 12 L24 9 L28 15 L24 21 L18 18 L10 22 Z" />
+          <path class="rocket-glyph__flame rocket-glyph__flame--inner" d="M6 15 L14 11 L20 14 L22 15 L20 16 L14 19 Z" />
+          <path class="rocket-glyph__body" d="M22 9 L60 9 Q72 9 78 15 Q72 21 60 21 L22 21 Z" />
+          <path class="rocket-glyph__fin" d="M30 9 L36 2 L42 9 Z" />
+          <path class="rocket-glyph__fin" d="M30 21 L36 28 L42 21 Z" />
+          <rect class="rocket-glyph__seam" x="46" y="9" width="2" height="12" />
+          <circle class="rocket-glyph__port" cx="68" cy="15" r="3" />
+        </svg>
+      </span>
+      <span class="rocket-glyph rocket-glyph--path-b">
+        <svg viewBox="0 0 80 30" fill="none">
+          <path class="rocket-glyph__flame" d="M0 15 L10 8 L18 12 L24 9 L28 15 L24 21 L18 18 L10 22 Z" />
+          <path class="rocket-glyph__body" d="M22 9 L60 9 Q72 9 78 15 Q72 21 60 21 L22 21 Z" />
+          <path class="rocket-glyph__fin" d="M30 9 L36 2 L42 9 Z" />
+          <path class="rocket-glyph__fin" d="M30 21 L36 28 L42 21 Z" />
+          <circle class="rocket-glyph__port" cx="68" cy="15" r="3" />
+        </svg>
+      </span>
+      <span class="rocket-glyph rocket-glyph--path-c">
+        <svg viewBox="0 0 80 30" fill="none">
+          <path class="rocket-glyph__flame" d="M0 15 L10 8 L18 12 L24 9 L28 15 L24 21 L18 18 L10 22 Z" />
+          <path class="rocket-glyph__body" d="M22 9 L60 9 Q72 9 78 15 Q72 21 60 21 L22 21 Z" />
+          <path class="rocket-glyph__fin" d="M30 9 L36 2 L42 9 Z" />
+          <path class="rocket-glyph__fin" d="M30 21 L36 28 L42 21 Z" />
+          <circle class="rocket-glyph__port" cx="68" cy="15" r="3" />
+        </svg>
+      </span>
+      <span class="rocket-glyph rocket-glyph--path-d">
+        <svg viewBox="0 0 80 30" fill="none">
+          <path class="rocket-glyph__flame" d="M0 15 L10 8 L18 12 L24 9 L28 15 L24 21 L18 18 L10 22 Z" />
+          <path class="rocket-glyph__body" d="M22 9 L60 9 Q72 9 78 15 Q72 21 60 21 L22 21 Z" />
+          <path class="rocket-glyph__fin" d="M30 9 L36 2 L42 9 Z" />
+          <path class="rocket-glyph__fin" d="M30 21 L36 28 L42 21 Z" />
+          <circle class="rocket-glyph__port" cx="68" cy="15" r="3" />
+        </svg>
+      </span>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+       METEOR-SHOWER LAYER
+       ═══════════════════════════════════════════════════════════════════ -->
+    <div class="meteor-shower-layer" aria-hidden="true">
+      <span class="meteor meteor--1"></span>
+      <span class="meteor meteor--2"></span>
+      <span class="meteor meteor--3"></span>
+      <span class="meteor meteor--4"></span>
+      <span class="meteor meteor--5"></span>
+      <span class="meteor meteor--6"></span>
+      <span class="meteor meteor--7"></span>
+      <span class="meteor meteor--8"></span>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+       SPATIAL CURSOR
+       ═══════════════════════════════════════════════════════════════════ -->
+    <div class="spatial-cursor" aria-hidden="true">
+      <div class="cursor-halo"></div>
+      <div class="cursor-core"></div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+       CINEMATIC TOP HUD
+       ═══════════════════════════════════════════════════════════════════ -->
+    <header class="lesson-hud" data-hud-state="expanded" role="banner">
+      <div class="hud-sigil" aria-label="זהות שיעור">
+        <span class="hud-sigil__spark" aria-hidden="true"></span>
+        <span class="hud-sigil__id">6.1</span>
+        <span class="hud-sigil__course">Claude 101</span>
+      </div>
+
+      <nav class="hud-rail" aria-label="ניווט בין סצנות השיעור">
+        <div class="hud-rail__track">
+          <button class="hud-act" type="button" data-scene-act="0" data-state="current" aria-label="פתיחה — עבודה עם קבצים">
+            <span class="hud-act__beacon" aria-hidden="true"></span><span class="hud-act__label">פתיחה</span><span class="hud-act__underbeam" aria-hidden="true"></span>
+          </button>
+          <button class="hud-act" type="button" data-scene-act="1" data-state="future" aria-label="מטקסט לקבצים אמיתיים">
+            <span class="hud-act__beacon" aria-hidden="true"></span><span class="hud-act__label">מטקסט לקבצים</span><span class="hud-act__underbeam" aria-hidden="true"></span>
+          </button>
+          <button class="hud-act" type="button" data-scene-act="2" data-state="future" aria-label="הבעיה הישנה של AI">
+            <span class="hud-act__beacon" aria-hidden="true"></span><span class="hud-act__label">הבעיה הישנה</span><span class="hud-act__underbeam" aria-hidden="true"></span>
+          </button>
+          <button class="hud-act" type="button" data-scene-act="3" data-state="future" aria-label="Multimodal">
+            <span class="hud-act__beacon" aria-hidden="true"></span><span class="hud-act__label">Multimodal</span><span class="hud-act__underbeam" aria-hidden="true"></span>
+          </button>
+          <button class="hud-act" type="button" data-scene-act="4" data-state="future" aria-label="מאחורי הקלעים">
+            <span class="hud-act__beacon" aria-hidden="true"></span><span class="hud-act__label">מאחורי הקלעים</span><span class="hud-act__underbeam" aria-hidden="true"></span>
+          </button>
+          <button class="hud-act" type="button" data-scene-act="5" data-state="future" aria-label="העלאת קבצים">
+            <span class="hud-act__beacon" aria-hidden="true"></span><span class="hud-act__label">העלאה</span><span class="hud-act__underbeam" aria-hidden="true"></span>
+          </button>
+          <button class="hud-act" type="button" data-scene-act="6" data-state="future" aria-label="עבודה עם PDF">
+            <span class="hud-act__beacon" aria-hidden="true"></span><span class="hud-act__label">PDF</span><span class="hud-act__underbeam" aria-hidden="true"></span>
+          </button>
+          <button class="hud-act" type="button" data-scene-act="7" data-state="future" aria-label="מגבלות PDF">
+            <span class="hud-act__beacon" aria-hidden="true"></span><span class="hud-act__label">מגבלות PDF</span><span class="hud-act__underbeam" aria-hidden="true"></span>
+          </button>
+          <button class="hud-act" type="button" data-scene-act="8" data-state="future" aria-label="מסמכי Word">
+            <span class="hud-act__beacon" aria-hidden="true"></span><span class="hud-act__label">Word</span><span class="hud-act__underbeam" aria-hidden="true"></span>
+          </button>
+          <button class="hud-act" type="button" data-scene-act="9" data-state="future" aria-label="קוד וטקסט">
+            <span class="hud-act__beacon" aria-hidden="true"></span><span class="hud-act__label">קוד</span><span class="hud-act__underbeam" aria-hidden="true"></span>
+          </button>
+          <button class="hud-act" type="button" data-scene-act="10" data-state="future" aria-label="ניתוח תמונות">
+            <span class="hud-act__beacon" aria-hidden="true"></span><span class="hud-act__label">תמונות</span><span class="hud-act__underbeam" aria-hidden="true"></span>
+          </button>
+          <button class="hud-act" type="button" data-scene-act="11" data-state="future" aria-label="מגבלות תמונות">
+            <span class="hud-act__beacon" aria-hidden="true"></span><span class="hud-act__label">מגבלות תמונה</span><span class="hud-act__underbeam" aria-hidden="true"></span>
+          </button>
+          <button class="hud-act" type="button" data-scene-act="12" data-state="future" aria-label="מהפכת התוכן">
+            <span class="hud-act__beacon" aria-hidden="true"></span><span class="hud-act__label">המהפכה</span><span class="hud-act__underbeam" aria-hidden="true"></span>
+          </button>
+          <button class="hud-act" type="button" data-scene-act="13" data-state="future" aria-label="סיכום הפרק">
+            <span class="hud-act__beacon" aria-hidden="true"></span><span class="hud-act__label">סיכום</span><span class="hud-act__underbeam" aria-hidden="true"></span>
+          </button>
+          <button class="hud-act" type="button" data-scene-act="14" data-state="future" aria-label="חתימת בעלות">
+            <span class="hud-act__beacon" aria-hidden="true"></span><span class="hud-act__label">חתימה</span><span class="hud-act__underbeam" aria-hidden="true"></span>
+          </button>
+        </div>
+      </nav>
+
+      <div class="hud-progress-stream" aria-hidden="true"></div>
+
+      <a class="hud-signature" href="#ownership-chamber" aria-label="חתימת בעלות">
+        <span class="hud-signature__mark" aria-hidden="true">©</span>
+      </a>
+    </header>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+       PRESENTATION CONTAINER
+       ═══════════════════════════════════════════════════════════════════ -->
+    <main class="presentation-container">
+
+      <!-- ▓▓▓ ACT 0 · Hero Awakening ▓▓▓ -->
+      <section id="hero-scene" class="scene scene--hero" data-scene-mood="ember" data-scene-act="0">
+        <div class="hero-atmosphere" aria-hidden="true">
+          <div class="hero-glow hero-glow--ember"></div>
+          <div class="hero-glow hero-glow--violet"></div>
+          <div class="hero-orbital-ring"></div>
+          <svg class="neural-topology hero-neural" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <radialGradient id="heroNodeGlow61" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="var(--color-ember)" stop-opacity="0.85" />
+                <stop offset="60%" stop-color="var(--color-ember)" stop-opacity="0.18" />
+                <stop offset="100%" stop-color="var(--color-ember)" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <g class="edges">
+              <line class="edge" x1="160" y1="240" x2="380" y2="180" />
+              <line class="edge" x1="380" y1="180" x2="600" y2="320" />
+              <line class="edge" x1="600" y1="320" x2="820" y2="200" />
+              <line class="edge" x1="820" y1="200" x2="1060" y2="340" />
+              <line class="edge" x1="160" y1="240" x2="280" y2="460" />
+              <line class="edge" x1="280" y1="460" x2="600" y2="320" />
+              <line class="edge" x1="600" y1="320" x2="900" y2="500" />
+              <line class="edge" x1="1060" y1="340" x2="900" y2="500" />
+              <line class="edge" x1="280" y1="460" x2="540" y2="600" />
+              <line class="edge" x1="540" y1="600" x2="900" y2="500" />
+              <line class="edge" x1="120" y1="420" x2="280" y2="460" />
+              <line class="edge" x1="120" y1="420" x2="160" y2="240" />
+              <line class="edge" x1="380" y1="180" x2="280" y2="460" />
+              <line class="edge" x1="600" y1="320" x2="540" y2="600" />
+            </g>
+            <g class="nodes">
+              <circle class="node-halo" cx="160" cy="240" r="22" fill="url(#heroNodeGlow61)" />
+              <circle class="node" cx="160" cy="240" r="4" />
+              <circle class="node-halo" cx="380" cy="180" r="20" fill="url(#heroNodeGlow61)" />
+              <circle class="node" cx="380" cy="180" r="4" />
+              <circle class="node-halo" cx="280" cy="460" r="18" fill="url(#heroNodeGlow61)" />
+              <circle class="node" cx="280" cy="460" r="3.5" />
+              <circle class="node-halo" cx="600" cy="320" r="32" fill="url(#heroNodeGlow61)" />
+              <circle class="node node--center" cx="600" cy="320" r="6" />
+              <circle class="node-halo" cx="820" cy="200" r="20" fill="url(#heroNodeGlow61)" />
+              <circle class="node" cx="820" cy="200" r="4" />
+              <circle class="node-halo" cx="1060" cy="340" r="22" fill="url(#heroNodeGlow61)" />
+              <circle class="node" cx="1060" cy="340" r="4" />
+              <circle class="node-halo" cx="540" cy="600" r="18" fill="url(#heroNodeGlow61)" />
+              <circle class="node" cx="540" cy="600" r="3.5" />
+              <circle class="node-halo" cx="900" cy="500" r="20" fill="url(#heroNodeGlow61)" />
+              <circle class="node" cx="900" cy="500" r="4" />
+              <circle class="node-halo" cx="120" cy="420" r="16" fill="url(#heroNodeGlow61)" />
+              <circle class="node" cx="120" cy="420" r="3" />
+            </g>
+          </svg>
+        </div>
+
+        <div class="hero-meta">
+          <span class="meta-chip">Module 6 · Lesson 6.1</span>
+          <span class="meta-chip meta-chip--ember">Claude 101 · פרק 6.1 · העלאת קבצים ל־Claude</span>
+        </div>
+
+        <h1 class="hero-title">
+          <span class="word">פרק</span>
+          <span class="word">6.1</span>
+          <span class="word">—</span>
+          <span class="word">העלאת</span>
+          <span class="word">קבצים</span>
+          <span class="word">ל־Claude</span>
+        </h1>
+
+        <p class="hero-subtitle">
+          עד עכשיו עבדנו בעיקר עם <strong>טקסט · שאלות · Prompts · שיחות
+          רגילות</strong>. בפרק 6.1 אנחנו נכנסים לאחד הכוחות הכי מרשימים של
+          Claude: <em>היכולת לעבוד עם קבצים אמיתיים</em>. PDF, מסמכי Word, קבצי
+          קוד, ותמונות — <strong>החומר הגולמי של העולם האמיתי.</strong>
+        </p>
+
+        <div class="hero-actions">
+          <a class="portal portal--primary" href="#text-to-files">
+            <span class="portal__label">להתחיל</span>
+            <span class="portal__edge" aria-hidden="true"></span>
+          </a>
+          <a class="portal portal--ghost" href="#summary-holographic">
+            <span class="portal__label">לסקור את התוכן</span>
+          </a>
+        </div>
+
+        <div class="scroll-hint" aria-hidden="true">
+          <span class="scroll-hint__label">גלול</span>
+          <div class="scroll-hint__line"></div>
+        </div>
+      </section>
+
+      <!-- ▓▓▓ ACT 1 · From Text to Real Files — KEYSTONE ▓▓▓ -->
+      <section
+        id="text-to-files"
+        class="scene scene--concept scene--feature"
+        data-scene-mood="ember"
+        data-scene-act="1"
+        style="--feature-eyebrow:'הקדמה · OPENING SCENE';"
+      >
+        <div class="scene-bg-glow" aria-hidden="true"></div>
+
+        <header class="scene-header">
+          <span class="meta-chip">📂 6.1 · ההקדמה</span>
+          <h2 class="scene-title">
+            רוב המידע בעולם — <em>לא נמצא בהודעה קצרה.</em>
+          </h2>
+          <p class="scene-lede">
+            עד היום עבדנו עם טקסט, Prompts, שיחות. אבל בעולם האמיתי, רוב המידע
+            המקצועי נמצא <strong>בתוך קבצים</strong>: PDFs, מסמכי Word, צילומי
+            מסך, חוזים, מצגות, דוחות, מאמרים, קבצי קוד, ותמונות. <em>שם נמצאת
+            העבודה האמיתית.</em>
+          </p>
+        </header>
+
+        <article class="surface surface--portal paradigm-frame">
+          <span class="meta-chip meta-chip--ember">🌌 Where Information Lives · איפה המידע באמת חי</span>
+
+          <div
+            class="paradigm-diagram"
+            role="img"
+            aria-label="דיאגרמה רדיאלית: במרכז עומד Claude. סביבו 8 סוגי קבצים אמיתיים — PDF, מסמכי Word, תמונות, קבצי קוד, מצגות, חוזים, דוחות, וקבצי טקסט — כשמנגד יש בועת 'הודעה קצרה' קטנה שמבטאת את העולם הישן."
+          >
+            <svg class="paradigm-diagram__svg" viewBox="0 0 1000 540" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <radialGradient id="files-hub-grad" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%"   stop-color="rgba(255,200,140,0.55)" />
+                  <stop offset="55%"  stop-color="rgba(255,166,107,0.18)" />
+                  <stop offset="100%" stop-color="rgba(255,166,107,0)" />
+                </radialGradient>
+                <radialGradient id="files-node-glow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%"   stop-color="rgba(255,200,140,0.5)" />
+                  <stop offset="100%" stop-color="rgba(255,166,107,0)" />
+                </radialGradient>
+                <linearGradient id="files-tiny-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%"   stop-color="rgba(168,164,176,0.10)" />
+                  <stop offset="100%" stop-color="rgba(168,164,176,0.04)" />
+                </linearGradient>
+              </defs>
+
+              <!-- Title strip -->
+              <text x="500" y="36" text-anchor="middle" class="paradigm-eyebrow paradigm-eyebrow--ember">REAL WORLD INFORMATION · המידע הממשי</text>
+
+              <!-- Tiny "old world" message bubble — top-left -->
+              <g>
+                <rect x="40" y="62" width="220" height="56" rx="14"
+                      fill="url(#files-tiny-grad)"
+                      stroke="rgba(168,164,176,0.45)" stroke-width="1.4" stroke-dasharray="3 3" />
+                <text x="150" y="86" text-anchor="middle" class="paradigm-eyebrow paradigm-eyebrow--muted">העולם הישן</text>
+                <text x="150" y="106" text-anchor="middle" class="paradigm-foot paradigm-foot--muted" direction="rtl">"הודעה קצרה"</text>
+              </g>
+
+              <text x="150" y="138" text-anchor="middle" class="paradigm-foot paradigm-foot--muted" direction="rtl">— לא מספיק עבור עבודה אמיתית</text>
+
+              <!-- Central Claude hub -->
+              <circle cx="640" cy="290" r="110" fill="url(#files-hub-grad)" />
+              <circle cx="640" cy="290" r="68" fill="rgba(255,122,61,0.14)" stroke="rgba(255,200,140,0.95)" stroke-width="2" />
+              <text x="640" y="282" text-anchor="middle" class="constellation-hub__label">CLAUDE</text>
+              <text x="640" y="306" text-anchor="middle" class="constellation-hub__sublabel" direction="rtl">קורא · מנתח · מבין</text>
+
+              <!-- 8 file-type satellites in a ring — connected by ember lines -->
+              <line x1="640" y1="290" x2="640" y2="120" stroke="rgba(255,166,107,0.42)" stroke-width="1.2" stroke-dasharray="4 4"/>
+              <line x1="640" y1="290" x2="820" y2="170" stroke="rgba(255,166,107,0.42)" stroke-width="1.2" stroke-dasharray="4 4"/>
+              <line x1="640" y1="290" x2="900" y2="290" stroke="rgba(255,166,107,0.42)" stroke-width="1.2" stroke-dasharray="4 4"/>
+              <line x1="640" y1="290" x2="820" y2="410" stroke="rgba(255,166,107,0.42)" stroke-width="1.2" stroke-dasharray="4 4"/>
+              <line x1="640" y1="290" x2="640" y2="460" stroke="rgba(255,166,107,0.42)" stroke-width="1.2" stroke-dasharray="4 4"/>
+              <line x1="640" y1="290" x2="460" y2="410" stroke="rgba(255,166,107,0.42)" stroke-width="1.2" stroke-dasharray="4 4"/>
+              <line x1="640" y1="290" x2="380" y2="290" stroke="rgba(255,166,107,0.42)" stroke-width="1.2" stroke-dasharray="4 4"/>
+              <line x1="640" y1="290" x2="460" y2="170" stroke="rgba(255,166,107,0.42)" stroke-width="1.2" stroke-dasharray="4 4"/>
+
+              <!-- Node 1: PDF (top) -->
+              <g>
+                <circle cx="640" cy="120" r="36" fill="url(#files-node-glow)"/>
+                <circle cx="640" cy="120" r="26" fill="rgba(20,14,10,0.78)" stroke="rgba(255,200,140,0.85)" stroke-width="1.6"/>
+                <use href="#icon-pdf" x="624" y="104" width="32" height="32" stroke="rgba(255,232,204,0.95)" fill="none"/>
+                <text x="640" y="80" text-anchor="middle" class="constellation-node__label" direction="rtl">PDF</text>
+              </g>
+
+              <!-- Node 2: Word (top-right) -->
+              <g>
+                <circle cx="820" cy="170" r="34" fill="url(#files-node-glow)"/>
+                <circle cx="820" cy="170" r="26" fill="rgba(20,14,10,0.78)" stroke="rgba(255,200,140,0.85)" stroke-width="1.6"/>
+                <use href="#icon-word" x="804" y="154" width="32" height="32" stroke="rgba(255,232,204,0.95)" fill="none"/>
+                <text x="858" y="146" text-anchor="middle" class="constellation-node__label" direction="rtl">Word</text>
+              </g>
+
+              <!-- Node 3: Image (right) -->
+              <g>
+                <circle cx="900" cy="290" r="34" fill="url(#files-node-glow)"/>
+                <circle cx="900" cy="290" r="26" fill="rgba(20,14,10,0.78)" stroke="rgba(255,200,140,0.85)" stroke-width="1.6"/>
+                <use href="#icon-image" x="884" y="274" width="32" height="32" stroke="rgba(255,232,204,0.95)" fill="none"/>
+                <text x="938" y="296" text-anchor="middle" class="constellation-node__label" direction="rtl">תמונות</text>
+              </g>
+
+              <!-- Node 4: Code (bottom-right) -->
+              <g>
+                <circle cx="820" cy="410" r="34" fill="url(#files-node-glow)"/>
+                <circle cx="820" cy="410" r="26" fill="rgba(20,14,10,0.78)" stroke="rgba(255,200,140,0.85)" stroke-width="1.6"/>
+                <use href="#icon-code" x="804" y="394" width="32" height="32" stroke="rgba(255,232,204,0.95)" fill="none"/>
+                <text x="860" y="448" text-anchor="middle" class="constellation-node__label" direction="rtl">קוד</text>
+              </g>
+
+              <!-- Node 5: Presentations (bottom) -->
+              <g>
+                <circle cx="640" cy="460" r="34" fill="url(#files-node-glow)"/>
+                <circle cx="640" cy="460" r="26" fill="rgba(20,14,10,0.78)" stroke="rgba(255,200,140,0.85)" stroke-width="1.6"/>
+                <use href="#icon-presentation" x="624" y="444" width="32" height="32" stroke="rgba(255,232,204,0.95)" fill="none"/>
+                <text x="640" y="500" text-anchor="middle" class="constellation-node__label" direction="rtl">מצגות</text>
+              </g>
+
+              <!-- Node 6: Contracts (bottom-left) -->
+              <g>
+                <circle cx="460" cy="410" r="34" fill="url(#files-node-glow)"/>
+                <circle cx="460" cy="410" r="26" fill="rgba(20,14,10,0.78)" stroke="rgba(255,200,140,0.85)" stroke-width="1.6"/>
+                <use href="#icon-contract" x="444" y="394" width="32" height="32" stroke="rgba(255,232,204,0.95)" fill="none"/>
+                <text x="420" y="448" text-anchor="middle" class="constellation-node__label" direction="rtl">חוזים</text>
+              </g>
+
+              <!-- Node 7: Reports / Documents (left) -->
+              <g>
+                <circle cx="380" cy="290" r="34" fill="url(#files-node-glow)"/>
+                <circle cx="380" cy="290" r="26" fill="rgba(20,14,10,0.78)" stroke="rgba(255,200,140,0.85)" stroke-width="1.6"/>
+                <use href="#icon-document" x="364" y="274" width="32" height="32" stroke="rgba(255,232,204,0.95)" fill="none"/>
+                <text x="340" y="296" text-anchor="middle" class="constellation-node__label" direction="rtl">דוחות</text>
+              </g>
+
+              <!-- Node 8: Notes (top-left) -->
+              <g>
+                <circle cx="460" cy="170" r="34" fill="url(#files-node-glow)"/>
+                <circle cx="460" cy="170" r="26" fill="rgba(20,14,10,0.78)" stroke="rgba(255,200,140,0.85)" stroke-width="1.6"/>
+                <use href="#icon-note" x="444" y="154" width="32" height="32" stroke="rgba(255,232,204,0.95)" fill="none"/>
+                <text x="420" y="146" text-anchor="middle" class="constellation-node__label" direction="rtl">Notes · מאמרים</text>
+              </g>
+            </svg>
+          </div>
+
+          <p class="paradigm-frame__caption">
+            <strong>מבחוץ — אנחנו רגילים להודעה קצרה. מבפנים — העבודה האמיתית
+            חיה בקבצים.</strong> PDF · מסמכים · תמונות · קוד · מצגות · חוזים ·
+            דוחות · Notes — <em>שם המידע באמת נמצא, ושם Claude מתחיל לקבל את
+            הכוח האמיתי שלו.</em>
+          </p>
+        </article>
+      </section>
+
+      <!-- ▓▓▓ ACT 2 · The Old AI Limitation ▓▓▓ -->
+      <section id="old-limitation" class="scene scene--concept" data-scene-mood="teal" data-scene-act="2">
+        <div class="scene-bg-glow" aria-hidden="true"></div>
+
+        <header class="scene-header">
+          <span class="meta-chip">🧠 Concept 01 · הבעיה הישנה</span>
+          <h2 class="scene-title">
+            ופעם — הייתה כאן <em>בעיה גדולה.</em>
+          </h2>
+          <p class="scene-lede">
+            AI "רגיל" היה מוגבל לדבר אחד: <strong>שאלה → תשובה</strong>. שיחה
+            פשוטה בטקסט. <em>בלי להבין באמת את העולם שמעבר להודעה.</em>
+          </p>
+        </header>
+
+        <article class="surface surface--portal mirror-statement">
+          <span class="mirror-statement__icon" aria-hidden="true">
+            <svg class="icon icon--xl" style="color:rgba(255,180,150,0.95);"><use href="#icon-warning"/></svg>
+          </span>
+          <h3 class="mirror-statement__title">AI מהדור הישן לא ידע להבין —</h3>
+          <ul class="mirror-statement__list">
+            <li><strong>מסמכים ארוכים</strong></li>
+            <li><strong>קבצים</strong></li>
+            <li><strong>תוכן מורכב</strong></li>
+            <li><strong>מידע ויזואלי</strong></li>
+          </ul>
+          <p class="mirror-statement__final">
+            <strong>הוא ידע לקרוא רק טקסט שאתה הקלדת בעצמך.</strong> אם המידע
+            היה ב־PDF, ב־Word, או בתוך תמונה — היית צריך להעתיק אותו ידנית, מילה
+            במילה, אל תוך השיחה. <em>וזה לא תמיד היה אפשרי.</em>
+          </p>
+        </article>
+      </section>
+
+      <!-- ▓▓▓ ACT 3 · Multimodal Models — KEYSTONE ▓▓▓ -->
+      <section
+        id="multimodal"
+        class="scene scene--concept scene--feature"
+        data-scene-mood="ember"
+        data-scene-act="3"
+        style="--feature-eyebrow:'מושג ליבה · CORE CONCEPT';"
+      >
+        <div class="scene-bg-glow" aria-hidden="true"></div>
+
+        <header class="scene-header">
+          <span class="meta-chip">🚀 Concept 02 · Multimodal</span>
+          <h2 class="scene-title">
+            ואז הגיעו <em>מודלים מולטימודליים.</em>
+          </h2>
+          <p class="scene-lede">
+            ומערכות כמו Claude התחילו להבין הרבה יותר מטקסט. <strong>הן יודעות
+            עכשיו לקבל קבצים, מסמכים, תמונות, ומבנים ויזואליים</strong>. זאת
+            הקפיצה שמשנה לגמרי איך עובדים עם AI.
+          </p>
+        </header>
+
+        <article class="surface surface--concept surface--neural">
+          <h3 class="concept-title">
+            <span class="meta-chip meta-chip--ember">KEY IDEA</span>
+            ההגדרה
+          </h3>
+
+          <div class="stratum" data-stratum="definition">
+            <span class="stratum__label">ההגדרה המדויקת</span>
+            <p>
+              <strong>Multimodal הוא מודל שיודע לעבוד עם יותר מסוג מידע אחד.</strong>
+            </p>
+          </div>
+
+          <div class="stratum" data-stratum="intuition">
+            <span class="stratum__label">בעברית פשוטה</span>
+            <p>
+              לא רק <strong>מילים</strong> — אלא גם <em>תמונה, PDF, צילום מסך,
+              טבלה, Diagram, וקובץ קוד</em>. כל סוג של מידע שאפשר להעלות —
+              המודל יכול לנסות להבין.
+            </p>
+          </div>
+
+          <div class="stratum" data-stratum="runtime">
+            <span class="stratum__label">🤯 למה זה משנה את הכל</span>
+            <p>
+              כי עכשיו Claude יכול: <strong>לקרוא מסמך שלם · לנתח קובץ ·
+              להסביר תמונה · לעזור עם קוד מתוך קובץ אמיתי · לסכם PDF ארוך</strong>.
+              <em>חמש פעולות שלא היו אפשריות לפני כן.</em>
+            </p>
+          </div>
+        </article>
+
+        <article class="surface surface--portal paradigm-frame">
+          <span class="meta-chip meta-chip--ember">🎬 Many Inputs · One Mind</span>
+
+          <div
+            class="paradigm-diagram"
+            role="img"
+            aria-label="דיאגרמת משפך: שש סוגי קלט שונים — מילים, תמונה, PDF, צילום מסך, טבלה, Diagram, קוד — כל אחד מצויר בפינה משלו, וכולם מתכנסים אל ליבה אחת של Claude שמסוגלת לעבד את כולם יחד."
+          >
+            <svg class="paradigm-diagram__svg" viewBox="0 0 1000 480" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <linearGradient id="multi-input-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%"   stop-color="rgba(255,166,107,0.18)" />
+                  <stop offset="100%" stop-color="rgba(255,122,61,0.04)" />
+                </linearGradient>
+                <radialGradient id="multi-core-grad" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%"   stop-color="rgba(255,200,140,0.7)" />
+                  <stop offset="100%" stop-color="rgba(255,166,107,0)" />
+                </radialGradient>
+                <marker id="multi-arrow-ember" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+                  <path d="M0,0 L10,5 L0,10 Z" fill="rgba(255,200,140,0.95)" />
+                </marker>
+              </defs>
+
+              <!-- Title -->
+              <text x="500" y="40" text-anchor="middle" class="paradigm-eyebrow paradigm-eyebrow--ember">MULTIMODAL · קלט מרובה סוגים → מודל אחד</text>
+
+              <!-- 7 input chips on the left side, fanning into the central core -->
+              <g>
+                <rect x="40" y="86" width="200" height="44" rx="22" fill="url(#multi-input-grad)" stroke="rgba(255,200,140,0.85)" stroke-width="1.4"/>
+                <text x="60" y="113" class="paradigm-foot paradigm-foot--ember" direction="rtl">מילים · טקסט</text>
+                <use href="#icon-document" x="208" y="98" width="22" height="22" stroke="rgba(255,232,204,0.95)" fill="none"/>
+                <line x1="240" y1="108" x2="430" y2="220" stroke="rgba(255,200,140,0.95)" stroke-width="1.6" marker-end="url(#multi-arrow-ember)"/>
+              </g>
+              <g>
+                <rect x="40" y="146" width="200" height="44" rx="22" fill="url(#multi-input-grad)" stroke="rgba(255,200,140,0.85)" stroke-width="1.4"/>
+                <text x="60" y="173" class="paradigm-foot paradigm-foot--ember" direction="rtl">תמונה</text>
+                <use href="#icon-image" x="208" y="158" width="22" height="22" stroke="rgba(255,232,204,0.95)" fill="none"/>
+                <line x1="240" y1="168" x2="430" y2="225" stroke="rgba(255,200,140,0.95)" stroke-width="1.6" marker-end="url(#multi-arrow-ember)"/>
+              </g>
+              <g>
+                <rect x="40" y="206" width="200" height="44" rx="22" fill="url(#multi-input-grad)" stroke="rgba(255,200,140,0.85)" stroke-width="1.4"/>
+                <text x="60" y="233" class="paradigm-foot paradigm-foot--ember" direction="rtl">PDF</text>
+                <use href="#icon-pdf" x="208" y="218" width="22" height="22" stroke="rgba(255,232,204,0.95)" fill="none"/>
+                <line x1="240" y1="228" x2="430" y2="232" stroke="rgba(255,200,140,0.95)" stroke-width="1.6" marker-end="url(#multi-arrow-ember)"/>
+              </g>
+              <g>
+                <rect x="40" y="266" width="200" height="44" rx="22" fill="url(#multi-input-grad)" stroke="rgba(255,200,140,0.85)" stroke-width="1.4"/>
+                <text x="60" y="293" class="paradigm-foot paradigm-foot--ember" direction="rtl">צילום מסך</text>
+                <use href="#icon-screen" x="208" y="278" width="22" height="22" stroke="rgba(255,232,204,0.95)" fill="none"/>
+                <line x1="240" y1="288" x2="430" y2="240" stroke="rgba(255,200,140,0.95)" stroke-width="1.6" marker-end="url(#multi-arrow-ember)"/>
+              </g>
+              <g>
+                <rect x="40" y="326" width="200" height="44" rx="22" fill="url(#multi-input-grad)" stroke="rgba(255,200,140,0.85)" stroke-width="1.4"/>
+                <text x="60" y="353" class="paradigm-foot paradigm-foot--ember" direction="rtl">טבלה</text>
+                <use href="#icon-table" x="208" y="338" width="22" height="22" stroke="rgba(255,232,204,0.95)" fill="none"/>
+                <line x1="240" y1="348" x2="430" y2="248" stroke="rgba(255,200,140,0.95)" stroke-width="1.6" marker-end="url(#multi-arrow-ember)"/>
+              </g>
+              <g>
+                <rect x="40" y="386" width="200" height="44" rx="22" fill="url(#multi-input-grad)" stroke="rgba(255,200,140,0.85)" stroke-width="1.4"/>
+                <text x="60" y="413" class="paradigm-foot paradigm-foot--ember" direction="rtl">Diagram · גרף</text>
+                <use href="#icon-chart" x="208" y="398" width="22" height="22" stroke="rgba(255,232,204,0.95)" fill="none"/>
+                <line x1="240" y1="408" x2="430" y2="255" stroke="rgba(255,200,140,0.95)" stroke-width="1.6" marker-end="url(#multi-arrow-ember)"/>
+              </g>
+
+              <!-- Central Claude core — multimodal nucleus -->
+              <circle cx="600" cy="240" r="120" fill="url(#multi-core-grad)" />
+              <circle cx="600" cy="240" r="78" fill="rgba(255,122,61,0.16)" stroke="rgba(255,200,140,0.95)" stroke-width="2.2"/>
+              <circle cx="600" cy="240" r="50" fill="rgba(20,14,10,0.6)" stroke="rgba(255,232,204,0.85)" stroke-width="1.4"/>
+              <use href="#icon-cpu" x="580" y="220" width="40" height="40" stroke="rgba(255,232,204,0.95)" fill="none"/>
+              <text x="600" y="160" text-anchor="middle" class="paradigm-eyebrow paradigm-eyebrow--ember">MULTIMODAL CORE</text>
+              <text x="600" y="334" text-anchor="middle" class="paradigm-caption paradigm-caption--ember" direction="rtl">Claude — מבין הכל</text>
+
+              <!-- Output -->
+              <line x1="678" y1="240" x2="780" y2="240" stroke="rgba(255,200,140,0.95)" stroke-width="1.8" marker-end="url(#multi-arrow-ember)"/>
+              <rect x="784" y="190" width="180" height="100" rx="12" fill="rgba(255,166,107,0.10)" stroke="rgba(255,200,140,0.85)" stroke-width="1.6"/>
+              <text x="874" y="216" text-anchor="middle" class="paradigm-caption paradigm-caption--ember" direction="rtl">תשובה אחת</text>
+              <text x="874" y="240" text-anchor="middle" class="paradigm-foot paradigm-foot--ember" direction="rtl">שמבוססת על</text>
+              <text x="874" y="262" text-anchor="middle" class="paradigm-foot paradigm-foot--ember" direction="rtl">כל סוגי הקלט</text>
+            </svg>
+          </div>
+
+          <p class="paradigm-frame__caption">
+            <strong>שש פיסות מידע שונות — מודל אחד שמבין את כולן.</strong> זה מה
+            שמולטימודלי באמת אומר: הקלט יכול להיות מילים, תמונה, PDF, צילום מסך,
+            טבלה או Diagram — <em>והמודל מסוגל לקבל את כולם, להבין אותם, ולענות
+            על בסיסם.</em>
+          </p>
+        </article>
+      </section>
+
+      <!-- ▓▓▓ ACT 4 · Behind the Scenes — The Honest Caveat ▓▓▓ -->
+      <section id="behind-scenes" class="scene scene--concept" data-scene-mood="violet" data-scene-act="4">
+        <div class="scene-bg-glow" aria-hidden="true"></div>
+
+        <header class="scene-header">
+          <span class="meta-chip">⚙️ IMPORTANT UNDERSTANDING · מאחורי הקלעים</span>
+          <h2 class="scene-title">
+            אבל מקצועית — חשוב להבין <em>משהו אחד.</em>
+          </h2>
+          <p class="scene-lede">
+            Claude לא באמת <strong>"רואה כמו בן אדם"</strong>. וגם לא באמת
+            <strong>"קורא PDF כמו Adobe Reader"</strong>. <em>אז איך זה עובד?
+            ההסבר הוא הצעד הכי חשוב בפרק כולו.</em>
+          </p>
+        </header>
+
+        <article class="surface surface--portal paradigm-frame">
+          <span class="meta-chip meta-chip--ember">🔧 The Hidden File Pipeline · הצינור המוסתר</span>
+
+          <div
+            class="paradigm-diagram"
+            role="img"
+            aria-label="דיאגרמת צינור 4 שלבים: קובץ נכנס בצד שמאל, עובר 4 תחנות עיבוד — המרה לפורמט שהמודל מבין, פירוק התוכן, חילוץ טקסט ומבנים, והעברה כחלק מה־Context — ויוצא בצד ימין כתוצר שהמודל יכול לנתח."
+          >
+            <svg class="paradigm-diagram__svg" viewBox="0 0 1000 360" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <linearGradient id="pipe-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%"   stop-color="rgba(255,166,107,0.16)" />
+                  <stop offset="100%" stop-color="rgba(255,122,61,0.04)" />
+                </linearGradient>
+                <marker id="pipe-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+                  <path d="M0,0 L10,5 L0,10 Z" fill="rgba(255,200,140,0.95)" />
+                </marker>
+              </defs>
+
+              <text x="500" y="40" text-anchor="middle" class="paradigm-eyebrow paradigm-eyebrow--ember">FILE → PIPELINE → CONTEXT</text>
+
+              <!-- INPUT: a file -->
+              <g>
+                <rect x="20" y="120" width="120" height="120" rx="14" fill="url(#pipe-grad)" stroke="rgba(255,200,140,0.85)" stroke-width="1.6"/>
+                <use href="#icon-folder" x="60" y="138" width="40" height="40" stroke="rgba(255,232,204,0.95)" fill="none"/>
+                <text x="80" y="200" text-anchor="middle" class="paradigm-caption paradigm-caption--ember" direction="rtl">קובץ</text>
+                <text x="80" y="222" text-anchor="middle" class="paradigm-foot paradigm-foot--ember" direction="rtl">PDF · תמונה · קוד</text>
+              </g>
+
+              <line x1="148" y1="180" x2="186" y2="180" stroke="rgba(255,200,140,0.95)" stroke-width="1.6" marker-end="url(#pipe-arrow)"/>
+
+              <!-- Stage 1: Convert to format model can process -->
+              <g>
+                <rect x="190" y="130" width="156" height="100" rx="12" fill="url(#pipe-grad)" stroke="rgba(255,200,140,0.85)" stroke-width="1.4"/>
+                <text x="268" y="156" text-anchor="middle" class="paradigm-eyebrow paradigm-eyebrow--ember">STEP 1</text>
+                <text x="268" y="184" text-anchor="middle" class="paradigm-caption paradigm-caption--ember" direction="rtl">המרה לפורמט</text>
+                <text x="268" y="206" text-anchor="middle" class="paradigm-foot paradigm-foot--ember" direction="rtl">שהמודל יכול לעבד</text>
+              </g>
+
+              <line x1="350" y1="180" x2="378" y2="180" stroke="rgba(255,200,140,0.95)" stroke-width="1.6" marker-end="url(#pipe-arrow)"/>
+
+              <!-- Stage 2: Decompose content -->
+              <g>
+                <rect x="382" y="130" width="156" height="100" rx="12" fill="url(#pipe-grad)" stroke="rgba(255,200,140,0.85)" stroke-width="1.4"/>
+                <text x="460" y="156" text-anchor="middle" class="paradigm-eyebrow paradigm-eyebrow--ember">STEP 2</text>
+                <text x="460" y="184" text-anchor="middle" class="paradigm-caption paradigm-caption--ember" direction="rtl">פירוק התוכן</text>
+                <text x="460" y="206" text-anchor="middle" class="paradigm-foot paradigm-foot--ember" direction="rtl">לחתיכות מובנות</text>
+              </g>
+
+              <line x1="542" y1="180" x2="570" y2="180" stroke="rgba(255,200,140,0.95)" stroke-width="1.6" marker-end="url(#pipe-arrow)"/>
+
+              <!-- Stage 3: Extract text + structures -->
+              <g>
+                <rect x="574" y="130" width="156" height="100" rx="12" fill="url(#pipe-grad)" stroke="rgba(255,200,140,0.85)" stroke-width="1.4"/>
+                <text x="652" y="156" text-anchor="middle" class="paradigm-eyebrow paradigm-eyebrow--ember">STEP 3</text>
+                <text x="652" y="184" text-anchor="middle" class="paradigm-caption paradigm-caption--ember" direction="rtl">חילוץ טקסט ומבנים</text>
+                <text x="652" y="206" text-anchor="middle" class="paradigm-foot paradigm-foot--ember" direction="rtl">מתוך הקובץ</text>
+              </g>
+
+              <line x1="734" y1="180" x2="762" y2="180" stroke="rgba(255,200,140,0.95)" stroke-width="1.6" marker-end="url(#pipe-arrow)"/>
+
+              <!-- Stage 4: Hand off to Context -->
+              <g>
+                <rect x="766" y="130" width="156" height="100" rx="12" fill="rgba(255,166,107,0.18)" stroke="rgba(255,232,204,1)" stroke-width="1.8"/>
+                <text x="844" y="156" text-anchor="middle" class="paradigm-eyebrow paradigm-eyebrow--ember">STEP 4</text>
+                <text x="844" y="184" text-anchor="middle" class="paradigm-caption paradigm-caption--ember" direction="rtl">העברה כחלק</text>
+                <text x="844" y="206" text-anchor="middle" class="paradigm-foot paradigm-foot--ember" direction="rtl">מה־Context</text>
+              </g>
+
+              <!-- Bottom line: outcome -->
+              <text x="500" y="290" text-anchor="middle" class="paradigm-caption paradigm-caption--ember" direction="rtl">⬇</text>
+              <text x="500" y="316" text-anchor="middle" class="paradigm-caption paradigm-caption--ember" direction="rtl">המודל מקבל "מידע שאפשר לנתח"</text>
+              <text x="500" y="338" text-anchor="middle" class="paradigm-foot paradigm-foot--ember" direction="rtl">— לא תמונה אמיתית, לא PDF פיזי, אלא תוכן מעובד —</text>
+            </svg>
+          </div>
+
+          <p class="paradigm-frame__caption">
+            <strong>גם קובץ — בסוף נהפך למידע שהמודל יכול לנתח.</strong> מערכת
+            מאחורי הקלעים <em>ממירה · מפרקת · מחלצת · ומעבירה</em> את התוכן
+            כחלק מה־Context. <strong>זה לא קסם — זה צינור עיבוד מתוחכם</strong>,
+            וההבנה הזאת תעזור לך להבין למה לפעמים הוא טועה בקריאת קבצים.
+          </p>
+        </article>
+      </section>
+
+      <!-- ▓▓▓ ACT 5 · 6.1 — File Upload Power ▓▓▓ -->
+      <section
+        id="file-upload"
+        class="scene scene--concept scene--feature"
+        data-scene-mood="ember"
+        data-scene-act="5"
+        style="--feature-eyebrow:'תת־פרק · 6.1 · UPLOAD';"
+      >
+        <div class="scene-bg-glow" aria-hidden="true"></div>
+
+        <header class="scene-header">
+          <span class="meta-chip">📂 6.1 · העלאת קבצים ל־Claude</span>
+          <h2 class="scene-title">
+            במקום להעתיק טקסט ידנית — <em>אפשר פשוט להעלות.</em>
+          </h2>
+          <p class="scene-lede">
+            וזה אחד הדברים שהכי משנים את חוויית העבודה עם AI. במקום
+            <strong>להעתיק טקסט ידנית · להסביר מסמך ארוך · לכתוב הכל
+            מחדש</strong> — אפשר פשוט <em>להעלות את הקובץ עצמו.</em> Claude
+            יקרא אותו ישירות.
+          </p>
+        </header>
+
+        <article class="surface surface--portal paradigm-frame">
+          <span class="meta-chip meta-chip--ember">⚖️ Manual Copy vs Direct Upload · עבודה ידנית מול העלאה ישירה</span>
+
+          <div
+            class="paradigm-diagram"
+            role="img"
+            aria-label="דיאגרמת השוואה: משמאל הדרך הישנה — להעתיק PDF מילה במילה לתוך השיחה (תהליך ארוך, נוטה לשגיאות). מימין הדרך החדשה — להעלות את הקובץ ישירות, וClaude קורא אותו אוטומטית."
+          >
+            <svg class="paradigm-diagram__svg" viewBox="0 0 1000 460" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <linearGradient id="up-old-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%"   stop-color="rgba(168,164,176,0.16)" />
+                  <stop offset="100%" stop-color="rgba(168,164,176,0.02)" />
+                </linearGradient>
+                <linearGradient id="up-new-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%"   stop-color="rgba(255,166,107,0.22)" />
+                  <stop offset="100%" stop-color="rgba(255,122,61,0.04)" />
+                </linearGradient>
+                <marker id="up-arrow-mute" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+                  <path d="M0,0 L10,5 L0,10 Z" fill="rgba(168,164,176,0.7)" />
+                </marker>
+                <marker id="up-arrow-ember" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+                  <path d="M0,0 L10,5 L0,10 Z" fill="rgba(255,200,140,0.95)" />
+                </marker>
+              </defs>
+
+              <!-- LEFT — Manual paste, the old way -->
+              <g>
+                <rect x="40" y="40" width="420" height="380" rx="16"
+                      fill="url(#up-old-grad)"
+                      stroke="rgba(168,164,176,0.45)" stroke-width="1.6"/>
+                <text x="250" y="74" text-anchor="middle" class="paradigm-eyebrow paradigm-eyebrow--muted">OLD WAY · העתקה ידנית</text>
+
+                <use href="#icon-pdf" x="232" y="100" width="40" height="40" stroke="rgba(168,164,176,0.85)" fill="none"/>
+                <text x="252" y="160" text-anchor="middle" class="paradigm-caption paradigm-caption--muted" direction="rtl">קובץ PDF</text>
+
+                <line x1="252" y1="172" x2="252" y2="206" stroke="rgba(168,164,176,0.6)" stroke-width="1.4" marker-end="url(#up-arrow-mute)" stroke-dasharray="3 3"/>
+
+                <rect x="80" y="212" width="340" height="68" rx="10" fill="rgba(168,164,176,0.06)" stroke="rgba(168,164,176,0.5)" stroke-width="1.3" stroke-dasharray="3 3"/>
+                <text x="252" y="234" text-anchor="middle" class="paradigm-caption paradigm-caption--muted" direction="rtl">העתק ידני</text>
+                <line x1="100" y1="248" x2="400" y2="248" stroke="rgba(168,164,176,0.4)" stroke-width="1"/>
+                <line x1="100" y1="262" x2="392" y2="262" stroke="rgba(168,164,176,0.35)" stroke-width="1"/>
+
+                <line x1="252" y1="288" x2="252" y2="316" stroke="rgba(168,164,176,0.6)" stroke-width="1.4" marker-end="url(#up-arrow-mute)" stroke-dasharray="3 3"/>
+
+                <rect x="80" y="320" width="340" height="80" rx="10" fill="rgba(168,164,176,0.06)" stroke="rgba(168,164,176,0.5)" stroke-width="1.3"/>
+                <text x="252" y="346" text-anchor="middle" class="paradigm-caption paradigm-caption--muted" direction="rtl">שיחה עם טקסט מודבק</text>
+                <text x="252" y="370" text-anchor="middle" class="paradigm-foot paradigm-foot--muted" direction="rtl">— ארוך · מועד לטעויות —</text>
+                <text x="252" y="390" text-anchor="middle" class="paradigm-foot paradigm-foot--muted" direction="rtl">מאבד פורמט · מאבד מבנה</text>
+              </g>
+
+              <!-- RIGHT — Upload, the new way -->
+              <g>
+                <rect x="540" y="40" width="420" height="380" rx="16"
+                      fill="url(#up-new-grad)"
+                      stroke="rgba(255,200,140,0.95)" stroke-width="1.8"/>
+                <text x="750" y="74" text-anchor="middle" class="paradigm-eyebrow paradigm-eyebrow--ember">NEW WAY · העלאה ישירה</text>
+
+                <use href="#icon-pdf" x="730" y="100" width="40" height="40" stroke="rgba(255,232,204,0.95)" fill="none"/>
+                <text x="752" y="160" text-anchor="middle" class="paradigm-caption paradigm-caption--ember" direction="rtl">קובץ PDF</text>
+
+                <line x1="752" y1="172" x2="752" y2="206" stroke="rgba(255,200,140,0.95)" stroke-width="1.6" marker-end="url(#up-arrow-ember)"/>
+
+                <rect x="592" y="212" width="316" height="60" rx="10" fill="rgba(255,166,107,0.18)" stroke="rgba(255,200,140,0.95)" stroke-width="1.6"/>
+                <use href="#icon-upload" x="610" y="226" width="32" height="32" stroke="rgba(255,232,204,0.95)" fill="none"/>
+                <text x="780" y="248" text-anchor="middle" class="paradigm-caption paradigm-caption--ember" direction="rtl">לוחצים העלאה</text>
+
+                <line x1="752" y1="280" x2="752" y2="312" stroke="rgba(255,200,140,0.95)" stroke-width="1.6" marker-end="url(#up-arrow-ember)"/>
+
+                <rect x="592" y="316" width="316" height="84" rx="10" fill="rgba(255,166,107,0.10)" stroke="rgba(255,200,140,0.85)" stroke-width="1.4"/>
+                <text x="752" y="340" text-anchor="middle" class="paradigm-caption paradigm-caption--ember" direction="rtl">Claude קורא ישירות</text>
+                <text x="752" y="364" text-anchor="middle" class="paradigm-foot paradigm-foot--ember" direction="rtl">— בלי העתקה ידנית —</text>
+                <text x="752" y="386" text-anchor="middle" class="paradigm-foot paradigm-foot--ember" direction="rtl">שומר על מבנה · מהיר · מדויק</text>
+              </g>
+            </svg>
+          </div>
+
+          <p class="paradigm-frame__caption">
+            <strong>וזה חוסך המון עבודה.</strong> במיוחד כשעובדים עם <em>מסמכים
+            ארוכים · קוד · PDFs · Notes · חוזים · מאמרים</em>. במקום לבזבז זמן
+            על העתקה — אפשר ישר להגיע לחלק החשוב: <strong>השאלה והניתוח.</strong>
+          </p>
+        </article>
+
+        <article class="surface surface--portal gold-rule">
+          <span class="meta-chip meta-chip--ember">📌 REMEMBER</span>
+          <p>
+            <strong>Claude יודע לעבוד עם מגוון רחב של סוגי קבצים.</strong> בפרק
+            הזה נכיר את הסוגים העיקריים — מה הם, מה Claude יודע לעשות איתם, ומה
+            המגבלות שלו בכל אחד מהם.
+          </p>
+        </article>
+      </section>
+
+      <!-- ▓▓▓ ACT 6 · PDF — The King ▓▓▓ -->
+      <section id="pdf-king" class="scene scene--concept" data-scene-mood="ember" data-scene-act="6">
+        <div class="scene-bg-glow" aria-hidden="true"></div>
+
+        <header class="scene-header">
+          <span class="meta-chip">📄 File Type 01 · PDF</span>
+          <h2 class="scene-title">
+            PDF — <em>הפורמט הכי נפוץ בעולם.</em>
+          </h2>
+          <p class="scene-lede">
+            כי רוב המידע המקצועי בעולם נמצא דווקא כ־PDF: <strong>ספרים ·
+            מאמרים · מחקרים · דוחות · מדריכים · מצגות</strong>. ולכן היכולת של
+            Claude לקרוא PDF היא קריטית.
+          </p>
+        </header>
+
+        <article class="surface surface--hologram tone-grid" aria-label="חמש הפעולות העיקריות של Claude עם PDF">
+          <header class="verb-matrix__header">
+            <span class="meta-chip meta-chip--ember">🤖 Five Powers · חמש פעולות</span>
+            <h3 class="verb-matrix__title">מה Claude יכול לעשות עם PDF</h3>
+          </header>
+          <ol class="tone-grid__items">
+            <li class="tone-card">
+              <span class="tone-card__icon" aria-hidden="true"><svg class="icon"><use href="#icon-document"/></svg></span>
+              <h4 class="tone-card__title">לסכם PDF</h4>
+              <p class="tone-card__effect">לקחת מסמך של 50 עמודים ולהפוך אותו ל־10 נקודות מרכזיות שמעבירות את העיקר.</p>
+            </li>
+            <li class="tone-card">
+              <span class="tone-card__icon" aria-hidden="true"><svg class="icon"><use href="#icon-brain"/></svg></span>
+              <h4 class="tone-card__title">להסביר פרקים</h4>
+              <p class="tone-card__effect">לקרוא פרק שלם ולהסביר אותו בצורה פשוטה, מותאמת לרמת הידע שלך.</p>
+            </li>
+            <li class="tone-card">
+              <span class="tone-card__icon" aria-hidden="true"><svg class="icon"><use href="#icon-target"/></svg></span>
+              <h4 class="tone-card__title">להוציא נקודות מרכזיות</h4>
+              <p class="tone-card__effect">לזהות את הרעיונות החשובים ביותר ולתקצר אותם לרשימה ממוקדת.</p>
+            </li>
+            <li class="tone-card">
+              <span class="tone-card__icon" aria-hidden="true"><svg class="icon"><use href="#icon-sparkle"/></svg></span>
+              <h4 class="tone-card__title">לענות על שאלות מתוך המסמך</h4>
+              <p class="tone-card__effect">לשאול שאלה ספציפית — והוא ימצא את התשובה בתוך התוכן עצמו.</p>
+            </li>
+            <li class="tone-card">
+              <span class="tone-card__icon" aria-hidden="true"><svg class="icon"><use href="#icon-layers"/></svg></span>
+              <h4 class="tone-card__title">לזהות רעיונות חשובים</h4>
+              <p class="tone-card__effect">לפרק את הטענות המרכזיות, להבליט מה משמעותי, ולקשר בין רעיונות.</p>
+            </li>
+          </ol>
+        </article>
+
+        <article class="surface surface--portal gold-rule">
+          <span class="meta-chip meta-chip--ember">📚 דוגמאות מעשיות</span>
+          <p>
+            <strong>"סכם לי את ה־PDF ב־10 נקודות"</strong> — בקשה מצוינת לכל
+            מסמך ארוך. או גרסה ממוקדת יותר: <em>"תסביר את הפרק השלישי בצורה
+            פשוטה"</em>. שתיהן עובדות — והן מראות איך Claude יכול להפוך מסמך
+            ארוך לידע נגיש.
+          </p>
+        </article>
+      </section>
+
+      <!-- ▓▓▓ ACT 7 · PDF — The Dangers ▓▓▓ -->
+      <section id="pdf-limits" class="scene scene--concept" data-scene-mood="teal" data-scene-act="7">
+        <div class="scene-bg-glow" aria-hidden="true"></div>
+
+        <header class="scene-header">
+          <span class="meta-chip">⚠️ Reality Check · המגבלות</span>
+          <h2 class="scene-title">
+            אבל חשוב להבין — <em>PDF הוא לא תמיד טקסט נקי.</em>
+          </h2>
+          <p class="scene-lede">
+            לפעמים יש בו <strong>טבלאות מורכבות · עימוד בעייתי · סריקות ·
+            ותמונות במקום טקסט</strong>. ובמקרים האלה — Claude עלול להתבלבל.
+          </p>
+        </header>
+
+        <article class="surface surface--portal paradigm-frame">
+          <span class="meta-chip meta-chip--warn">🚨 PDF Pitfalls · המקומות שבהם המודל יכול לטעות</span>
+
+          <div
+            class="paradigm-diagram"
+            role="img"
+            aria-label="דיאגרמה דו־צדדית של PDF: בצד השמאלי — PDF נקי עם טקסט רציף שנקרא בקלות. בצד הימני — PDF בעייתי עם טבלאות מורכבות, עימוד מבולגן, סריקה ותמונות; שלוש בעיות מסומנות באדום."
+          >
+            <svg class="paradigm-diagram__svg" viewBox="0 0 1000 440" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <linearGradient id="pdf-clean-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%"   stop-color="rgba(255,166,107,0.18)" />
+                  <stop offset="100%" stop-color="rgba(255,122,61,0.04)" />
+                </linearGradient>
+                <linearGradient id="pdf-bad-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%"   stop-color="rgba(255,90,115,0.16)" />
+                  <stop offset="100%" stop-color="rgba(255,90,115,0.03)" />
+                </linearGradient>
+              </defs>
+
+              <text x="500" y="36" text-anchor="middle" class="paradigm-eyebrow paradigm-eyebrow--ember">PDF · CLEAN vs MESSY</text>
+
+              <!-- LEFT — Clean PDF -->
+              <g>
+                <rect x="40" y="58" width="420" height="360" rx="16"
+                      fill="url(#pdf-clean-grad)"
+                      stroke="rgba(255,200,140,0.85)" stroke-width="1.6"/>
+                <text x="250" y="92" text-anchor="middle" class="paradigm-eyebrow paradigm-eyebrow--ember">CLEAN PDF · עובד מצוין</text>
+
+                <use href="#icon-pdf" x="232" y="110" width="40" height="40" stroke="rgba(255,232,204,0.95)" fill="none"/>
+
+                <!-- Mock text rows -->
+                <line x1="80" y1="180" x2="420" y2="180" stroke="rgba(255,200,140,0.65)" stroke-width="1.4"/>
+                <line x1="80" y1="200" x2="412" y2="200" stroke="rgba(255,200,140,0.55)" stroke-width="1.4"/>
+                <line x1="80" y1="220" x2="400" y2="220" stroke="rgba(255,200,140,0.5)" stroke-width="1.4"/>
+                <line x1="80" y1="240" x2="380" y2="240" stroke="rgba(255,200,140,0.45)" stroke-width="1.4"/>
+                <line x1="80" y1="270" x2="420" y2="270" stroke="rgba(255,200,140,0.55)" stroke-width="1.4"/>
+                <line x1="80" y1="290" x2="408" y2="290" stroke="rgba(255,200,140,0.5)" stroke-width="1.4"/>
+                <line x1="80" y1="310" x2="396" y2="310" stroke="rgba(255,200,140,0.45)" stroke-width="1.4"/>
+
+                <use href="#icon-check" x="232" y="338" width="36" height="36" stroke="rgba(140,220,160,0.95)" fill="none"/>
+                <text x="252" y="394" text-anchor="middle" class="paradigm-caption paradigm-caption--ember" direction="rtl">טקסט רציף · נקרא במלואו</text>
+              </g>
+
+              <!-- RIGHT — Messy PDF -->
+              <g>
+                <rect x="540" y="58" width="420" height="360" rx="16"
+                      fill="url(#pdf-bad-grad)"
+                      stroke="rgba(255,120,90,0.55)" stroke-width="1.6"/>
+                <text x="752" y="92" text-anchor="middle" class="paradigm-eyebrow" fill="rgba(255,180,150,0.92)">MESSY PDF · עלול לטעות</text>
+
+                <use href="#icon-pdf" x="732" y="110" width="40" height="40" stroke="rgba(255,180,150,0.85)" fill="none"/>
+
+                <!-- 4 problem chips -->
+                <g>
+                  <rect x="572" y="170" width="356" height="42" rx="8" fill="rgba(255,90,115,0.06)" stroke="rgba(255,120,90,0.45)" stroke-width="1.2" stroke-dasharray="3 2"/>
+                  <use href="#icon-table" x="586" y="180" width="22" height="22" stroke="rgba(255,180,150,0.92)" fill="none"/>
+                  <text x="912" y="196" text-anchor="end" class="paradigm-foot" fill="rgba(255,180,150,0.92)" direction="rtl">טבלאות מורכבות</text>
+                </g>
+                <g>
+                  <rect x="572" y="220" width="356" height="42" rx="8" fill="rgba(255,90,115,0.06)" stroke="rgba(255,120,90,0.45)" stroke-width="1.2" stroke-dasharray="3 2"/>
+                  <use href="#icon-document" x="586" y="230" width="22" height="22" stroke="rgba(255,180,150,0.92)" fill="none"/>
+                  <text x="912" y="246" text-anchor="end" class="paradigm-foot" fill="rgba(255,180,150,0.92)" direction="rtl">עימוד בעייתי</text>
+                </g>
+                <g>
+                  <rect x="572" y="270" width="356" height="42" rx="8" fill="rgba(255,90,115,0.06)" stroke="rgba(255,120,90,0.45)" stroke-width="1.2" stroke-dasharray="3 2"/>
+                  <use href="#icon-screen" x="586" y="280" width="22" height="22" stroke="rgba(255,180,150,0.92)" fill="none"/>
+                  <text x="912" y="296" text-anchor="end" class="paradigm-foot" fill="rgba(255,180,150,0.92)" direction="rtl">סריקות (תמונה במקום טקסט)</text>
+                </g>
+                <g>
+                  <rect x="572" y="320" width="356" height="42" rx="8" fill="rgba(255,90,115,0.06)" stroke="rgba(255,120,90,0.45)" stroke-width="1.2" stroke-dasharray="3 2"/>
+                  <use href="#icon-image" x="586" y="330" width="22" height="22" stroke="rgba(255,180,150,0.92)" fill="none"/>
+                  <text x="912" y="346" text-anchor="end" class="paradigm-foot" fill="rgba(255,180,150,0.92)" direction="rtl">תמונות במקום טקסט</text>
+                </g>
+
+                <text x="752" y="394" text-anchor="middle" class="paradigm-caption" fill="rgba(255,180,150,0.92)" direction="rtl">המודל עלול לפספס · לקרוא לא נכון · להתבלבל</text>
+              </g>
+            </svg>
+          </div>
+
+          <p class="paradigm-frame__caption">
+            <strong>במצבים כאלה המודל עלול:</strong> ❌ לפספס מידע · ❌ לקרוא
+            חלקים לא נכון · ❌ להתבלבל במבנה. <em>וזאת לא פגיעה בכלי — זה פשוט
+            הסבר איך הוא עובד.</em> אם המסמך מסוים מאוד, כדאי לוודא שהקריאה
+            יצאה נכון.
+          </p>
+        </article>
+      </section>
+
+      <!-- ▓▓▓ ACT 8 · Word Documents ▓▓▓ -->
+      <section id="word-docs" class="scene scene--concept" data-scene-mood="ember" data-scene-act="8">
+        <div class="scene-bg-glow" aria-hidden="true"></div>
+
+        <header class="scene-header">
+          <span class="meta-chip">📄 File Type 02 · Word</span>
+          <h2 class="scene-title">
+            מסמכי Word — <em>פורמט נפוץ לעבודה יומיומית.</em>
+          </h2>
+          <p class="scene-lede">
+            ב־Word עובדים מיליארדי אנשים בעולם — דוחות, מכתבים, חוזים, עבודות.
+            ול־Claude יש כוח ענק <strong>לעזור בכל שלב של עבודה על מסמך.</strong>
+          </p>
+        </header>
+
+        <article class="surface surface--hologram tone-grid" aria-label="חמש הפעולות של Claude עם מסמכי Word">
+          <header class="verb-matrix__header">
+            <span class="meta-chip meta-chip--ember">🤖 Five Verbs · חמש פעולות מרכזיות</span>
+            <h3 class="verb-matrix__title">מה Claude יכול לעזור איתו ב־Word</h3>
+          </header>
+          <ol class="tone-grid__items">
+            <li class="tone-card">
+              <span class="tone-card__icon" aria-hidden="true"><svg class="icon"><use href="#icon-edit"/></svg></span>
+              <h4 class="tone-card__title">עריכה</h4>
+              <p class="tone-card__effect">תיקון שגיאות, ניסוח מחדש של משפטים מסורבלים, ושיפור הזרימה.</p>
+            </li>
+            <li class="tone-card">
+              <span class="tone-card__icon" aria-hidden="true"><svg class="icon"><use href="#icon-arrow-cycle"/></svg></span>
+              <h4 class="tone-card__title">שכתוב</h4>
+              <p class="tone-card__effect">לקחת קטע ולכתוב אותו מחדש — בסגנון אחר, ברמה אחרת, או באורך אחר.</p>
+            </li>
+            <li class="tone-card">
+              <span class="tone-card__icon" aria-hidden="true"><svg class="icon"><use href="#icon-target"/></svg></span>
+              <h4 class="tone-card__title">סיכום</h4>
+              <p class="tone-card__effect">לקצר מסמך ארוך לתקציר ממוקד — בלי לאבד את הנקודות החשובות.</p>
+            </li>
+            <li class="tone-card">
+              <span class="tone-card__icon" aria-hidden="true"><svg class="icon"><use href="#icon-sparkle"/></svg></span>
+              <h4 class="tone-card__title">שיפור ניסוח</h4>
+              <p class="tone-card__effect">להפוך טקסט "בסדר" לטקסט מקצועי, חד וברור — בלי לשנות את המהות.</p>
+            </li>
+            <li class="tone-card">
+              <span class="tone-card__icon" aria-hidden="true"><svg class="icon"><use href="#icon-layers"/></svg></span>
+              <h4 class="tone-card__title">ארגון תוכן</h4>
+              <p class="tone-card__effect">לסדר מחדש פסקאות, לקבץ לפי נושאים, ולבנות מבנה הגיוני שזורם.</p>
+            </li>
+          </ol>
+        </article>
+
+        <article class="surface surface--portal gold-rule">
+          <span class="meta-chip meta-chip--ember">📚 דוגמה</span>
+          <p>
+            <strong>"תשפר את המסמך ותעשה אותו מקצועי יותר"</strong> — אחת
+            הבקשות הנפוצות בעולם העבודה. וזה <em>מאוד חזק</em>: כי אפשר לעבוד
+            על טיוטות · לערוך מסמכים · לקבל Feedback · לבצע Refinement —
+            <strong>בכל שלב של חיי המסמך.</strong>
+          </p>
+        </article>
+      </section>
+
+      <!-- ▓▓▓ ACT 9 · Code & Text Files ▓▓▓ -->
+      <section id="code-files" class="scene scene--concept" data-scene-mood="violet" data-scene-act="9">
+        <div class="scene-bg-glow" aria-hidden="true"></div>
+
+        <header class="scene-header">
+          <span class="meta-chip">💻 File Type 03 · קוד · טקסט</span>
+          <h2 class="scene-title">
+            קבצי טקסט וקוד — <em>תחום חזק במיוחד למפתחים.</em>
+          </h2>
+          <p class="scene-lede">
+            פה Claude מציג את הכוח הכי מובהק שלו. במקום להעתיק קטעי קוד
+            שורה־שורה לתוך השיחה, אפשר פשוט <strong>להעלות את הקובץ עצמו</strong>
+            — ולקבל ניתוח מלא.
+          </p>
+        </header>
+
+        <article class="surface surface--hologram tone-grid" aria-label="חמש פעולות הליבה של Claude עם קוד">
+          <header class="verb-matrix__header">
+            <span class="meta-chip meta-chip--violet">⚡ Five Powers · חמש פעולות ליבה</span>
+            <h3 class="verb-matrix__title">מה Claude יכול לעשות עם קובץ קוד</h3>
+          </header>
+          <ol class="tone-grid__items">
+            <li class="tone-card">
+              <span class="tone-card__icon" aria-hidden="true"><svg class="icon"><use href="#icon-brain"/></svg></span>
+              <h4 class="tone-card__title">להסביר קוד</h4>
+              <p class="tone-card__effect">לקחת פונקציה או קובץ ולהסביר מה הוא עושה — שורה אחר שורה.</p>
+            </li>
+            <li class="tone-card">
+              <span class="tone-card__icon" aria-hidden="true"><svg class="icon"><use href="#icon-bug"/></svg></span>
+              <h4 class="tone-card__title">לזהות Bugs</h4>
+              <p class="tone-card__effect">לקרוא את הקוד ולמצוא טעויות לוגיות, באגים, ובעיות פוטנציאליות.</p>
+            </li>
+            <li class="tone-card">
+              <span class="tone-card__icon" aria-hidden="true"><svg class="icon"><use href="#icon-document"/></svg></span>
+              <h4 class="tone-card__title">להוסיף Comments</h4>
+              <p class="tone-card__effect">לקחת קוד "יבש" ולהוסיף הערות מסבירות לכל חלק חשוב.</p>
+            </li>
+            <li class="tone-card">
+              <span class="tone-card__icon" aria-hidden="true"><svg class="icon"><use href="#icon-sparkle"/></svg></span>
+              <h4 class="tone-card__title">להציע Improvements</h4>
+              <p class="tone-card__effect">לזהות הזדמנויות לשיפור — ביצועים, קריאות, refactoring חכם.</p>
+            </li>
+            <li class="tone-card">
+              <span class="tone-card__icon" aria-hidden="true"><svg class="icon"><use href="#icon-target"/></svg></span>
+              <h4 class="tone-card__title">לעזור ב־Debugging</h4>
+              <p class="tone-card__effect">לעבור על קוד שלא רץ, לזהות מה הבעיה, ולהציע איך לתקן אותה.</p>
+            </li>
+          </ol>
+        </article>
+
+        <article class="surface surface--portal gold-rule">
+          <span class="meta-chip meta-chip--ember">📚 דוגמה</span>
+          <p>
+            <strong>"תסביר לי מה הקובץ הזה עושה"</strong> — אחת השאלות הכי
+            שימושיות. <em>וזה כוח עצום ללמידה</em>: כי במקום ללכת לאיבוד בפרויקט
+            שלא הכרת — אפשר לקבל <strong>פירוק והסבר של הקוד</strong>, לפני שאתה
+            נוגע בו.
+          </p>
+        </article>
+      </section>
+
+      <!-- ▓▓▓ ACT 10 · Image Upload — Visual Analysis ▓▓▓ -->
+      <section
+        id="images"
+        class="scene scene--concept scene--feature"
+        data-scene-mood="ember"
+        data-scene-act="10"
+        style="--feature-eyebrow:'מולטימודלי באמת · TRULY MULTIMODAL';"
+      >
+        <div class="scene-bg-glow" aria-hidden="true"></div>
+
+        <header class="scene-header">
+          <span class="meta-chip">🖼️ File Type 04 · תמונות</span>
+          <h2 class="scene-title">
+            תמונות — <em>פה אנחנו נכנסים לעולם המולטימודלי באמת.</em>
+          </h2>
+          <p class="scene-lede">
+            עד עכשיו דיברנו על קבצים שמכילים טקסט. עכשיו אנחנו עוברים לקלט
+            ויזואלי. <strong>Claude יכול לקבל תמונה, לנתח מה מופיע בה, להבין
+            תוכן בסיסי, ולהסביר מה הוא "רואה".</strong>
+          </p>
+        </header>
+
+        <article class="surface surface--concept surface--neural">
+          <h3 class="concept-title">
+            <span class="meta-chip meta-chip--ember">KEY IDEA</span>
+            מה זה ניתוח ויזואלי?
+          </h3>
+
+          <div class="stratum" data-stratum="definition">
+            <span class="stratum__label">היכולת</span>
+            <p>
+              <strong>היכולת של Claude לקבל תמונה, לנתח מה מופיע בה, להבין
+              תוכן בסיסי, ולהסביר מה הוא רואה.</strong>
+            </p>
+          </div>
+
+          <div class="stratum" data-stratum="intuition">
+            <span class="stratum__label">📚 דוגמאות לסוגי תמונות</span>
+            <p>
+              ✅ צילום מסך של Error · ✅ Diagram · ✅ UI Design · ✅ גרף · ✅
+              צילום של מסמך · ✅ תמונת קוד. <em>כל סוג של מידע ויזואלי שאפשר
+              לצלם או ליצור — אפשר לשלוח.</em>
+            </p>
+          </div>
+
+          <div class="stratum" data-stratum="runtime">
+            <span class="stratum__label">🤖 מה Claude יכול לעזור</span>
+            <p>
+              ✅ הסבר · ✅ זיהוי טקסט · ✅ ניתוח מבנה · ✅ הבנת UI בסיסית · ✅
+              תיאור תוכן. <strong>חמש פעולות שהופכות תמונה לתובנה.</strong>
+            </p>
+          </div>
+        </article>
+
+        <article class="surface surface--portal paradigm-frame">
+          <span class="meta-chip meta-chip--ember">🎬 Image → Insight Pipeline · מתמונה לתובנה</span>
+
+          <div
+            class="paradigm-diagram"
+            role="img"
+            aria-label="דיאגרמת זרימה: צילום מסך של Error נכנס בצד אחד, נכנס לליבה של Claude, ויוצא לחמש תוצאות אפשריות — הסבר, זיהוי טקסט, ניתוח מבנה, הבנת UI, ותיאור תוכן."
+          >
+            <svg class="paradigm-diagram__svg" viewBox="0 0 1000 440" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <linearGradient id="img-pipe-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%"   stop-color="rgba(255,166,107,0.20)" />
+                  <stop offset="100%" stop-color="rgba(255,122,61,0.05)" />
+                </linearGradient>
+                <radialGradient id="img-claude-glow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%"   stop-color="rgba(255,200,140,0.6)" />
+                  <stop offset="100%" stop-color="rgba(255,166,107,0)" />
+                </radialGradient>
+                <marker id="img-arrow-ember" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+                  <path d="M0,0 L10,5 L0,10 Z" fill="rgba(255,200,140,0.95)" />
+                </marker>
+              </defs>
+
+              <text x="500" y="36" text-anchor="middle" class="paradigm-eyebrow paradigm-eyebrow--ember">SCREENSHOT → INSIGHT</text>
+
+              <!-- INPUT: Screenshot -->
+              <g>
+                <rect x="40" y="170" width="190" height="120" rx="14" fill="url(#img-pipe-grad)" stroke="rgba(255,200,140,0.85)" stroke-width="1.6"/>
+                <use href="#icon-screen" x="115" y="190" width="40" height="40" stroke="rgba(255,232,204,0.95)" fill="none"/>
+                <text x="135" y="252" text-anchor="middle" class="paradigm-caption paradigm-caption--ember" direction="rtl">צילום מסך</text>
+                <text x="135" y="274" text-anchor="middle" class="paradigm-foot paradigm-foot--ember" direction="rtl">— Error · UI · Diagram —</text>
+              </g>
+
+              <line x1="234" y1="230" x2="282" y2="230" stroke="rgba(255,200,140,0.95)" stroke-width="1.6" marker-end="url(#img-arrow-ember)"/>
+
+              <!-- Claude core -->
+              <circle cx="370" cy="230" r="80" fill="url(#img-claude-glow)"/>
+              <circle cx="370" cy="230" r="48" fill="rgba(255,122,61,0.16)" stroke="rgba(255,200,140,0.95)" stroke-width="2"/>
+              <use href="#icon-eye" x="350" y="210" width="40" height="40" stroke="rgba(255,232,204,0.95)" fill="none"/>
+              <text x="370" y="320" text-anchor="middle" class="paradigm-caption paradigm-caption--ember" direction="rtl">Claude מנתח</text>
+
+              <!-- 5 outputs fanning right -->
+              <line x1="450" y1="230" x2="500" y2="100" stroke="rgba(255,200,140,0.95)" stroke-width="1.6" marker-end="url(#img-arrow-ember)"/>
+              <line x1="450" y1="230" x2="500" y2="170" stroke="rgba(255,200,140,0.95)" stroke-width="1.6" marker-end="url(#img-arrow-ember)"/>
+              <line x1="450" y1="230" x2="500" y2="240" stroke="rgba(255,200,140,0.95)" stroke-width="1.6" marker-end="url(#img-arrow-ember)"/>
+              <line x1="450" y1="230" x2="500" y2="310" stroke="rgba(255,200,140,0.95)" stroke-width="1.6" marker-end="url(#img-arrow-ember)"/>
+              <line x1="450" y1="230" x2="500" y2="380" stroke="rgba(255,200,140,0.95)" stroke-width="1.6" marker-end="url(#img-arrow-ember)"/>
+
+              <g>
+                <rect x="504" y="80" width="450" height="42" rx="10" fill="rgba(255,166,107,0.10)" stroke="rgba(255,200,140,0.85)" stroke-width="1.4"/>
+                <use href="#icon-brain" x="514" y="90" width="22" height="22" stroke="rgba(255,232,204,0.95)" fill="none"/>
+                <text x="944" y="106" text-anchor="end" class="paradigm-foot paradigm-foot--ember" direction="rtl">הסבר — מה רואים בתמונה</text>
+              </g>
+              <g>
+                <rect x="504" y="150" width="450" height="42" rx="10" fill="rgba(255,166,107,0.10)" stroke="rgba(255,200,140,0.85)" stroke-width="1.4"/>
+                <use href="#icon-document" x="514" y="160" width="22" height="22" stroke="rgba(255,232,204,0.95)" fill="none"/>
+                <text x="944" y="176" text-anchor="end" class="paradigm-foot paradigm-foot--ember" direction="rtl">זיהוי טקסט בתוך התמונה</text>
+              </g>
+              <g>
+                <rect x="504" y="220" width="450" height="42" rx="10" fill="rgba(255,166,107,0.10)" stroke="rgba(255,200,140,0.85)" stroke-width="1.4"/>
+                <use href="#icon-layers" x="514" y="230" width="22" height="22" stroke="rgba(255,232,204,0.95)" fill="none"/>
+                <text x="944" y="246" text-anchor="end" class="paradigm-foot paradigm-foot--ember" direction="rtl">ניתוח מבנה ויזואלי</text>
+              </g>
+              <g>
+                <rect x="504" y="290" width="450" height="42" rx="10" fill="rgba(255,166,107,0.10)" stroke="rgba(255,200,140,0.85)" stroke-width="1.4"/>
+                <use href="#icon-screen" x="514" y="300" width="22" height="22" stroke="rgba(255,232,204,0.95)" fill="none"/>
+                <text x="944" y="316" text-anchor="end" class="paradigm-foot paradigm-foot--ember" direction="rtl">הבנת UI בסיסית</text>
+              </g>
+              <g>
+                <rect x="504" y="360" width="450" height="42" rx="10" fill="rgba(255,166,107,0.10)" stroke="rgba(255,200,140,0.85)" stroke-width="1.4"/>
+                <use href="#icon-target" x="514" y="370" width="22" height="22" stroke="rgba(255,232,204,0.95)" fill="none"/>
+                <text x="944" y="386" text-anchor="end" class="paradigm-foot paradigm-foot--ember" direction="rtl">תיאור תוכן</text>
+              </g>
+            </svg>
+          </div>
+
+          <p class="paradigm-frame__caption">
+            <strong>"מה הבעיה שמופיעה בצילום המסך הזה?"</strong> — בקשה אחת,
+            וClaude יכול לזהות את הטקסט של ה־Error, להסביר מה קרה, ולהציע פתרון.
+            <em>וזה מטורף למפתחים</em>: כי עכשיו אפשר לשלוח Screenshot של Error
+            · לקבל עזרה · לנתח UI · להבין Layouts.
+          </p>
+        </article>
+      </section>
+
+      <!-- ▓▓▓ ACT 11 · Image Limitations ▓▓▓ -->
+      <section id="image-limits" class="scene scene--concept" data-scene-mood="teal" data-scene-act="11">
+        <div class="scene-bg-glow" aria-hidden="true"></div>
+
+        <header class="scene-header">
+          <span class="meta-chip">⚠️ Reality Check · מגבלות תמונה</span>
+          <h2 class="scene-title">
+            אבל מקצועית — <em>חשוב להבין את הגבולות.</em>
+          </h2>
+          <p class="scene-lede">
+            Claude לא <strong>"רואה" כמו בן אדם</strong>. הוא לא תמיד מבין כל
+            פרט קטן בתמונה, לא תמיד מזהה טקסט מושלם, ולא תמיד מבין Context
+            ויזואלי מורכב.
+          </p>
+        </header>
+
+        <article class="surface surface--portal paradigm-frame">
+          <span class="meta-chip meta-chip--warn">👁️ What Claude Sees vs What It Misses · מה הוא רואה ומה הוא מפספס</span>
+
+          <div
+            class="paradigm-diagram"
+            role="img"
+            aria-label="דיאגרמה דו־צדדית: בצד שמאל — מה Claude מצליח לזהות בתמונה (טקסט גדול, מבנה כללי, אובייקטים מובהקים). בצד ימין — מה הוא עלול לפספס: פרטים קטנים, טקסט קטן, Context מורכב, פורמט UI דק."
+          >
+            <svg class="paradigm-diagram__svg" viewBox="0 0 1000 420" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <linearGradient id="img-yes-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%"   stop-color="rgba(255,166,107,0.18)" />
+                  <stop offset="100%" stop-color="rgba(255,122,61,0.04)" />
+                </linearGradient>
+                <linearGradient id="img-no-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%"   stop-color="rgba(255,90,115,0.16)" />
+                  <stop offset="100%" stop-color="rgba(255,90,115,0.03)" />
+                </linearGradient>
+              </defs>
+
+              <text x="500" y="36" text-anchor="middle" class="paradigm-eyebrow paradigm-eyebrow--ember">VISUAL ANALYSIS · STRENGTHS vs LIMITS</text>
+
+              <!-- LEFT — what works -->
+              <g>
+                <rect x="40" y="58" width="420" height="340" rx="16"
+                      fill="url(#img-yes-grad)"
+                      stroke="rgba(255,200,140,0.85)" stroke-width="1.6"/>
+                <use href="#icon-eye" x="232" y="80" width="40" height="40" stroke="rgba(255,232,204,0.95)" fill="none"/>
+                <text x="252" y="142" text-anchor="middle" class="paradigm-eyebrow paradigm-eyebrow--ember">מצליח לראות · WORKS</text>
+
+                <g>
+                  <rect x="80" y="174" width="340" height="40" rx="8" fill="rgba(255,166,107,0.10)" stroke="rgba(255,200,140,0.7)" stroke-width="1.2"/>
+                  <use href="#icon-check" x="92" y="184" width="20" height="20" stroke="rgba(140,220,160,0.95)" fill="none"/>
+                  <text x="404" y="198" text-anchor="end" class="paradigm-foot paradigm-foot--ember" direction="rtl">תוכן ויזואלי כללי בתמונה</text>
+                </g>
+                <g>
+                  <rect x="80" y="222" width="340" height="40" rx="8" fill="rgba(255,166,107,0.10)" stroke="rgba(255,200,140,0.7)" stroke-width="1.2"/>
+                  <use href="#icon-check" x="92" y="232" width="20" height="20" stroke="rgba(140,220,160,0.95)" fill="none"/>
+                  <text x="404" y="246" text-anchor="end" class="paradigm-foot paradigm-foot--ember" direction="rtl">טקסט גדול וברור</text>
+                </g>
+                <g>
+                  <rect x="80" y="270" width="340" height="40" rx="8" fill="rgba(255,166,107,0.10)" stroke="rgba(255,200,140,0.7)" stroke-width="1.2"/>
+                  <use href="#icon-check" x="92" y="280" width="20" height="20" stroke="rgba(140,220,160,0.95)" fill="none"/>
+                  <text x="404" y="294" text-anchor="end" class="paradigm-foot paradigm-foot--ember" direction="rtl">מבנה כללי של UI · Layouts</text>
+                </g>
+                <g>
+                  <rect x="80" y="318" width="340" height="40" rx="8" fill="rgba(255,166,107,0.10)" stroke="rgba(255,200,140,0.7)" stroke-width="1.2"/>
+                  <use href="#icon-check" x="92" y="328" width="20" height="20" stroke="rgba(140,220,160,0.95)" fill="none"/>
+                  <text x="404" y="342" text-anchor="end" class="paradigm-foot paradigm-foot--ember" direction="rtl">אובייקטים מובהקים</text>
+                </g>
+              </g>
+
+              <!-- RIGHT — what it might miss -->
+              <g>
+                <rect x="540" y="58" width="420" height="340" rx="16"
+                      fill="url(#img-no-grad)"
+                      stroke="rgba(255,120,90,0.55)" stroke-width="1.6"/>
+                <use href="#icon-eye-off" x="732" y="80" width="40" height="40" stroke="rgba(255,180,150,0.85)" fill="none"/>
+                <text x="752" y="142" text-anchor="middle" class="paradigm-eyebrow" fill="rgba(255,180,150,0.92)">עלול לפספס · MAY MISS</text>
+
+                <g>
+                  <rect x="580" y="174" width="340" height="40" rx="8" fill="rgba(255,90,115,0.06)" stroke="rgba(255,120,90,0.45)" stroke-width="1.2" stroke-dasharray="3 2"/>
+                  <use href="#icon-x" x="592" y="184" width="20" height="20" stroke="rgba(255,140,140,0.95)" fill="none"/>
+                  <text x="904" y="198" text-anchor="end" class="paradigm-foot" fill="rgba(255,180,150,0.92)" direction="rtl">פרטים קטנים בתמונה</text>
+                </g>
+                <g>
+                  <rect x="580" y="222" width="340" height="40" rx="8" fill="rgba(255,90,115,0.06)" stroke="rgba(255,120,90,0.45)" stroke-width="1.2" stroke-dasharray="3 2"/>
+                  <use href="#icon-x" x="592" y="232" width="20" height="20" stroke="rgba(255,140,140,0.95)" fill="none"/>
+                  <text x="904" y="246" text-anchor="end" class="paradigm-foot" fill="rgba(255,180,150,0.92)" direction="rtl">טקסט קטן או מטושטש</text>
+                </g>
+                <g>
+                  <rect x="580" y="270" width="340" height="40" rx="8" fill="rgba(255,90,115,0.06)" stroke="rgba(255,120,90,0.45)" stroke-width="1.2" stroke-dasharray="3 2"/>
+                  <use href="#icon-x" x="592" y="280" width="20" height="20" stroke="rgba(255,140,140,0.95)" fill="none"/>
+                  <text x="904" y="294" text-anchor="end" class="paradigm-foot" fill="rgba(255,180,150,0.92)" direction="rtl">פרשנות UI מורכב</text>
+                </g>
+                <g>
+                  <rect x="580" y="318" width="340" height="40" rx="8" fill="rgba(255,90,115,0.06)" stroke="rgba(255,120,90,0.45)" stroke-width="1.2" stroke-dasharray="3 2"/>
+                  <use href="#icon-x" x="592" y="328" width="20" height="20" stroke="rgba(255,140,140,0.95)" fill="none"/>
+                  <text x="904" y="342" text-anchor="end" class="paradigm-foot" fill="rgba(255,180,150,0.92)" direction="rtl">Context ויזואלי מורכב</text>
+                </g>
+              </g>
+            </svg>
+          </div>
+
+          <p class="paradigm-frame__caption">
+            <strong>ולכן לפעמים הוא יכול:</strong> ❌ לפרש תמונה לא נכון · ❌
+            לפספס פרטים קטנים · ❌ לטעות בזיהוי UI · ❌ להתבלבל בצילומי מסך
+            מורכבים. <em>לא תאונה — רק חשוב לדעת זאת מראש</em>, ולוודא שהתשובה
+            אכן תואמת את מה שראית בתמונה.
+          </p>
+        </article>
+      </section>
+
+      <!-- ▓▓▓ ACT 12 · Paradigm Shift — VISUAL MOMENT ▓▓▓ -->
+      <section
+        id="paradigm-shift"
+        class="scene scene--concept scene--feature"
+        data-scene-mood="violet"
+        data-scene-act="12"
+        style="--feature-eyebrow:'תובנה עמוקה · DEEP INSIGHT';"
+      >
+        <div class="scene-bg-glow" aria-hidden="true"></div>
+
+        <header class="scene-header">
+          <span class="meta-chip">🎬 VISUAL MOMENT · המהפכה</span>
+          <h2 class="scene-title">
+            וזה משנה לגמרי את עולם העבודה <em>עם AI.</em>
+          </h2>
+          <p class="scene-lede">
+            <strong>תובנה מקצועית עמוקה:</strong> כאשר עובדים עם קבצים, ה־Context
+            נהיה הרבה יותר עשיר. וזה אומר ש־Claude יכול לעבוד עם <em>מידע אמיתי
+            מתוך העולם שלך</em> — ולא רק עם Prompt קצר בצ'אט.
+          </p>
+        </header>
+
+        <article class="surface surface--portal paradigm-frame">
+          <span class="meta-chip meta-chip--ember">🔁 Old AI vs New AI · המהפכה</span>
+
+          <div
+            class="paradigm-diagram"
+            role="img"
+            aria-label="דיאגרמת מהפכה: למעלה — AI כמערכת תשובות (קלט = שאלה קצרה, פלט = תשובה). למטה — AI כמערכת שעובדת עם מסמכים, קבצים ותוכן אמיתי (קלט = PDFs, תמונות, קוד; פלט = ניתוח מעמיק)."
+          >
+            <svg class="paradigm-diagram__svg" viewBox="0 0 1000 480" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <linearGradient id="shift-old-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%"   stop-color="rgba(168,164,176,0.10)" />
+                  <stop offset="100%" stop-color="rgba(168,164,176,0.04)" />
+                </linearGradient>
+                <linearGradient id="shift-new-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%"   stop-color="rgba(255,166,107,0.20)" />
+                  <stop offset="100%" stop-color="rgba(255,122,61,0.05)" />
+                </linearGradient>
+                <marker id="shift-arrow-mute" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+                  <path d="M0,0 L10,5 L0,10 Z" fill="rgba(168,164,176,0.7)" />
+                </marker>
+                <marker id="shift-arrow-ember" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+                  <path d="M0,0 L10,5 L0,10 Z" fill="rgba(255,200,140,0.95)" />
+                </marker>
+              </defs>
+
+              <!-- TOP LAYER: OLD AI — answers system -->
+              <g>
+                <rect x="40" y="40" width="920" height="160" rx="14"
+                      fill="url(#shift-old-grad)"
+                      stroke="rgba(168,164,176,0.45)" stroke-width="1.4" stroke-dasharray="4 4"/>
+                <text x="500" y="74" text-anchor="middle" class="paradigm-eyebrow paradigm-eyebrow--muted">BEFORE · מערכת תשובות</text>
+
+                <rect x="100" y="100" width="200" height="60" rx="14" fill="none" stroke="rgba(168,164,176,0.65)" stroke-width="1.4" stroke-dasharray="3 3"/>
+                <text x="200" y="136" text-anchor="middle" class="paradigm-foot paradigm-foot--muted" direction="rtl">"שאלה קצרה"</text>
+
+                <line x1="304" y1="130" x2="412" y2="130" stroke="rgba(168,164,176,0.6)" stroke-width="1.4" marker-end="url(#shift-arrow-mute)"/>
+
+                <circle cx="500" cy="130" r="34" fill="none" stroke="rgba(168,164,176,0.7)" stroke-width="1.6"/>
+                <use href="#icon-sparkle" x="478" y="108" width="44" height="44" fill="rgba(168,164,176,0.85)"/>
+
+                <line x1="540" y1="130" x2="648" y2="130" stroke="rgba(168,164,176,0.6)" stroke-width="1.4" marker-end="url(#shift-arrow-mute)"/>
+
+                <rect x="652" y="100" width="240" height="60" rx="10" fill="rgba(168,164,176,0.06)" stroke="rgba(168,164,176,0.5)" stroke-width="1.3"/>
+                <text x="772" y="136" text-anchor="middle" class="paradigm-foot paradigm-foot--muted" direction="rtl">תשובה</text>
+              </g>
+
+              <!-- Divider arrow showing transformation -->
+              <text x="500" y="232" text-anchor="middle" class="paradigm-caption paradigm-caption--ember" direction="rtl">⬇  THE SHIFT  ⬇</text>
+
+              <!-- BOTTOM LAYER: NEW AI — content system -->
+              <g>
+                <rect x="40" y="252" width="920" height="200" rx="16"
+                      fill="url(#shift-new-grad)"
+                      stroke="rgba(255,200,140,0.95)" stroke-width="1.8"/>
+                <text x="500" y="286" text-anchor="middle" class="paradigm-eyebrow paradigm-eyebrow--ember">NOW · מערכת שעובדת עם מסמכים, קבצים ותוכן אמיתי</text>
+
+                <!-- Multiple input file types -->
+                <g>
+                  <rect x="60" y="316" width="56" height="56" rx="10" fill="rgba(255,166,107,0.10)" stroke="rgba(255,200,140,0.85)" stroke-width="1.3"/>
+                  <use href="#icon-pdf" x="74" y="330" width="28" height="28" stroke="rgba(255,232,204,0.95)" fill="none"/>
+                </g>
+                <g>
+                  <rect x="124" y="316" width="56" height="56" rx="10" fill="rgba(255,166,107,0.10)" stroke="rgba(255,200,140,0.85)" stroke-width="1.3"/>
+                  <use href="#icon-word" x="138" y="330" width="28" height="28" stroke="rgba(255,232,204,0.95)" fill="none"/>
+                </g>
+                <g>
+                  <rect x="188" y="316" width="56" height="56" rx="10" fill="rgba(255,166,107,0.10)" stroke="rgba(255,200,140,0.85)" stroke-width="1.3"/>
+                  <use href="#icon-image" x="202" y="330" width="28" height="28" stroke="rgba(255,232,204,0.95)" fill="none"/>
+                </g>
+                <g>
+                  <rect x="252" y="316" width="56" height="56" rx="10" fill="rgba(255,166,107,0.10)" stroke="rgba(255,200,140,0.85)" stroke-width="1.3"/>
+                  <use href="#icon-code" x="266" y="330" width="28" height="28" stroke="rgba(255,232,204,0.95)" fill="none"/>
+                </g>
+
+                <line x1="316" y1="344" x2="412" y2="344" stroke="rgba(255,200,140,0.95)" stroke-width="1.6" marker-end="url(#shift-arrow-ember)"/>
+
+                <circle cx="500" cy="344" r="44" fill="rgba(255,122,61,0.16)" stroke="rgba(255,200,140,0.95)" stroke-width="1.8"/>
+                <use href="#icon-cpu" x="476" y="320" width="48" height="48" stroke="rgba(255,232,204,0.95)" fill="none"/>
+
+                <line x1="548" y1="344" x2="640" y2="344" stroke="rgba(255,200,140,0.95)" stroke-width="1.6" marker-end="url(#shift-arrow-ember)"/>
+
+                <rect x="644" y="312" width="296" height="64" rx="10" fill="rgba(255,166,107,0.10)" stroke="rgba(255,200,140,0.85)" stroke-width="1.4"/>
+                <text x="792" y="338" text-anchor="middle" class="paradigm-caption paradigm-caption--ember" direction="rtl">ניתוח מעמיק</text>
+                <text x="792" y="362" text-anchor="middle" class="paradigm-foot paradigm-foot--ember" direction="rtl">מבוסס על תוכן אמיתי מהעולם שלך</text>
+              </g>
+
+              <text x="500" y="478" text-anchor="middle" class="paradigm-foot paradigm-foot--ember" direction="rtl">— מ"מערכת שעונה" ל"מערכת שעובדת" —</text>
+            </svg>
+          </div>
+
+          <p class="paradigm-frame__caption">
+            <strong>וזה משנה לגמרי את עולם העבודה עם AI.</strong> כי עכשיו AI
+            הופך מ־<em>מערכת תשובות</em> ל־<em>מערכת שעובדת עם מסמכים, קבצים
+            ותוכן אמיתי</em>. <strong>הכוח האמיתי של AI מתחיל כאשר הוא לא רק
+            "מדבר" — אלא מסוגל לעבוד עם מידע אמיתי מתוך העולם שלך.</strong>
+          </p>
+        </article>
+      </section>
+
+      <!-- ▓▓▓ ACT 13 · Knowledge Constellation Summary ▓▓▓ -->
+      <section id="summary-holographic" class="scene scene--summary" data-scene-mood="ember" data-scene-act="13">
+        <div class="scene-bg-glow" aria-hidden="true"></div>
+
+        <header class="scene-header scene-header--centered">
+          <span class="meta-chip meta-chip--ember">🎓 Summary · סיכום הפרק</span>
+          <h2 class="scene-title">
+            מה שלמדנו <em>בפרק 6.1.</em>
+          </h2>
+          <p class="scene-lede">
+            שבעה קונספטים שלמדת בפרק הזה — סובבים סביב מרכז אחד: <strong>איך
+            Claude עובד עם קבצים אמיתיים מהעולם שלך.</strong>
+          </p>
+        </header>
+
+        <article class="surface surface--portal constellation-frame">
+          <span class="meta-chip meta-chip--ember">🌌 Knowledge Constellation · קונסטלציית הידע</span>
+
+          <div
+            class="constellation"
+            role="img"
+            aria-label="קונסטלציה רדיאלית של 7 קונספטים שלמדת בפרק 6.1, סובבים סביב מרכז Files + Multimodal."
+          >
+            <svg class="constellation-svg" viewBox="0 0 1000 800" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <radialGradient id="hub-glow-6-1" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%"   stop-color="rgba(255,200,140,0.55)" />
+                  <stop offset="55%"  stop-color="rgba(255,166,107,0.18)" />
+                  <stop offset="100%" stop-color="rgba(255,166,107,0)" />
+                </radialGradient>
+                <radialGradient id="node-glow-6-1" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%"   stop-color="rgba(255,200,140,0.5)" />
+                  <stop offset="100%" stop-color="rgba(255,166,107,0)" />
+                </radialGradient>
+              </defs>
+
+              <circle cx="500" cy="380" r="120" fill="url(#hub-glow-6-1)" />
+
+              <line class="constellation-line" x1="500" y1="380" x2="500" y2="100" />
+              <line class="constellation-line" x1="500" y1="380" x2="742" y2="200" />
+              <line class="constellation-line" x1="500" y1="380" x2="780" y2="380" />
+              <line class="constellation-line" x1="500" y1="380" x2="742" y2="560" />
+              <line class="constellation-line" x1="500" y1="380" x2="500" y2="660" />
+              <line class="constellation-line" x1="500" y1="380" x2="258" y2="560" />
+              <line class="constellation-line" x1="500" y1="380" x2="258" y2="200" />
+
+              <circle class="constellation-hub__ring" cx="500" cy="380" r="92" />
+
+              <g class="constellation-hub">
+                <circle class="constellation-hub__core" cx="500" cy="380" r="72" />
+                <text x="500" y="372" text-anchor="middle" class="constellation-hub__label">FILES · MULTIMODAL</text>
+                <text x="500" y="396" text-anchor="middle" class="constellation-hub__sublabel" direction="rtl">פרק 6.1 — קבצים ותוכן</text>
+              </g>
+
+              <!-- Node 01 — top: Multimodal definition -->
+              <g class="constellation-node">
+                <circle class="constellation-node__halo" cx="500" cy="100" r="44" fill="url(#node-glow-6-1)" />
+                <circle class="constellation-node__circle" cx="500" cy="100" r="28" />
+                <text x="500" y="106" text-anchor="middle" class="constellation-node__num">01</text>
+                <text x="500" y="60" text-anchor="middle" class="constellation-node__label" direction="rtl">Multimodal</text>
+              </g>
+              <!-- Node 02 — top-right: file types -->
+              <g class="constellation-node">
+                <circle class="constellation-node__halo" cx="742" cy="200" r="42" fill="url(#node-glow-6-1)" />
+                <circle class="constellation-node__circle" cx="742" cy="200" r="28" />
+                <text x="742" y="206" text-anchor="middle" class="constellation-node__num">02</text>
+                <text x="742" y="160" text-anchor="middle" class="constellation-node__label" direction="rtl">סוגי קבצים</text>
+              </g>
+              <!-- Node 03 — right: PDF -->
+              <g class="constellation-node">
+                <circle class="constellation-node__halo" cx="780" cy="380" r="42" fill="url(#node-glow-6-1)" />
+                <circle class="constellation-node__circle" cx="780" cy="380" r="28" />
+                <text x="780" y="386" text-anchor="middle" class="constellation-node__num">03</text>
+                <text x="828" y="386" text-anchor="middle" class="constellation-node__label" direction="rtl">PDF · Word</text>
+              </g>
+              <!-- Node 04 — bottom-right: code -->
+              <g class="constellation-node">
+                <circle class="constellation-node__halo" cx="742" cy="560" r="42" fill="url(#node-glow-6-1)" />
+                <circle class="constellation-node__circle" cx="742" cy="560" r="28" />
+                <text x="742" y="566" text-anchor="middle" class="constellation-node__num">04</text>
+                <text x="742" y="618" text-anchor="middle" class="constellation-node__label" direction="rtl">קבצי קוד</text>
+              </g>
+              <!-- Node 05 — bottom: images -->
+              <g class="constellation-node">
+                <circle class="constellation-node__halo" cx="500" cy="660" r="42" fill="url(#node-glow-6-1)" />
+                <circle class="constellation-node__circle" cx="500" cy="660" r="28" />
+                <text x="500" y="666" text-anchor="middle" class="constellation-node__num">05</text>
+                <text x="500" y="718" text-anchor="middle" class="constellation-node__label" direction="rtl">ניתוח תמונות</text>
+              </g>
+              <!-- Node 06 — bottom-left: limitations -->
+              <g class="constellation-node">
+                <circle class="constellation-node__halo" cx="258" cy="560" r="42" fill="url(#node-glow-6-1)" />
+                <circle class="constellation-node__circle" cx="258" cy="560" r="28" />
+                <text x="258" y="566" text-anchor="middle" class="constellation-node__num">06</text>
+                <text x="258" y="618" text-anchor="middle" class="constellation-node__label" direction="rtl">המגבלות</text>
+              </g>
+              <!-- Node 07 — top-left: paradigm shift -->
+              <g class="constellation-node">
+                <circle class="constellation-node__halo" cx="258" cy="200" r="42" fill="url(#node-glow-6-1)" />
+                <circle class="constellation-node__circle" cx="258" cy="200" r="28" />
+                <text x="258" y="206" text-anchor="middle" class="constellation-node__num">07</text>
+                <text x="258" y="160" text-anchor="middle" class="constellation-node__label" direction="rtl">המהפכה</text>
+              </g>
+            </svg>
+          </div>
+
+          <ol class="constellation-list" aria-label="שבעת הקונספטים — תיאור מלא">
+            <li class="constellation-list__item">
+              <span class="constellation-list__num">01</span>
+              <p class="constellation-list__text"><strong>מה זה עבודה מולטימודלית</strong> — מודלים שיודעים לעבוד עם יותר מסוג מידע אחד: טקסט, תמונה, PDF, קוד, ועוד.</p>
+            </li>
+            <li class="constellation-list__item">
+              <span class="constellation-list__num">02</span>
+              <p class="constellation-list__text"><strong>איך Claude עובד עם קבצים</strong> — מאחורי הקלעים: המרה לפורמט, פירוק תוכן, חילוץ טקסט ומבנים, והעברה כחלק מה־Context.</p>
+            </li>
+            <li class="constellation-list__item">
+              <span class="constellation-list__num">03</span>
+              <p class="constellation-list__text"><strong>סוגי קבצים נתמכים</strong> — Claude יודע לעבוד עם PDF, מסמכי Word, קבצי קוד וטקסט, ותמונות.</p>
+            </li>
+            <li class="constellation-list__item">
+              <span class="constellation-list__num">04</span>
+              <p class="constellation-list__text"><strong>עבודה עם PDF ו־Word</strong> — סיכום, הסבר, עריכה, שכתוב, שיפור ניסוח, וארגון תוכן.</p>
+            </li>
+            <li class="constellation-list__item">
+              <span class="constellation-list__num">05</span>
+              <p class="constellation-list__text"><strong>עבודה עם קבצי קוד</strong> — הסבר קוד, זיהוי Bugs, הוספת Comments, הצעת Improvements, ועזרה ב־Debugging.</p>
+            </li>
+            <li class="constellation-list__item">
+              <span class="constellation-list__num">06</span>
+              <p class="constellation-list__text"><strong>העלאת תמונות לניתוח</strong> — Claude יכול להסביר, לזהות טקסט, לנתח מבנה, להבין UI בסיסי, ולתאר תוכן.</p>
+            </li>
+            <li class="constellation-list__item">
+              <span class="constellation-list__num">07</span>
+              <p class="constellation-list__text"><strong>מה המגבלות של AI בקריאת קבצים ותמונות</strong> — Claude לא רואה כמו בן אדם, ולא קורא PDF כמו Adobe; הוא יכול לפספס פרטים, לטעות בזיהוי, ולהתבלבל בתוכן מורכב.</p>
+            </li>
+          </ol>
+        </article>
+
+        <article class="surface surface--hologram next-chapter-teaser">
+          <span class="meta-chip">💡 Final Insight · התובנה הסופית</span>
+          <p>
+            <strong>הכוח האמיתי של AI מתחיל כאשר הוא לא רק "מדבר",</strong>
+            אלא מסוגל לעבוד עם <em>מידע אמיתי מתוך העולם שלך</em>. וזה בדיוק מה
+            שעבודה עם קבצים נותנת לך — את היכולת להפוך כל PDF, כל מסמך, כל
+            תמונה וכל שורת קוד <strong>לחומר גלם שאפשר לעבוד איתו עם AI.</strong>
+          </p>
+        </article>
+      </section>
+
+      <!-- ▓▓▓ ACT 14 · OWNERSHIP CHAMBER ▓▓▓ -->
+      <section
+        id="ownership-chamber"
+        class="scene scene--ownership ownership-chamber"
+        data-scene-mood="violet"
+        data-scene-act="14"
+      >
+        <div class="scene-bg-glow" aria-hidden="true"></div>
+
+        <div class="ownership-chamber__atmosphere" aria-hidden="true">
+          <div class="ownership-chamber__seal-ring ownership-chamber__seal-ring--outer"></div>
+          <div class="ownership-chamber__seal-ring ownership-chamber__seal-ring--mid"></div>
+          <div class="ownership-chamber__seal-ring ownership-chamber__seal-ring--inner"></div>
+          <div class="ownership-chamber__spark"></div>
+        </div>
+
+        <div class="completion-seal" role="status" aria-label="השיעור הושלם">
+          <div class="completion-seal__badge" aria-hidden="true">
+            <svg class="icon"><use href="#icon-check"/></svg>
+          </div>
+          <h3 class="completion-seal__title">סיימת את השיעור</h3>
+          <p class="completion-seal__subtitle">15 / 15 סצנות נטענו · המסע הושלם</p>
+          <div class="completion-seal__divider" aria-hidden="true"></div>
+        </div>
+
+        <header class="scene-header scene-header--centered">
+          <span class="meta-chip">חתימת בעלות</span>
+          <h2 class="scene-title">המחבר של השיעור</h2>
+        </header>
+
+        <div class="signature-glyph" aria-label="חתימה הולוגרפית של היוצר">
+          <span class="signature-glyph__char">י</span>
+          <span class="signature-glyph__char">ו</span>
+          <span class="signature-glyph__char">ב</span>
+          <span class="signature-glyph__char">ל</span>
+          <span class="signature-glyph__space" aria-hidden="true"></span>
+          <span class="signature-glyph__char">ז</span>
+          <span class="signature-glyph__char">כ</span>
+          <span class="signature-glyph__char">א</span>
+          <span class="signature-glyph__char">י</span>
+        </div>
+
+        <p class="ownership-name">יובל זכאי</p>
+
+        <ul class="ownership-contact" aria-label="פרטי קשר של היוצר">
+          <li>
+            <a class="meta-chip meta-chip--ember ownership-contact__chip" href="mailto:yuvalzakay25@gmail.com">
+              yuvalzakay25@gmail.com
+            </a>
+          </li>
+          <li>
+            <a class="meta-chip meta-chip--ember ownership-contact__chip" href="tel:+972533339341">
+              053-3339341
+            </a>
+          </li>
+        </ul>
+
+        <article class="surface surface--hologram copyright-seal">
+          <p class="copyright-seal__year">© 2026</p>
+          <p class="copyright-seal__clause">
+            כל הזכויות שמורות ליובל זכאי. אסור לשכפל, להפיץ או ללמד מחומר זה
+            ללא רישיון בכתב מהיוצר.
+          </p>
+          <p class="copyright-seal__sub">
+            השיעור הוא חלק מהקורס "Claude 101" — Module 6 · Lesson 6.1 · העלאת קבצים ל־Claude.
+          </p>
+        </article>
+      </section>
+    </main>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+       SCROLL-RETURN BEACON
+       ═══════════════════════════════════════════════════════════════════ -->
+    <button class="scroll-return" type="button" data-state="hidden" aria-label="חזרה לראש השיעור" title="חזרה לראש השיעור">
+      <span class="scroll-return__ring" aria-hidden="true"></span>
+      <span class="scroll-return__halo" aria-hidden="true"></span>
+      <svg class="scroll-return__glyph" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 19 V6 M6 12 L12 6 L18 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </button>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+    <script src="./script.js" defer></script>
+  </body>
+</html>
