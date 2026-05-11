@@ -3,7 +3,7 @@ const path = require('path');
 
 
 function fixSharedCore() {
-    const cssPath = path.join(__dirname, 'shared-core.css');
+    const cssPath = path.join(__dirname, 'claude-shared-core.css');
     let css = fs.readFileSync(cssPath, 'utf8');
     
     // Replace backdrop-filter without duplication

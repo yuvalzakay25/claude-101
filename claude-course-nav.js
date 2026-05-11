@@ -10,6 +10,8 @@
 
 (function () {
   "use strict";
+  if (window.__CLAUDE_NAV_INIT__) return;
+  window.__CLAUDE_NAV_INIT__ = true;
 
   // -- Chapter map -----------------------------------------------------------
   const CHAPTERS = {

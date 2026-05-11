@@ -551,3 +551,30 @@ These are observations only â€” no remediation has been applied. They are the se
 Claude 101 is a deliberately framework-free static course. The headline strengths are: lesson autonomy, manifest-driven navigation, graceful degradation under reduced-motion, and a coherent visual language. The headline structural costs are: large per-lesson duplication of CSS/JS, a parallel `cloudcode/` mirror that doubles disk footprint, and ambient runtime effects (continuous canvas particles, infinite CSS animations, per-frame `getBoundingClientRect` reads, stacked `backdrop-filter` layers) that are designed for desktop GPUs.
 
 The companion document, **`PERFORMANCE_AUDIT.md`**, dissects those runtime and payload costs without proposing code changes, so the optimization phase that follows can pick its battles deliberately.
+
+## 16. Phase 3 — Modular Isolation Strategy
+
+As part of the Phase 3 modular hardening, Claude 101 was refactored to act as a production-ready, isolated module that can safely coexist inside a larger future platform ecosystem without UI or logic collisions.
+
+### 16.1 Asset Naming & Namespace Strategy
+All shared global assets were renamed to use a `claude-` prefix to prevent naming collisions with future platform-level systems:
+- `shared-core.css` -> `claude-shared-core.css`
+- `shared-print.css` -> `claude-shared-print.css`
+- `course-nav.css` -> `claude-course-nav.css`
+- `course-nav.js` -> `claude-course-nav.js`
+- `styles.css` (homepage) -> `claude-home.css`
+- `script.js` (homepage) -> `claude-home.js`
+
+### 16.2 Route & Embedding Compatibility
+All paths throughout the HTML files remain strictly relative. This guarantees that the entire course can be safely moved or embedded under any base path (e.g., `/courses/claude-101/`) without breaking asset loading or internal navigation.
+
+### 16.3 JavaScript Runtime Safety
+To prevent duplicate execution and unintended window/global pollution when embedded, initialization guards were added to the course's IIFE runtimes:
+- `claude-home.js` now uses `window.__CLAUDE_HOME_INIT__`.
+- `claude-course-nav.js` now uses `window.__CLAUDE_NAV_INIT__`.
+Event listeners rely on these guards to ensure they are bound only once per lifecycle, avoiding memory accumulation.
+
+### 16.4 Remaining Risks
+- **CSS Generic Selectors**: `claude-shared-core.css` and the lesson-specific `styles.css` still redefine base tags like `*`, `body`, `h1`. If the course is directly embedded into another DOM (rather than an iframe), these rules will pollute the host page. True CSS encapsulation would require wrapping the course in a strict `.claude-101-module` class.
+- **Z-Index Layering**: The internal z-index scale (from `-200` to `9999`) is designed for a standalone full-screen experience. Embedding the course in a platform with its own fixed headers will likely cause z-index wars.
+

@@ -4,6 +4,8 @@
 
 (function () {
   "use strict";
+  if (window.__CLAUDE_HOME_INIT__) return;
+  window.__CLAUDE_HOME_INIT__ = true;
 
   const $  = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
