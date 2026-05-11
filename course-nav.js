@@ -61,7 +61,10 @@
   ];
 
   // -- Helpers ---------------------------------------------------------------
-  const ROOT = "../../"; // every lesson sits 2 levels deep under the course root
+  // Default: lessons sit 2 levels deep under the course root.
+  // Pages at other depths (e.g. the syllabus, 1 level deep) override this
+  // via <body data-course-root="../">.
+  let ROOT = "../../";
 
   function encodePath(dir) {
     return dir.split("/").map(encodeURIComponent).join("/") + "/";
@@ -98,7 +101,7 @@
 
   // -- Builders --------------------------------------------------------------
   function buildTopNav(cur, prev, next, idx, total) {
-    const progress = Math.round(((idx + 1) / total) * 100);
+    const progress = idx < 0 ? 0 : Math.round(((idx + 1) / total) * 100);
 
     const prevAttrs = prev
       ? `href="${esc(url(prev))}" title="${esc(prev.id + " · " + prev.title)}"`
@@ -108,6 +111,22 @@
       ? `href="${esc(url(next))}" title="${esc(next.id + " · " + next.title)}"`
       : `aria-disabled="true" tabindex="-1"`;
 
+    const centerHTML = cur.syllabus
+      ? `
+          <span class="course-nav__chapter">סקירת הקורס · Course Syllabus</span>
+          <span class="course-nav__lesson">
+            <span class="course-nav__lesson-num">00</span>
+            <span class="course-nav__lesson-title">${esc(cur.title)}</span>
+          </span>`
+      : `
+          <span class="course-nav__chapter">פרק ${cur.ch} · ${esc(CHAPTERS[cur.ch] || "")}</span>
+          <span class="course-nav__lesson">
+            <span class="course-nav__lesson-num">${esc(cur.id)}</span>
+            <span class="course-nav__lesson-title">${esc(cur.title)}</span>
+          </span>`;
+
+    const nextLabel = cur.syllabus ? "התחילו" : "הבא";
+
     const html = `
       <div class="course-nav__inner">
         <a class="course-nav__home" href="${esc(ROOT)}" aria-label="חזרה לדף הבית של הקורס">
@@ -115,12 +134,7 @@
           <span class="course-nav__home-label">לדף הקורס</span>
         </a>
 
-        <div class="course-nav__center">
-          <span class="course-nav__chapter">פרק ${cur.ch} · ${esc(CHAPTERS[cur.ch] || "")}</span>
-          <span class="course-nav__lesson">
-            <span class="course-nav__lesson-num">${esc(cur.id)}</span>
-            <span class="course-nav__lesson-title">${esc(cur.title)}</span>
-          </span>
+        <div class="course-nav__center">${centerHTML}
         </div>
 
         <div class="course-nav__steps" role="group" aria-label="ניווט בין שיעורים">
@@ -129,7 +143,7 @@
             <span class="course-nav__step-label">הקודם</span>
           </a>
           <a class="course-nav__step course-nav__step--next" ${nextAttrs} aria-label="לשיעור הבא">
-            <span class="course-nav__step-label">הבא</span>
+            <span class="course-nav__step-label">${nextLabel}</span>
             <span class="course-nav__step-arrow" aria-hidden="true">←</span>
           </a>
         </div>
@@ -171,7 +185,7 @@
       </a>`;
   }
 
-  function nextCardHTML(next) {
+  function nextCardHTML(next, cur) {
     if (!next) {
       return `
         <div class="course-card course-card--empty" aria-hidden="true">
@@ -181,10 +195,11 @@
           </span>
         </div>`;
     }
+    const directionLabel = (cur && cur.syllabus) ? "השיעור הראשון" : "השיעור הבא";
     return `
       <a class="course-card course-card--next" href="${esc(url(next))}">
         <div class="course-card__direction">
-          <span>השיעור הבא</span>
+          <span>${directionLabel}</span>
           <span class="course-card__direction-arrow">←</span>
         </div>
         <span class="course-card__num">${esc(next.id)}</span>
@@ -199,11 +214,16 @@
     el.setAttribute("dir", "rtl");
     el.setAttribute("aria-label", "ניווט תחתון בקורס");
 
+    const kicker = cur.syllabus ? "תחילת המסע" : "המשך המסע";
+    const title = cur.syllabus
+      ? `${total} שיעורים מחכים · בחרו איפה להתחיל`
+      : `שיעור ${esc(cur.id)} מתוך ${total} · המשיכו ללמוד`;
+
     el.innerHTML = `
       <div class="course-footer-nav__inner">
         <div class="course-footer-nav__eyebrow">
-          <span class="course-footer-nav__kicker">המשך המסע</span>
-          <h2 class="course-footer-nav__title">שיעור ${esc(cur.id)} מתוך ${total} · המשיכו ללמוד</h2>
+          <span class="course-footer-nav__kicker">${kicker}</span>
+          <h2 class="course-footer-nav__title">${title}</h2>
         </div>
 
         <div class="course-footer-nav__grid">
@@ -215,7 +235,7 @@
             <span class="course-card__home-sub">חזרה לכל הפרקים</span>
           </a>
 
-          ${nextCardHTML(next)}
+          ${nextCardHTML(next, cur)}
         </div>
       </div>
     `;
@@ -264,22 +284,38 @@
 
   // -- Init ------------------------------------------------------------------
   function init() {
-    const id = document.body && document.body.getAttribute("data-lesson");
+    const body = document.body;
+    if (!body) return;
+    const id = body.getAttribute("data-lesson");
     if (!id) return;
-    const idx = LESSONS.findIndex(function (l) { return l.id === id; });
-    if (idx < 0) return;
 
-    const cur = LESSONS[idx];
-    const prev = idx > 0 ? LESSONS[idx - 1] : null;
-    const next = idx < LESSONS.length - 1 ? LESSONS[idx + 1] : null;
+    const rootAttr = body.getAttribute("data-course-root");
+    if (rootAttr) ROOT = rootAttr;
+
     const total = LESSONS.length;
+    let cur, prev, next, idx;
+
+    if (id === "syllabus") {
+      // The syllabus is the course-overview page, not a numbered lesson.
+      // Treat it as the canonical "start" — prev disabled, next = lesson 1.1.
+      cur = { id: "00", ch: 0, title: "סילבוס מלא של הקורס", syllabus: true };
+      prev = null;
+      next = LESSONS[0];
+      idx = -1;
+    } else {
+      idx = LESSONS.findIndex(function (l) { return l.id === id; });
+      if (idx < 0) return;
+      cur = LESSONS[idx];
+      prev = idx > 0 ? LESSONS[idx - 1] : null;
+      next = idx < LESSONS.length - 1 ? LESSONS[idx + 1] : null;
+    }
 
     const topNav = buildTopNav(cur, prev, next, idx, total);
     const bottomNav = buildBottomNav(cur, prev, next, idx, total);
 
-    document.body.insertBefore(topNav, document.body.firstChild);
-    document.body.appendChild(bottomNav);
-    document.body.classList.add("course-nav-mounted");
+    body.insertBefore(topNav, body.firstChild);
+    body.appendChild(bottomNav);
+    body.classList.add("course-nav-mounted");
 
     bindKeyboard(prev, next);
     bindAutoHide(topNav);

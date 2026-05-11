@@ -4866,3 +4866,10 @@ img, svg, video, canvas, iframe {
     opacity: 1 !important;
   }
 }
+
+/* ──────────────────────────────────────────────────────────────────────
+   §X · COEXISTENCE WITH THE SHARED COURSE NAVIGATION
+   The syllabus's own scene-HUD is fixed to top: 0. When the shared
+   course-nav mounts above it, push the HUD down by the nav's height.
+   ────────────────────────────────────────────────────────────────────── */
+body.course-nav-mounted .lesson-hud { top: var(--cnav-h, 64px); }

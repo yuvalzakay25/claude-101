@@ -1114,6 +1114,89 @@ section {
 
 .footer__base-sep { color: var(--text-tertiary); opacity: 0.5; }
 
+.footer__credit {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.footer__credit-prefix {
+  color: var(--text-tertiary);
+  letter-spacing: 0.02em;
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+.footer__credit-link {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding-bottom: 2px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.88rem;
+  letter-spacing: -0.005em;
+  text-decoration: none;
+  color: var(--text-secondary);
+  transition: color 220ms ease, transform 220ms ease, filter 220ms ease;
+  isolation: isolate;
+}
+
+.footer__credit-name,
+.footer__credit-brand {
+  background: linear-gradient(135deg, var(--color-ember), var(--color-magenta-cinema));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  transition: filter 220ms ease;
+}
+
+.footer__credit-dash {
+  color: var(--text-tertiary);
+  opacity: 0.6;
+  font-weight: 400;
+  margin: 0 -0.05rem;
+}
+
+.footer__credit-link::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 1px;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    var(--color-ember) 25%,
+    var(--color-magenta-cinema) 75%,
+    transparent 100%);
+  opacity: 0;
+  transform: scaleX(0.6);
+  transform-origin: center;
+  transition: opacity 240ms ease, transform 320ms cubic-bezier(.4,.0,.2,1);
+}
+
+.footer__credit-link:hover,
+.footer__credit-link:focus-visible {
+  filter: brightness(1.12);
+  transform: translateY(-1px);
+  outline: none;
+}
+
+.footer__credit-link:hover .footer__credit-name,
+.footer__credit-link:hover .footer__credit-brand,
+.footer__credit-link:focus-visible .footer__credit-name,
+.footer__credit-link:focus-visible .footer__credit-brand {
+  filter: drop-shadow(0 0 8px rgba(255, 138, 76, 0.35));
+}
+
+.footer__credit-link:hover::after,
+.footer__credit-link:focus-visible::after {
+  opacity: 0.75;
+  transform: scaleX(1);
+}
+
 /* ──────────────────────────────────────────────────────────────────────
    §12 · RESPONSIVE
    ────────────────────────────────────────────────────────────────────── */
